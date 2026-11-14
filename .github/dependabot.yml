@@ -14,5 +14,5 @@ updates:
     directory: /
     schedule: { interval: monthly }
   - package-ecosystem: docker
-    directory: /
+    directories: [/docker, /apps/web, /services/ai]
     schedule: { interval: monthly }
