@@ -1,6 +1,6 @@
 # Production image for the FastAPI AI service. Build context: services/ai
 #   docker build -t resqyn-ai services/ai
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv
 COPY pyproject.toml ./
