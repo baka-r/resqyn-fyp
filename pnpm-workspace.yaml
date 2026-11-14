@@ -12,4 +12,4 @@ allowBuilds:
 # TypeScript stays on 6.x: 7.x has no compiler API yet, which tsup, typescript-eslint,
 # ts-jest and Next.js tooling still need.
 catalog:
-  typescript: ~6.0.3
+  typescript: ~7.0.2
