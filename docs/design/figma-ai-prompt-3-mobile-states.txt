@@ -1,0 +1,13 @@
+In file resqyn-fyp, page "Screens - Mobile & States", add frames (390x844 unless stated). Do not create new pages.
+REUSE existing components, never redraw them: Button, Badge, Input, Tab, KpiCard, CitationChip, ChatBubble, icon/* components. Bind fills, spacing and radius to existing variables (color/*, spacing/*, radius/*) and text styles. Same visual style as S03-S05: light, calm, small type, dark primary buttons, no gradients or photos. Light mode only.
+M01 Discover: stacked disease cards, search input.
+M02 Disease profile: KpiCards in a 2-column grid, horizontally scrolling tabs, recent publications as cards.
+M03 Ask Resqyn: chat bubbles, CitationChips, message input.
+M04 Navigation: bottom tab bar (Discover, Studies, Ask, Saved, Account); active item clearly marked.
+System states, desktop 1440x900 each with the sidebar:
+ST1 Loading: skeleton rows in a table.
+ST2 Empty: "No records match these filters. This does not mean no research exists."
+ST3 Unavailable: "Source temporarily unavailable. Showing last validated data from 12 Nov 2026."
+ST4 Access denied: "You do not have access to this record." with a Back button.
+Each state must read and look different. Touch targets at least 44px. Text contrast at least 4.5:1. Badges always carry a text label.
+Sample data only. No real claims, scores or confidence values.

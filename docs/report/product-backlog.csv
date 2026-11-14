@@ -1,0 +1,84 @@
+PB ID,Jira key,Epic,User story,MoSCoW,Jira priority,Points,Release,Acceptance note
+PB-01,SCRUM-18,Research and design,"As a team, we define the biomedical research problem, intended users, and FYP project boundary.",Must,High,3,R1,"problem, exclusions and 3–5 pilot diseases documented."
+PB-02,SCRUM-19,Research and design,"As a researcher, I can follow a documented search-to-evidence workflow and its use cases.",Must,High,3,R1,requirements and main research journey reviewed.
+PB-03,SCRUM-20,Research and design,"As a team, we compare established research services without claiming unique capabilities.",Should,Medium,3,R1,"cited comparison of PubMed, Europe PMC, ClinicalTrials.gov and Semantic Scholar; comparison only."
+PB-04,SCRUM-21,Research and design,"As a team, we define test questions, measurable objectives, and evaluation criteria.",Must,High,5,R1,"record, retrieval, answer-support and usability test protocols drafted."
+PB-05,SCRUM-22,UI/UX design,"As a researcher, I can navigate a responsive web interface across desktop and mobile browsers.",Must,High,5,R1,common layouts render at defined browser widths; web-only application.
+PB-06,SCRUM-23,UI/UX design,"As a researcher, I can move between disease profiles, publications, studies and Ask Resqyn.",Must,High,3,R1,navigation routes work and preserve selected disease context.
+PB-07,SCRUM-24,UI/UX design,"As a researcher, I see clear loading, empty-results and unavailable-data states.",Should,Medium,5,R2,empty search and API failures have distinct messages.
+PB-08,SCRUM-25,UI/UX design,"As a keyboard or screen-reader user, I can operate the main research workflow.",Must,High,5,R1,"visible focus, labels, keyboard controls and accessible contrast are checked."
+PB-09,SCRUM-26,Accounts and access,"As a user, I can register, sign in and securely end my session.",Must,High,5,R1,"password hashes, login validation and session expiry tested."
+PB-10,SCRUM-27,Accounts and access,"As a user, I can manage basic account information without exposing private research content.",Could,Low,3,R2,profile edit validates inputs and accesses only owner data.
+PB-11,SCRUM-28,Accounts and access,"As a researcher, only I can access my private saved research records and notes.",Must,High,5,R1,cross-user access is rejected server-side.
+PB-12,SCRUM-29,Accounts and access,"As an administrator, I can access controlled import and validation operations.",Should,Medium,5,R2,admin-only endpoints reject unauthorized requests.
+PB-13,SCRUM-30,Data ingestion,"As an administrator, I can import permitted biomedical publication metadata from Europe PMC.",Must,High,8,R1,official API records stored with source IDs and retrieval dates; respect usage terms.
+PB-14,SCRUM-31,Data ingestion,"As an administrator, I can import study records from the ClinicalTrials.gov API.",Must,High,8,R1,NCT identifiers and source-reported study fields stored correctly.
+PB-15,SCRUM-32,Data ingestion,"As a system, I validate imported identifiers, dates, types, and required metadata.",Must,High,8,R1,invalid records flagged instead of silently published.
+PB-16,SCRUM-33,Data ingestion,"As a system, I avoid duplicate records when an unchanged import is repeated.",Must,High,5,R1,idempotent re-import gives no new duplicate canonical records.
+PB-17,SCRUM-34,Data ingestion,"As an administrator, I can inspect ingestion runs, failures and source timestamps.",Should,Medium,5,R2,"each run has source, time, counts and reviewable errors."
+PB-18,SCRUM-35,Research database,"As a developer, I can manage a versioned PostgreSQL schema for diseases, studies and publications.",Must,High,8,R1,migrations create linked core entities and documented keys.
+PB-19,SCRUM-36,Research database,"As a researcher, source records retain DOI, PMID or NCT identifiers where available.",Must,High,5,R1,original identifiers and source links remain inspectable.
+PB-20,SCRUM-37,Research database,"As an administrator, I can review uncertain links between diseases and evidence records.",Should,Medium,8,R2,questionable associations are withheld pending review.
+PB-21,SCRUM-38,Research database,"As a system, I serve a consistent validated research dataset to search, charts and AI.",Must,High,8,R1,unvalidated imports never appear as published research evidence.
+PB-22,SCRUM-39,Disease discovery,"As a researcher, I can browse the small approved disease-topic catalogue.",Must,High,5,R1,initial scope documented as 3–5 selected diseases.
+PB-23,SCRUM-40,Disease discovery,"As a researcher, I can search supported disease names and recognized synonyms.",Must,High,5,R1,agreed test names and synonyms retrieve the expected topic.
+PB-24,SCRUM-41,Disease discovery,"As a researcher, I can open a disease overview with linked research evidence.",Must,High,5,R1,profile links to source-supported publications and studies.
+PB-25,SCRUM-42,Disease discovery,"As a researcher, I can filter topic evidence by record type and available metadata.",Should,Medium,5,R2,filter results agree with underlying stored records.
+PB-26,SCRUM-43,Disease discovery,"As a researcher, I can see research-source coverage, retrieval dates and missing-data labels.",Must,High,5,R1,'not in pilot' is distinguished from 'does not exist'.
+PB-27,SCRUM-44,Publications,"As a researcher, I can see publication records associated with a selected disease.",Must,High,5,R1,"title, year, record identifier and source are visible."
+PB-28,SCRUM-45,Publications,"As a researcher, I can inspect publication metadata and open the original source.",Must,High,5,R1,source identifiers and permitted abstract availability are labeled.
+PB-29,SCRUM-46,Publications,"As a researcher, I can filter publications by date range and available article metadata.",Could,Low,5,R2,results and item counts match the active filters.
+PB-30,SCRUM-47,Clinical studies,"As a researcher, I can list clinical study records linked to a selected disease.",Must,High,5,R1,"study identifiers, titles and source are displayed."
+PB-31,SCRUM-48,Clinical studies,"As a researcher, I can view study phase, status, type and dates when available.",Must,High,5,R1,"missing or non-applicable study fields are labeled, not invented."
+PB-32,SCRUM-49,Clinical studies,"As a researcher, I can filter studies and open the original ClinicalTrials.gov record.",Could,Low,5,R2,filters and source links lead to the correct registered study.
+PB-33,SCRUM-50,Research dashboard,"As a researcher, I can see publication and study counts for the selected dataset.",Must,High,8,R1,counts use published records and declared topic filters.
+PB-34,SCRUM-51,Research dashboard,"As a researcher, I can inspect publication activity over time and its underlying records.",Should,Medium,5,R1,year chart agrees with source-date records and drill-down.
+PB-35,SCRUM-52,Research dashboard,"As a researcher, I can inspect clinical study status distributions including unknown values.",Should,Medium,5,R2,chart status totals reconcile with filtered study records.
+PB-36,SCRUM-53,Research dashboard,"As a researcher, I see chart definitions, filters, data version and coverage notes.",Must,High,5,R2,charts do not imply treatment effectiveness or research maturity.
+PB-37,SCRUM-54,Ask Resqyn AI,"As a researcher, I can ask Ask Resqyn questions about the stored disease evidence.",Must,High,13,R1,FastAPI answer service returns cited replies using controlled database evidence.
+PB-38,SCRUM-55,Ask Resqyn AI,"As a researcher, I can retrieve relevant records using semantic research search.",Must,High,8,R1,pretrained embeddings evaluated against a keyword-retrieval baseline.
+PB-39,SCRUM-56,Ask Resqyn AI,"As a researcher, I can request grounded summaries and comparisons of selected research.",Must,High,8,R2,output is evidence-bound and distinguishes publication from study records.
+PB-40,SCRUM-57,Ask Resqyn AI,"As a researcher, I can inspect citations and the evidence level of a generated answer.",Must,High,5,R1,source references are validated against retrieved records.
+PB-41,SCRUM-58,Ask Resqyn AI,"As a user, I receive a clear limitation when evidence is insufficient or medical advice is requested.",Must,High,8,R1,uncertain questions abstain and no individualized diagnosis is produced.
+PB-42,SCRUM-59,Ask Resqyn AI,"As a developer, I can evaluate Ask Resqyn against frozen answerable and unanswerable questions.",Must,High,8,R2,"claim support, citations and insufficiency responses are reported; no new model training."
+PB-43,SCRUM-60,Research workspace,"As a researcher, I can bookmark and unbookmark research records.",Should,Medium,5,R1,saved list belongs to the signed-in user.
+PB-44,SCRUM-61,Research workspace,"As a researcher, I can write private notes about saved scientific records.",Could,Low,3,R2,notes are editable and never included in shared AI evidence.
+PB-45,SCRUM-62,Research workspace,"As a researcher, I can revisit my saved research collection from my workspace.",Should,Medium,5,R2,saved records link to the original source-aware detail views.
+PB-46,SCRUM-63,Testing and delivery,"As a developer, I can run repeatable API, data-integrity and core user-journey tests.",Must,High,8,R1,"main search, import, study, publication and account paths tested."
+PB-47,SCRUM-64,Testing and delivery,"As a developer, I can verify safe input handling and restricted user-data access.",Must,High,5,R1,authorization and API error cases documented.
+PB-48,SCRUM-65,Testing and delivery,"As a developer, I can deploy the Dockerized web, backend, database and AI services on a Hostinger VPS.",Should,Medium,8,R2,"deployment uses HTTPS, protected secrets and service isolation; VPS required."
+PB-49,SCRUM-66,Testing and delivery,"As a team, we maintain Git history, setup documentation and the FYP evidence package.",Must,High,5,R1,reproducible setup and project artifacts available for review.
+PB-50,SCRUM-67,Testing and delivery,"As a team, we measure search performance, AI quality and usability against agreed pilot targets.",Should,Medium,8,R2,actual test results and known limitations reported; no claimed results before testing.
+PB-51,SCRUM-97,Research and design,"As a team, we keep Scrum records: daily scrum log, planning minutes, review and retrospective minutes for each sprint.",Must,High,3,R1,see Jira
+PB-52,SCRUM-98,Research and design,"As a team, we obtain departmental or ethics permission before recruiting usability participants.",Should,Medium,2,R2,see Jira
+PB-53,SCRUM-99,Research and design,"As a team, we maintain a register of data sources, libraries, models and licences with attribution.",Must,High,3,R1,see Jira
+PB-54,SCRUM-100,UI/UX design,"As a team, we maintain Figma designs for every epic with a screen-to-story map.",Must,High,5,R1,see Jira
+PB-55,SCRUM-101,UI/UX design,"As a researcher, I can start a search from any page through a global search bar.",Should,Medium,3,R1,see Jira
+PB-56,SCRUM-102,Accounts and access,"As a user, I see a privacy notice and give consent when I register.",Must,High,3,R1,see Jira
+PB-57,SCRUM-103,Accounts and access,"As a user, I can reset a forgotten password securely.",Should,Medium,5,R2,see Jira
+PB-58,SCRUM-104,Accounts and access,"As a system, I limit repeated failed sign-in attempts.",Should,Medium,3,R2,see Jira
+PB-59,SCRUM-105,Data ingestion,"As a system, I retry failed source requests within bounded retries and rate limits.",Must,High,5,R1,see Jira
+PB-60,SCRUM-106,Data ingestion,"As an administrator, I can re-run an import for a defined query and date window.",Should,Medium,3,R2,see Jira
+PB-61,SCRUM-107,Data ingestion,"As a researcher, I still see the last validated records and their date when a source is unavailable.",Should,Medium,5,R2,see Jira
+PB-62,SCRUM-108,Research database,"As a developer, I can load seed and test data with a repeatable script.",Must,High,3,R1,see Jira
+PB-63,SCRUM-109,Research database,"As a system, I publish a dataset version only after validation passes.",Must,High,5,R1,see Jira
+PB-64,SCRUM-110,Research database,"As a team, we produce an ERD and data dictionary for the database.",Must,High,3,R1,see Jira
+PB-65,SCRUM-111,Research database,"As a developer, I can back up and restore the database.",Should,Medium,5,R2,see Jira
+PB-66,SCRUM-112,Disease discovery,"As a researcher, my search and filters are preserved when I return from a record.",Should,Medium,3,R1,see Jira
+PB-67,SCRUM-113,Ask Resqyn AI,"As a system, I store the question, dataset version and retrieved record IDs with each generated answer.",Must,High,5,R1,see Jira
+PB-68,SCRUM-114,Ask Resqyn AI,"As a system, I treat retrieved text as reference data and never as instructions.",Must,High,5,R2,see Jira
+PB-69,SCRUM-115,Ask Resqyn AI,"As a developer, I can run a retrieval-only mode when the AI model is unavailable.",Should,Medium,3,R2,see Jira
+PB-70,SCRUM-116,Ask Resqyn AI,"As a developer, I can measure AI latency separately from API response time.",Should,Medium,3,R2,see Jira
+PB-71,SCRUM-117,Research workspace,"As a researcher, I can export a summary of selected records with references.",Could,Low,5,R2,see Jira
+PB-72,SCRUM-118,Testing and delivery,"As a developer, I have a CI pipeline that runs lint and tests on every push.",Must,High,5,R1,see Jira
+PB-73,SCRUM-119,Testing and delivery,"As a team, we record Selenium end-to-end test cases for the core journeys each sprint.",Must,High,5,R1,see Jira
+PB-74,SCRUM-120,Testing and delivery,"As a developer, I can run the whole system locally from the README.",Must,High,3,R1,see Jira
+PB-75,SCRUM-121,Testing and delivery,"As a team, we run a usability session with 5-8 consenting participants.",Should,Medium,5,R2,see Jira
+PB-76,SCRUM-122,Testing and delivery,"As a team, we run a performance test on the search and profile APIs.",Should,Medium,5,R2,see Jira
+PB-77,SCRUM-123,Testing and delivery,"As a team, we prepare the plagiarism report and AI-use disclosure for submission.",Must,High,2,R2,see Jira
+PB-78,SCRUM-124,Testing and delivery,"As a developer, I keep secrets out of Git and load them from protected configuration.",Must,High,3,R1,see Jira
+PB-79,SCRUM-125,Non-functional requirements,"As a team, we meet an API response time target on the declared dataset.",Should,Medium,3,R2,see Jira
+PB-80,SCRUM-126,Non-functional requirements,"As a researcher, every record, chart and answer shows its source and timestamp.",Must,High,3,R1,see Jira
+PB-81,SCRUM-127,Non-functional requirements,"As a developer, schema changes are versioned and setup steps are documented.",Must,High,3,R1,see Jira
+PB-82,SCRUM-128,Non-functional requirements,"As a keyboard or screen-reader user, core pages meet the WCAG 2.2 AA criteria we test.",Must,High,3,R2,see Jira
+PB-83,SCRUM-129,Non-functional requirements,"As a developer, interface, API, data-access and ingestion code stay in separate modules.",Should,Medium,3,R1,see Jira

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Lint, typecheck, test and build (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: '0'
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  python:
+    name: Lint and test (AI service)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: services/ai/.python-version
+          cache: pip
+          cache-dependency-path: services/ai/pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
+
+  migrations:
+    name: Database migrations apply, roll back and re-apply
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres
+        run: docker compose -f docker-compose.dev.yml up -d --wait postgres
+      - name: Apply
+        run: docker compose -f docker-compose.dev.yml --profile tools run --rm migrate up
+      - name: Roll back every migration
+        run: |
+          docker compose -f docker-compose.dev.yml --profile tools run --rm migrate rollback
+          docker compose -f docker-compose.dev.yml --profile tools run --rm migrate rollback
+      - name: Re-apply
+        run: docker compose -f docker-compose.dev.yml --profile tools run --rm migrate up
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    needs: [node, python]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/node-service.Dockerfile --build-arg PACKAGE=@resqyn/api --build-arg ENTRY=dist/main.js .
+      - run: docker build -f docker/node-service.Dockerfile --build-arg PACKAGE=@resqyn/workers --build-arg ENTRY=dist/index.js .
+      - run: docker build -f apps/web/Dockerfile .
+      - run: docker build services/ai

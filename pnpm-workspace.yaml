@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+  - workers
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  msgpackr-extract: true
+
+# Versions shared by several workspaces live here and are referenced as "catalog:".
+# TypeScript stays on 6.x: 7.x has no compiler API yet, which tsup, typescript-eslint,
+# ts-jest and Next.js tooling still need.
+catalog:
+  typescript: ~6.0.3

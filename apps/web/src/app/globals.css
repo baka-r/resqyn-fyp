@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Names match the variables in the Figma file ("resqyn-fyp"), so a Figma
+ * variable such as color/bg/surface is var(--color-bg-surface) here.
+ */
+:root {
+  --color-bg-canvas: #e4e4e8;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f7f7f8;
+  --color-bg-muted: #efeff2;
+  --color-border-default: #e6e6ea;
+  --color-border-strong: #d4d4da;
+  --color-text-primary: #0f0f14;
+  --color-text-secondary: #7a7a85;
+  --color-text-inverse: #ffffff;
+  --color-action-primary-bg: #0f0f14;
+  --color-action-primary-text: #ffffff;
+  --color-brand-default: #0b7a70;
+  --color-brand-subtle: #e6f6f4;
+  --color-status-success-bg: #e3f6e8;
+  --color-status-success-fg: #1f9d55;
+  --color-status-info-bg: #e6eeff;
+  --color-status-info-fg: #2f5bea;
+  --color-status-warning-bg: #fff3dc;
+  --color-status-warning-fg: #b7791f;
+  --color-status-danger-bg: #fde8e8;
+  --color-status-danger-fg: #d14343;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+}
+
+/* Expose the tokens as Tailwind utilities (bg-surface, text-secondary, rounded-lg ...). */
+@theme inline {
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-subtle: var(--color-bg-subtle);
+  --color-muted: var(--color-bg-muted);
+  --color-line: var(--color-border-default);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-brand: var(--color-brand-default);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+body {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-default);
+  outline-offset: 2px;
+}

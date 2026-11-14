@@ -1,0 +1,11 @@
+{
+  "extends": "@resqyn/config/tsconfig/node.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "types": ["node"],
+    "sourceMap": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
