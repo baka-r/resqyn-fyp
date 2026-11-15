@@ -10,7 +10,7 @@ Cells marked TBD are for the team to fill in during or after the meeting.
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | Project                        | Resqyn                                                                                                                           |
 | Sprint                         | Sprint 1 (Jira sprint id 3, board SCRUM)                                                                                         |
-| Planned dates                  | Mon 16 Nov 2026 to Sun 29 Nov 2026 (2 weeks)                                                                                     |
+| Planned dates                  | Mon 16 Nov 2026 to Fri 27 Nov 2026 (about 2 weeks)                                                                               |
 | Meeting date and time          | TBD                                                                                                                              |
 | Facilitated by (Product Owner) | Insha Rafique                                                                                                                    |
 | Attendees                      | TBD                                                                                                                              |
@@ -101,7 +101,7 @@ Note: PB-22 task SCRUM-92 (agreeing the pilot diseases) blocks SCRUM-93 and SCRU
 | Wed 25 Nov                | Code freeze: everything checked in to GitHub, integrated and tested             |
 | Thu 26 Nov                | Demo to the Product Owner; feedback requested                                   |
 | Fri 27 Nov                | Sprint review and sprint retrospective meetings                                 |
-| Sun 29 Nov                | Planned sprint end date in Jira                                                 |
+| Fri 27 Nov (end of day)   | Sprint ends in Jira, right after the review and retrospective                   |
 
 Adjust if the supervisor prefers different days.
 
@@ -131,7 +131,7 @@ Adjust if the supervisor prefers different days.
 1. Which 3 to 5 diseases are in the pilot, and their synonyms.
 2. Authentication approach: Supabase Auth or tokens issued by the NestJS API.
 3. UI component library (proposal in docs/adr/0001-ui-library.md).
-4. Sprint length (this draft assumes 2 weeks) and the Scrum Master for Sprint 1.
+4. Sprint length (this draft assumes 16 to 27 Nov) and the Scrum Master for Sprint 1.
 5. Whether the 33 stories labelled team-added in Jira are accepted. Optional modules (for example therapies drawn from study interventions) are only added with the supervisor's approval.
 6. Definition of done for a story (suggestion: code reviewed, tests passing, merged to main, demonstrated).
 

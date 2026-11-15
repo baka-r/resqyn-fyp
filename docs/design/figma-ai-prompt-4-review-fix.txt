@@ -1,0 +1,11 @@
+In file resqyn-fyp, review frames S01-S13, M01-M04 and ST1-ST4 and FIX layout defects only. Do not redesign, rename frames, or change content or copy.
+Check each frame and fix:
+1. Clipped or truncated text: text that runs past its container or is cut off. Use wrapping text (fixed width, auto height) inside auto layout.
+2. Overlaps: elements covering table cells, buttons or labels. Popovers may float over content but must not hide key data.
+3. Unbound styling: any hard-coded color, font size, radius or spacing that has a matching variable or text style. Rebind it.
+4. Detached or redrawn components: sidebars, buttons, badges, inputs, tabs, KPI cards and citation chips must be instances of the existing components, not copies.
+5. Alignment: uneven padding or gaps inside cards and tables, misaligned columns, empty areas that look broken.
+6. Contrast and size: text below 4.5:1 contrast; mobile tap targets under 44px.
+7. Consistency: the same component looks the same on every screen; top bars, page titles and table headers match S04.
+8. Layers: no empty frames, hidden junk layers, or default names like Frame 123 inside the screens.
+When finished, list each defect you fixed by frame name, and list anything you could not fix. Sample data only. No real claims, scores or confidence values.
