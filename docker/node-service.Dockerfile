@@ -1,6 +1,6 @@
 # Production image for the Node services (api, workers). Build context: repository root.
 #   docker build -f docker/node-service.Dockerfile --build-arg PACKAGE=@resqyn/api --build-arg ENTRY=dist/main.js .
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 RUN corepack enable
 WORKDIR /repo
 ENV HUSKY=0 CI=true
@@ -11,7 +11,7 @@ ARG PACKAGE
 RUN pnpm --filter "${PACKAGE}..." build
 RUN pnpm --filter "${PACKAGE}" deploy --legacy --prod /out
 
-FROM node:22-alpine
+FROM node:25-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /out .
