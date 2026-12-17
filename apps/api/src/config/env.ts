@@ -16,6 +16,10 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().url().optional(),
   REDIS_URL: z.string().url().optional(),
   AI_SERVICE_URL: z.string().url().optional(),
+  /** Self-hosted Supabase Auth (GoTrue), see docs/adr/0002-auth-supabase-gotrue.md. */
+  GOTRUE_URL: z.string().url().default('http://localhost:9999'),
+  /** Shared secret GoTrue signs access tokens with; the API verifies them locally (HS256). */
+  GOTRUE_JWT_SECRET: z.string().min(32, 'must be at least 32 characters').optional(),
   APP_VERSION: z.string().default('0.0.0'),
 });
 
