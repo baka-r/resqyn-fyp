@@ -1,0 +1,161 @@
+{
+  "totalCount": 258,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04073888",
+          "briefTitle": "Study of the Spermatic Characteristics of Patients With Fabry Disease",
+          "officialTitle": "Study of the Spermatic Characteristics of Patients With Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "startDateStruct": {
+            "date": "2009-02-20",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2013-10-18",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-18",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03305250",
+          "briefTitle": "Arrhythmia Burden, Risk of Sudden Cardiac Death and Stroke in Patients With Fabry Disease",
+          "officialTitle": "Arrhythmia Burden, Risk of Sudden Cardiac Death and Stroke in Patients With Fabry Disease: the Role of Implantable Loop Recorders"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "startDateStruct": {
+            "date": "2019-09-18",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2027-07",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2025-05-14",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06207552",
+          "briefTitle": "Evaluation of the Safety, Tolerability and Efficacy of a Gene Therapy Drug for the Treatment of Pediatric Fabry Disease",
+          "officialTitle": "A Single-arm, Open Label, Single-dose Clinical Study to Evaluate the Safety, Tolerability and Efficacy of BBM-F101 Injection in the Treatment of Pediatric Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "startDateStruct": {
+            "date": "2024-02-20",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2029-06",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2024-07-09",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["EARLY_PHASE1"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04519749",
+          "briefTitle": "An Open-label, Phase 1/2 Trial of Gene Therapy 4D-310 in Adults With Fabry Disease",
+          "officialTitle": "An Open-label, Phase 1/2 Trial of Gene Therapy 4D-310 in Adults With Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "startDateStruct": {
+            "date": "2020-09-01",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2030-06",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2024-04-08",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["PHASE1", "PHASE2"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04049760",
+          "briefTitle": "Safety, Pharmacodynamics, and Efficacy of Migalastat in Pediatric Subjects (Aged >12 Years) With Fabry Disease",
+          "officialTitle": "A Long-term, Open-label Study to Evaluate the Safety, Pharmacodynamics, and Efficacy of Migalastat in Subjects > 12 Years of Age With Fabry Disease and Amenable GLA Variants"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2019-10-11",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2024-11-29",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-02-05",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["PHASE3"]
+        }
+      }
+    }
+  ],
+  "nextPageToken": "ZVNj7o2Elu8o3lp9TMCnoL7umpOQJJxuZfmm2vMW"
+}

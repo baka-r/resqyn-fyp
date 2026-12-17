@@ -3,7 +3,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   REDIS_URL: z.string().url().default('redis://localhost:6379'),
-  DATABASE_URL: z.string().url().optional(),
+  DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   INGESTION_CONCURRENCY: z.coerce.number().int().min(1).max(10).default(1),
 });
 
