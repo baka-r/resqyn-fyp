@@ -24,6 +24,7 @@
     "ai:test": "cd services/ai && python -m pytest",
     "prepare": "husky",
     "stack:init": "node scripts/init-env.mjs",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
     "stack:up": "node scripts/init-env.mjs && docker compose up -d --build --wait",
     "stack:down": "docker compose down",
     "stack:reset": "docker compose down -v && docker compose up -d --build --wait && pnpm stack:seed",
