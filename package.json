@@ -22,7 +22,14 @@
     "ai:install": "cd services/ai && python -m venv .venv && .venv/Scripts/python -m pip install -e \".[dev]\"",
     "ai:lint": "cd services/ai && ruff check . && ruff format --check .",
     "ai:test": "cd services/ai && python -m pytest",
-    "prepare": "husky"
+    "prepare": "husky",
+    "stack:init": "node scripts/init-env.mjs",
+    "stack:up": "node scripts/init-env.mjs && docker compose up -d --build --wait",
+    "stack:down": "docker compose down",
+    "stack:reset": "docker compose down -v && docker compose up -d --build --wait && pnpm stack:seed",
+    "stack:seed": "docker compose --profile tools run --rm seed",
+    "stack:import": "docker compose --profile tools run --rm import",
+    "stack:logs": "docker compose logs -f --tail 100"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}": "prettier --write"
