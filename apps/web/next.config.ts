@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // In a monorepo the standalone trace must start at the repository root to include workspace packages.
   outputFileTracingRoot: path.join(import.meta.dirname, '../../'),
   poweredByHeader: false,
+  // Do not let `next dev` write an AGENTS.md into the repository.
+  agentRules: false,
   reactStrictMode: true,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
