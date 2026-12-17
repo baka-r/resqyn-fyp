@@ -22,6 +22,7 @@
     "@resqyn/shared": "workspace:*",
     "bullmq": "^6.7.6",
     "helmet": "^8.3.0",
+    "ioredis": "^6.2.0",
     "jose": "^6.3.1",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
