@@ -35,6 +35,7 @@ for (const screen of SIGNED_OUT) {
   test(`${screen.id} renders at 1440x900`, async ({ page }) => {
     await page.goto(screen.path);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: resolve(OUT, `${screen.id}.png`) });
   });
 }
@@ -59,6 +60,7 @@ test.describe('signed in as the demo administrator', () => {
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
       if (screen.heading)
         await expect(page.getByRole('heading', { name: screen.heading }).first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: resolve(OUT, `${screen.id}.png`) });
     });
   }
