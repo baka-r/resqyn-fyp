@@ -1,0 +1,7 @@
+# BEGIN RESQYN-FYP (Resqyn FYP deployment; see deploy/vps/README.md; remove this block and reload to undo)
+__PUBLIC_HOST__ {
+	reverse_proxy resqyn-fyp-edge:8080 {
+		flush_interval -1
+	}
+}
+# END RESQYN-FYP

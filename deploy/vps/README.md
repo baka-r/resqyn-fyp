@@ -1,0 +1,38 @@
+# Deploying Resqyn to the shared VPS
+
+Target: `https://resqyn-fyp.skyfalltrucking.com` on the Skyfall VPS, which already runs other stacks
+(Skyfall production, KB Weighbridge, the older `resqn` stack and Mailu). The deployment is built so
+it cannot disturb them.
+
+## How it stays out of the way
+
+| Concern             | What this deployment does                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Ports               | Publishes **no host ports**. Ports 80 and 443 stay with Skyfall's Caddy.                                                                  |
+| Entry point         | One `edge` container joins the existing `skyfall-edge` network as `resqyn-fyp-edge:8080`. Skyfall's Caddy proxies the host name to it.    |
+| Names               | Compose project `resqyn-fyp`: own containers, volumes and private network. Not `resqn`, which is a different project.                     |
+| Memory and CPU      | Every container has a ceiling (about 2.5 GB at most, 0.7 GB in normal use). `deploy.sh up` refuses to start with less than 1.5 GB free.   |
+| Building            | Images are built on the developer machine and loaded with `docker load`. The server compiles nothing.                                     |
+| The one shared edit | A marked block in Skyfall's Caddyfile. It is backed up, validated, applied with a graceful reload, and restored automatically on failure. |
+| Undo                | `deploy.sh unroute` then `deploy.sh down`. Volumes are kept until removed by hand.                                                        |
+
+## Order of operations
+
+1. DNS: an `A` record `resqyn-fyp` pointing at the VPS IP.
+2. `deploy/vps/deploy.sh preflight` (read-only checks).
+3. `deploy/vps/deploy.sh ship <tag>` builds the images and copies them and the config to `/opt/resqyn-fyp`.
+4. `ADMIN_EMAIL=you@example.com deploy/vps/deploy.sh init-env <tag>` creates the server `.env` with secrets
+   generated on the server.
+5. `deploy/vps/deploy.sh up`, then `seed` (first administrator) and `import` (publications and studies).
+6. `deploy/vps/deploy.sh route` adds the Caddy block. It aborts unless the host name already resolves to the VPS.
+7. `deploy/vps/deploy.sh backup-cron` installs the nightly backup.
+
+Read the generated administrator password on the server with `grep ADMIN_PASSWORD /opt/resqyn-fyp/.env`,
+sign in, then change it on the Account page.
+
+## Known limits
+
+- GoTrue confirms sign-ups immediately because no mail server is wired in yet. Add `GOTRUE_SMTP_*` and set
+  `GOTRUE_MAILER_AUTOCONFIRM` to `false` to require e-mail verification.
+- The seeded administrator's display name is "Demo Admin"; change it on the Account page.
+- The Ask Resqyn screens are still sample UI only (no AI answers), as in Sprint 1.

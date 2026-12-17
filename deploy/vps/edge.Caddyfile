@@ -1,0 +1,23 @@
+# Edge of the Resqyn stack. TLS is handled by Skyfall's Caddy in front of this one, so this listens
+# on plain HTTP inside the shared network only (nothing is published on the host).
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Everything goes to the Next.js app. The NestJS API is not exposed: the web app calls it over
+	# the private network.
+	reverse_proxy web:3000 {
+		flush_interval -1
+	}
+}

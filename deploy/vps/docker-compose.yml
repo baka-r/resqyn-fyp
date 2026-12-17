@@ -1,0 +1,239 @@
+# Resqyn on the shared Skyfall VPS. See deploy/vps/README.md.
+#
+# Rules this file follows so it cannot disturb the other stacks on the machine:
+#   - its own compose project (resqyn-fyp): own containers, volumes and private network;
+#   - no host ports are published at all; the only way in is the "edge" container, which joins the
+#     existing `skyfall-edge` network under the alias `resqyn-fyp-edge` (Skyfall's Caddy proxies to it);
+#   - every service has a memory and CPU ceiling, so a runaway process cannot starve its neighbours;
+#   - images are built elsewhere and loaded with `docker load`, so nothing is compiled on the server.
+name: resqyn-fyp
+
+x-database-url: &database-url postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: '10m', max-file: '3' }
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?set AUTH_DB_PASSWORD in .env}
+    volumes:
+      - 'pgdata:/var/lib/postgresql/data'
+      - '../../infra/auth/init-auth.sh:/docker-entrypoint-initdb.d/10-init-auth.sh:ro'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    logging: *logging
+    # BullMQ needs noeviction: a queue must never lose jobs to make room.
+    command:
+      [
+        'redis-server',
+        '--appendonly',
+        'yes',
+        '--maxmemory',
+        '96mb',
+        '--maxmemory-policy',
+        'noeviction',
+      ]
+    volumes: ['redis-data:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Applies db/migrations (schema, lookups, the six approved diseases) and exits.
+  migrate:
+    image: amacneil/dbmate:2
+    restart: 'no'
+    mem_limit: 128m
+    cpus: 0.5
+    command: ['--wait', 'up']
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DATABASE_URL: *database-url
+      DBMATE_MIGRATIONS_DIR: /db/migrations
+      DBMATE_NO_DUMP_SCHEMA: 'true'
+    volumes: ['../../db/migrations:/db/migrations:ro']
+
+  # Self-hosted Supabase Auth (GoTrue) on the same Postgres, see docs/adr/0002-auth-supabase-gotrue.md.
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.199.0
+    restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.5
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: '9999'
+      API_EXTERNAL_URL: https://${PUBLIC_HOST:?set PUBLIC_HOST in .env}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable&search_path=auth
+      GOTRUE_SITE_URL: https://${PUBLIC_HOST}
+      GOTRUE_DISABLE_SIGNUP: 'false'
+      GOTRUE_JWT_SECRET: ${GOTRUE_JWT_SECRET:?set GOTRUE_JWT_SECRET in .env}
+      GOTRUE_JWT_EXP: ${GOTRUE_JWT_EXP:-900}
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true'
+      # There is no mail server wired in yet, so sign-ups are confirmed immediately. Turn this off
+      # and add GOTRUE_SMTP_* once e-mail verification is set up.
+      GOTRUE_MAILER_AUTOCONFIRM: 'true'
+      GOTRUE_PASSWORD_MIN_LENGTH: '12'
+      GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: 'true'
+      GOTRUE_SECURITY_REFRESH_TOKEN_REUSE_INTERVAL: '0'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:9999/health']
+      interval: 15s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: resqyn-fyp/api:${RESQYN_TAG:?set RESQYN_TAG in .env}
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 1.0
+    logging: *logging
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      auth: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      PORT: '4000'
+      CORS_ORIGINS: https://${PUBLIC_HOST}
+      DATABASE_URL: *database-url
+      REDIS_URL: redis://redis:6379
+      AI_SERVICE_URL: http://ai:8000
+      GOTRUE_URL: http://auth:9999
+      GOTRUE_JWT_SECRET: ${GOTRUE_JWT_SECRET}
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:4000/health']
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  workers:
+    image: resqyn-fyp/workers:${RESQYN_TAG}
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 1.0
+    logging: *logging
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: *database-url
+      REDIS_URL: redis://redis:6379
+
+  # One-off commands (profile "tools"): see deploy/vps/deploy.sh seed|import
+  seed:
+    image: resqyn-fyp/api:${RESQYN_TAG}
+    profiles: ['tools']
+    mem_limit: 256m
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      auth: { condition: service_healthy }
+    command: ['node', 'dist/cli/seed.js']
+    environment:
+      DATABASE_URL: *database-url
+      GOTRUE_URL: http://auth:9999
+      # The first administrator only. No demo researcher is created in production.
+      DEMO_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      DEMO_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+
+  import:
+    image: resqyn-fyp/workers:${RESQYN_TAG}
+    profiles: ['tools']
+    mem_limit: 384m
+    cpus: 0.5
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    command: ['node', 'dist/cli/import.js']
+    environment:
+      DATABASE_URL: *database-url
+      REDIS_URL: redis://redis:6379
+
+  ai:
+    image: resqyn-fyp/ai:${RESQYN_TAG}
+    restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.5
+    logging: *logging
+    environment:
+      ENVIRONMENT: production
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+
+  web:
+    image: resqyn-fyp/web:${RESQYN_TAG}
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 1.0
+    logging: *logging
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      # Server-side calls from Next.js to the API stay on the private network.
+      API_URL: http://api:4000
+      COOKIE_SECURE: 'true'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/health']
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  # The only door into the stack. Skyfall's Caddy terminates TLS for the public host name and
+  # forwards plain HTTP to resqyn-fyp-edge:8080 over the shared `skyfall-edge` network.
+  edge:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.5
+    logging: *logging
+    depends_on:
+      web: { condition: service_healthy }
+    command: ['caddy', 'run', '--config', '/etc/caddy/Caddyfile', '--adapter', 'caddyfile']
+    volumes: ['./edge.Caddyfile:/etc/caddy/Caddyfile:ro']
+    networks:
+      default: {}
+      skyfall-edge:
+        aliases: [resqyn-fyp-edge]
+
+networks:
+  skyfall-edge:
+    external: true
+
+volumes:
+  pgdata:
+  redis-data:
