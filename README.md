@@ -21,7 +21,35 @@ It does not provide diagnosis or treatment advice.
 
 See [docs/architecture.md](docs/architecture.md) for how the pieces fit together.
 
-## Getting started
+## Run the whole stack locally (Docker)
+
+Requirements: Docker with Compose, Node 22 and Corepack (for the helper scripts).
+
+```bash
+corepack enable
+pnpm install
+pnpm stack:up        # creates a git-ignored .env with random secrets, builds and starts everything
+pnpm stack:seed      # demo researcher and administrator accounts (credentials are in .env)
+pnpm stack:import    # real Europe PMC and ClinicalTrials.gov data, at most 5,000 records
+```
+
+Open the web app at `http://localhost:3000` (the port is `WEB_PORT` in `.env`; the script picks a free one).
+Mailpit, which catches the mail GoTrue would send, is at `http://localhost:8025`.
+Imported records are `published` only when they pass validation; disease links that are not an exact
+name or synonym match wait for an administrator on the **Link review** screen.
+
+| Command                      | What it does                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `pnpm stack:down`            | Stop the stack (data is kept)                                                   |
+| `pnpm stack:reset`           | Delete the data volume and start again with a seeded database                   |
+| `pnpm stack:logs`            | Follow all service logs                                                         |
+| `pnpm e2e`                   | Playwright tests and 1440x900 screenshots of all 13 screens (`e2e/screenshots`) |
+| `node scripts/db-verify.mjs` | Run the database checks in `db/verify.sql` (`--reset` rebuilds first)           |
+
+Set `PLAYWRIGHT_CHROMIUM_PATH` if Playwright cannot find its browser build.
+Authentication decisions are in [docs/adr/0002-auth-supabase-gotrue.md](docs/adr/0002-auth-supabase-gotrue.md).
+
+## Getting started (development without containers for the apps)
 
 Requirements: Node 22 (`.nvmrc`), pnpm 11 (via Corepack), Docker, Python 3.12 for the AI service.
 
@@ -68,5 +96,7 @@ Each app has its own `.env.example` listing the variables it reads. Never commit
 
 ## Status
 
-Project scaffold. The structure, tooling, database schema and health endpoints exist and are tested;
-product features are built story by story from the Jira backlog.
+Sprint 1 is implemented locally: versioned schema (PB-18), Europe PMC and ClinicalTrials.gov imports
+(PB-13, PB-14), validation (PB-15), registration and sign-in (PB-09) and the disease catalogue (PB-22).
+Test cases are in [docs/sprints/sprint-1/test-cases.md](docs/sprints/sprint-1/test-cases.md).
+Ask Resqyn is a labelled sample interface; it does not generate answers yet.
