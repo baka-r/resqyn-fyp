@@ -8,7 +8,7 @@ import type {
   StudySummary,
 } from '@resqyn/shared';
 import { Database } from '../database/database.service.js';
-import { APPROVED, likePattern, pagination, PUBLISHED, Where } from './sql.js';
+import { APPROVED, likePattern, pagination, studyVisible, Where } from './sql.js';
 
 interface StudyRow {
   id: string;
@@ -69,7 +69,7 @@ export class StudiesService {
   constructor(@Inject(Database) private readonly db: Database) {}
 
   async list(query: ListFilters): Promise<Page<StudySummary>> {
-    const where = new Where().addRaw(`s.record_status_id = ${PUBLISHED}`);
+    const where = new Where().addRaw(studyVisible('s'));
     if (query.q) {
       where.add(
         (ph) => `(s.title ilike ${ph} escape '\\' or exists (
@@ -124,7 +124,7 @@ export class StudiesService {
               s.source_url, src.name as source_name, src.retrieved_at,
               src.source_updated_on::text as last_updated_on,
               exists (select 1 from saved_study ss where ss.study_id = s.id and ss.user_id = $2) as saved
-       from (${STUDY_SELECT} where s.id = $1 and s.record_status_id = ${PUBLISHED}) q
+       from (${STUDY_SELECT} where s.id = $1 and ${studyVisible('s')}) q
        join study s on s.id = q.id
        left join lookup_date_precision cp on cp.id = s.completion_date_precision_id
        left join lateral (
