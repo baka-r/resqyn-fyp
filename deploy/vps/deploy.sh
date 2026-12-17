@@ -9,6 +9,7 @@
 #   deploy/vps/deploy.sh import           load publications and studies (one time)
 #   deploy/vps/deploy.sh route            add the site block to Skyfall's Caddy (needs DNS first)
 #   deploy/vps/deploy.sh unroute          remove that block again
+#   deploy/vps/deploy.sh verify           data-quality checks on the server database (read-only)
 #   deploy/vps/deploy.sh status           health of the stack
 #   deploy/vps/deploy.sh backup-cron      install the nightly database backup
 #   deploy/vps/deploy.sh down             stop only the Resqyn stack
@@ -45,7 +46,7 @@ case "${1:-}" in
     docker save "resqyn-fyp/api:$tag" "resqyn-fyp/workers:$tag" "resqyn-fyp/web:$tag" "resqyn-fyp/ai:$tag" \
       | gzip | remote "gunzip | docker load"
     remote "mkdir -p $REMOTE_DIR"
-    tar -cf - deploy/vps db/migrations infra/auth | remote "tar -xf - -C $REMOTE_DIR"
+    tar -cf - deploy/vps db/migrations db/verify.sql infra/auth | remote "tar -xf - -C $REMOTE_DIR"
     echo "shipped tag $tag to $REMOTE_DIR"
     ;;
 
@@ -66,6 +67,7 @@ case "${1:-}" in
   seed)   compose --profile tools run --rm seed ;;
   import) compose --profile tools run --rm import ;;
   status) compose ps ;;
+  verify) run_remote verify "REMOTE_DIR=$REMOTE_DIR" ;;
   down)   compose down ;;
 
   route)
@@ -78,5 +80,5 @@ case "${1:-}" in
     run_remote backup-cron "REMOTE_DIR=$REMOTE_DIR"
     ;;
 
-  *) sed -n '2,15p' "$0"; exit 1 ;;
+  *) sed -n '2,16p' "$0"; exit 1 ;;
 esac

@@ -24,8 +24,10 @@ it cannot disturb them.
 4. `ADMIN_EMAIL=you@example.com deploy/vps/deploy.sh init-env <tag>` creates the server `.env` with secrets
    generated on the server.
 5. `deploy/vps/deploy.sh up`, then `seed` (first administrator) and `import` (publications and studies).
-6. `deploy/vps/deploy.sh route` adds the Caddy block. It aborts unless the host name already resolves to the VPS.
-7. `deploy/vps/deploy.sh backup-cron` installs the nightly backup.
+6. `deploy/vps/deploy.sh verify` runs the schema checks and the data-quality gate (caps, duplicates, date and NCT
+   formats, stored validation errors, no demo accounts). Do not continue if it reports a failure.
+7. `deploy/vps/deploy.sh route` adds the Caddy block. It aborts unless the host name already resolves to the VPS.
+8. `deploy/vps/deploy.sh backup-cron` installs the nightly backup.
 
 Read the generated administrator password on the server with `grep ADMIN_PASSWORD /opt/resqyn-fyp/.env`,
 sign in, then change it on the Account page.
