@@ -1,9 +1,13 @@
-# Full Resqyn stack in containers (production-like). Copy .env.example to .env and set real secrets first.
-#   docker compose up -d --build
-#   docker compose --profile tools run --rm migrate up
-# Only the web app and the API are published. Postgres, Redis and the AI service stay on the
-# private network, as in the deployment plan.
+# Full Resqyn stack in containers (production-like). Run `pnpm stack:init` once to create .env with
+# random secrets (or copy .env.example and set real secrets yourself), then:
+#   docker compose up -d --build        builds and starts everything; migrations run automatically
+#   pnpm stack:seed                     creates the demo accounts
+#   pnpm stack:import                   loads publications and studies for the six pilot diseases
+# Only the web app, the API and the local mail viewer are published. Postgres, Redis, GoTrue and
+# the AI service stay on the private network, as in the deployment plan.
 name: resqyn
+
+x-database-url: &database-url postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
 
 services:
   postgres:
@@ -13,7 +17,10 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
-    volumes: ['pgdata:/var/lib/postgresql/data']
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?set AUTH_DB_PASSWORD in .env}
+    volumes:
+      - 'pgdata:/var/lib/postgresql/data'
+      - './infra/auth/init-auth.sh:/docker-entrypoint-initdb.d/10-init-auth.sh:ro'
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
       interval: 5s
@@ -31,35 +38,82 @@ services:
       timeout: 3s
       retries: 5
 
+  # Applies db/migrations (schema, lookups, the six approved diseases) and exits.
   migrate:
     image: amacneil/dbmate:2
-    profiles: ['tools']
+    restart: 'no'
+    command: ['--wait', 'up']
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      DATABASE_URL: *database-url
       DBMATE_MIGRATIONS_DIR: /db/migrations
       DBMATE_NO_DUMP_SCHEMA: 'true'
     volumes: ['./db/migrations:/db/migrations:ro']
+
+  # Self-hosted Supabase Auth (GoTrue) on the same Postgres, see docs/adr/0002-auth-supabase-gotrue.md.
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.199.0
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_started }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: '9999'
+      API_EXTERNAL_URL: http://localhost:${WEB_PORT:-3000}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable&search_path=auth
+      GOTRUE_SITE_URL: http://localhost:${WEB_PORT:-3000}
+      GOTRUE_DISABLE_SIGNUP: 'false'
+      GOTRUE_JWT_SECRET: ${GOTRUE_JWT_SECRET:?set GOTRUE_JWT_SECRET in .env}
+      GOTRUE_JWT_EXP: ${GOTRUE_JWT_EXP:-900}
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true'
+      # Local use only: no confirmation e-mail round trip. Turn this off with a real SMTP server.
+      GOTRUE_MAILER_AUTOCONFIRM: 'true'
+      GOTRUE_PASSWORD_MIN_LENGTH: '12'
+      GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: 'true'
+      GOTRUE_SECURITY_REFRESH_TOKEN_REUSE_INTERVAL: '0'
+      GOTRUE_SMTP_HOST: mailpit
+      GOTRUE_SMTP_PORT: '1025'
+      GOTRUE_SMTP_ADMIN_EMAIL: no-reply@resqyn.local
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: '100'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:9999/health']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # Catches the e-mails GoTrue would send (password reset); viewer on http://localhost:${MAILPIT_PORT}.
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    restart: unless-stopped
+    ports: ['${MAILPIT_PORT:-8025}:8025']
 
   api:
     build:
       context: .
       dockerfile: docker/node-service.Dockerfile
       args: { PACKAGE: '@resqyn/api', ENTRY: dist/main.js }
+    image: resqyn/api:local
     restart: unless-stopped
     depends_on:
-      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
+      auth: { condition: service_healthy }
     environment:
       NODE_ENV: production
       PORT: '4000'
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:${WEB_PORT:-3000}}
+      DATABASE_URL: *database-url
       REDIS_URL: redis://redis:6379
       AI_SERVICE_URL: http://ai:8000
-    ports: ['4000:4000']
+      GOTRUE_URL: http://auth:9999
+      GOTRUE_JWT_SECRET: ${GOTRUE_JWT_SECRET}
+    ports: ['${API_PORT:-4000}:4000']
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://localhost:4000/health']
       interval: 15s
@@ -71,13 +125,40 @@ services:
       context: .
       dockerfile: docker/node-service.Dockerfile
       args: { PACKAGE: '@resqyn/workers', ENTRY: dist/index.js }
+    image: resqyn/workers:local
     restart: unless-stopped
     depends_on:
-      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      DATABASE_URL: *database-url
+      REDIS_URL: redis://redis:6379
+
+  # One-off commands (profile "tools"): docker compose --profile tools run --rm seed
+  seed:
+    image: resqyn/api:local
+    profiles: ['tools']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      auth: { condition: service_healthy }
+    command: ['node', 'dist/cli/seed.js']
+    environment:
+      DATABASE_URL: *database-url
+      GOTRUE_URL: http://auth:9999
+      DEMO_RESEARCHER_EMAIL: ${DEMO_RESEARCHER_EMAIL:-}
+      DEMO_RESEARCHER_PASSWORD: ${DEMO_RESEARCHER_PASSWORD:-}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+
+  import:
+    image: resqyn/workers:local
+    profiles: ['tools']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    command: ['node', 'dist/cli/import.js']
+    environment:
+      DATABASE_URL: *database-url
       REDIS_URL: redis://redis:6379
 
   ai:
@@ -101,11 +182,21 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-      args: { NEXT_PUBLIC_API_URL: '${NEXT_PUBLIC_API_URL:-http://localhost:4000}' }
+    image: resqyn/web:local
     restart: unless-stopped
     depends_on:
       api: { condition: service_healthy }
-    ports: ['3000:3000']
+    environment:
+      # Server-side calls from Next.js to the API stay on the private network.
+      API_URL: http://api:4000
+      # Plain http on localhost: set to "true" behind HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports: ['${WEB_PORT:-3000}:3000']
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:3000/health']
+      interval: 15s
+      timeout: 3s
+      retries: 5
 
 volumes:
   pgdata:
