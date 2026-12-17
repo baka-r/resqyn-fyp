@@ -10,6 +10,7 @@ export default function RegisterPage() {
       title="Create your account"
       description="Minimal details only. No patient data is collected."
       topOffset={61}
+      descriptionClassName="text-[13px]"
       footnote="Resqyn supports research only. It does not provide diagnosis or treatment advice."
     >
       <RegisterForm />

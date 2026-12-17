@@ -6,6 +6,7 @@ export function AuthCard({
   title,
   description,
   topOffset,
+  descriptionClassName = 'text-[15.7px]',
   footnote,
   children,
 }: {
@@ -13,6 +14,8 @@ export function AuthCard({
   description: string;
   /** Distance from the top of the page, as drawn in Figma. */
   topOffset: number;
+  /** Font size of the description; the two Figma screens draw it at different sizes. */
+  descriptionClassName?: string;
   footnote: string;
   children: ReactNode;
 }) {
@@ -32,7 +35,9 @@ export function AuthCard({
         >
           {title}
         </h1>
-        <p className="mt-[4px] text-[15.7px] leading-[22px] text-ink-secondary">{description}</p>
+        <p className={`mt-[4px] leading-[22px] text-ink-secondary ${descriptionClassName}`}>
+          {description}
+        </p>
         {children}
       </section>
       <p className="mt-[26px] whitespace-nowrap text-center text-[13px] leading-5 text-ink-secondary">
