@@ -1,0 +1,156 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06052800",
+          "briefTitle": "Agalsidase Beta Long-Term Treatment Outcome for Fabry Disease Patients With IVS4 Mutation in Taiwan",
+          "officialTitle": "An Observational Study of Enzyme Replacement Therapy-Naïve and Agalsidase Beta-Treated Fabry Disease Patients With GLA IVS4 919 G>A Mutation in Taiwan"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2023-09-13",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2026-10-07",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-12",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07872852",
+          "briefTitle": "Therapeutic Implications of CMR Low Native T1 in Non-treated Non-hypertrophic Females With Fabry Disease (FD)",
+          "officialTitle": "Therapeutic Implications of CMR Low Native T1 in Non-treated Non-hypertrophic Females With a Genetically Confirmed Diagnosis of Fabry Disease (FD)"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "startDateStruct": {
+            "date": "2026-11-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2033-05-01",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-14",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT02798458",
+          "briefTitle": "Evaluation of the Gastrointestinal Manifestation of Fabry's Disease",
+          "officialTitle": "Evaluation of the Gastrointestinal Manifestation of Fabry's Disease"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2016-05"
+          },
+          "completionDateStruct": {
+            "date": "2022-11",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2023-03-27",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry's Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03135197",
+          "briefTitle": "German Observational Multicenter Study of Patients With Fabry Disease Under Chaperone Therapy With Migalastat-HCl.",
+          "officialTitle": "German Observational Multicenter Study of Patients With Fabry Disease Under Chaperone Therapy With Migalastat-HCl."
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2017-06-08",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2020-06-30",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2021-01-05",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05186324",
+          "briefTitle": "Fabry Patient's Experience Of PegunigaLsidasE Alfa Monthly Infusion",
+          "officialTitle": "Fabry Patient's Experience Of PegunigaLsidasE Alfa Monthly Infusion - PEOPLE Study"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2022-01-26",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2022-08-31",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2023-03-21",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL"
+        }
+      }
+    }
+  ],
+  "nextPageToken": "ZVNj7o2Elu8o3lp9TMCnoL7umpOQJJxuYvWk2fcW"
+}

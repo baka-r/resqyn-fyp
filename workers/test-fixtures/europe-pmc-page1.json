@@ -1,0 +1,380 @@
+{
+  "version": "6.9",
+  "hitCount": 5663,
+  "nextCursorMark": "AoIIQRLXyCg1NjQ5OTM3OQ==",
+  "nextPageUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28%22Fabry+disease%22+OR+%22Fabry%27s+disease%22+OR+%22Anderson-Fabry+disease%22%29+AND+SRC%3AMED+AND+FIRST_PDATE%3A%5B2020-01-01+TO+2026-12-16%5D%29&cursorMark=AoIIQRLXyCg1NjQ5OTM3OQ%3D%3D&resultType=core&pageSize=3&format=json",
+  "request": {
+    "queryString": "((\"Fabry disease\" OR \"Fabry's disease\" OR \"Anderson-Fabry disease\") AND SRC:MED AND FIRST_PDATE:[2020-01-01 TO 2026-12-16])",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 3,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "43058399",
+        "source": "MED",
+        "pmid": "43058399",
+        "doi": "10.1186/s41824-026-00337-0",
+        "title": "⁶⁸Ga-FAPI PET/CT in cardiac Anderson-Fabry disease: novel insights into disease assessment from a case series.",
+        "authorString": "Fortuna I, Soeiro P, Moreira H, Faria T, Santos J, Vasconcelos M, Marques C, Oliveira A, Oliveira JP, Martins E.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Fortuna I",
+              "lastName": "Fortuna",
+              "firstName": "Inês",
+              "initials": "I",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7010-2104"
+              }
+            },
+            {
+              "fullName": "Soeiro P",
+              "lastName": "Soeiro",
+              "firstName": "Paula",
+              "initials": "P"
+            },
+            {
+              "fullName": "Moreira H",
+              "lastName": "Moreira",
+              "firstName": "Helena",
+              "initials": "H"
+            },
+            {
+              "fullName": "Faria T",
+              "lastName": "Faria",
+              "firstName": "Teresa",
+              "initials": "T"
+            },
+            {
+              "fullName": "Santos J",
+              "lastName": "Santos",
+              "firstName": "Janete",
+              "initials": "J"
+            },
+            {
+              "fullName": "Vasconcelos M",
+              "lastName": "Vasconcelos",
+              "firstName": "Mariana",
+              "initials": "M"
+            },
+            {
+              "fullName": "Marques C",
+              "lastName": "Marques",
+              "firstName": "Catarina",
+              "initials": "C"
+            },
+            {
+              "fullName": "Oliveira A",
+              "lastName": "Oliveira",
+              "firstName": "Ana",
+              "initials": "A"
+            },
+            {
+              "fullName": "Oliveira JP",
+              "lastName": "Oliveira",
+              "firstName": "João Paulo",
+              "initials": "JP"
+            },
+            {
+              "fullName": "Martins E",
+              "lastName": "Martins",
+              "firstName": "Elisabete",
+              "initials": "E"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7010-2104"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "10",
+          "journalIssueId": 4303694,
+          "dateOfPublication": "2026 Nov",
+          "monthOfPublication": 11,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "EJNMMI Rep",
+            "title": "EJNMMI reports",
+            "essn": "3005-074X",
+            "issn": "3005-074X",
+            "isoabbreviation": "EJNMMI Rep",
+            "nlmid": "9918752082606676"
+          },
+          "printPublicationDate": "2026-11-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "50",
+        "abstractText": "Anderson-Fabry disease (AFD) is an X-linked lysosomal disorder in which cardiac involvement is the main cause of morbidity and mortality, manifesting as left ventricular hypertrophy, heart failure, arrhythmias, and myocardial fibrosis. Myocardial fibrosis is a key pathophysiological process associated with an adverse prognosis. While cardiac magnetic resonance (CMR) identifies established myocardial fibrosis, fibroblast activation protein inhibitor (FAPI) PET enables the molecular assessment of FAP-associated activity. By complementing conventional CMR parameters, including late gadolinium enhancement and native T1 mapping, FAPI PET may improve the characterization and phenotypic classification of cardiac involvement in Anderson-Fabry disease. We report three cases of AFD patients, who underwent Gallium-68-fibroblast activation protein inhibitor (⁶⁸Ga-FAPI) PET-CT as part of a prospective study designed to assess myocardial fibrosis. Overall, ⁶⁸Ga-FAPI uptake closely correlated with CMR findings, reinforcing the role of cardiac fibroblast activation as a relevant pathogenic mechanism in AFD. These findings highlight this new molecular imaging as a promising tool for early detection, risk stratification, and therapeutic guidance in AFD.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": ["Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-11-19",
+        "dateOfCreation": "2026-11-19",
+        "dateOfRevision": "2026-11-19",
+        "electronicPublicationDate": "2026-11-20",
+        "firstPublicationDate": "2026-11-20",
+        "firstIndexDate": "2026-11-20",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43164150",
+        "source": "MED",
+        "pmid": "43164150",
+        "doi": "10.33963/v.phj.116180",
+        "title": "Transcatheter edge-to-edge repair of the tricuspid valve in a patient with Anderson-Fabry disease.",
+        "authorString": "Pręgowska M, Byliniak W, Witkowski A, Pręgowski J, Skowroński J, Stokłosa P, Kłopotowski M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Pręgowska M",
+              "lastName": "Pręgowska",
+              "firstName": "Maria",
+              "initials": "M"
+            },
+            {
+              "fullName": "Byliniak W",
+              "lastName": "Byliniak",
+              "firstName": "Weronika",
+              "initials": "W"
+            },
+            {
+              "fullName": "Witkowski A",
+              "lastName": "Witkowski",
+              "firstName": "Adam",
+              "initials": "A"
+            },
+            {
+              "fullName": "Pręgowski J",
+              "lastName": "Pręgowski",
+              "firstName": "Jerzy",
+              "initials": "J"
+            },
+            {
+              "fullName": "Skowroński J",
+              "lastName": "Skowroński",
+              "firstName": "Jarosław",
+              "initials": "J"
+            },
+            {
+              "fullName": "Stokłosa P",
+              "lastName": "Stokłosa",
+              "firstName": "Patrycjusz",
+              "initials": "P"
+            },
+            {
+              "fullName": "Kłopotowski M",
+              "lastName": "Kłopotowski",
+              "firstName": "Mariusz",
+              "initials": "M"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4323136,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Kardiol Pol",
+            "title": "Kardiologia polska",
+            "essn": "1897-4279",
+            "issn": "0022-9032",
+            "isoabbreviation": "Kardiol Pol",
+            "nlmid": "0376352"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": ["Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-10",
+        "dateOfRevision": "2026-12-10",
+        "electronicPublicationDate": "2026-12-10",
+        "firstPublicationDate": "2026-12-10",
+        "firstIndexDate": "2026-12-11",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "42786928",
+        "source": "MED",
+        "pmid": "42786928",
+        "doi": "10.1097/rli.0000000000001314",
+        "title": "Gadopiclenol for Cardiac MRI: Comparison of Myocardial T1 Relaxation Times and Subjective Image Quality at Different Doses in Patients With Anderson-Fabry Disease.",
+        "authorString": "Kollmann AT, Huflage H, Dazeh RS, Bley TA, Hartung V.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Kollmann AT",
+              "lastName": "Kollmann",
+              "firstName": "Alena T",
+              "initials": "AT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0009-4110-1960"
+              }
+            },
+            {
+              "fullName": "Huflage H",
+              "lastName": "Huflage",
+              "firstName": "Henner",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2784-3257"
+              }
+            },
+            {
+              "fullName": "Dazeh RS",
+              "lastName": "Dazeh",
+              "firstName": "Ramin S",
+              "initials": "RS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0002-1660-9104"
+              }
+            },
+            {
+              "fullName": "Bley TA",
+              "lastName": "Bley",
+              "firstName": "Thorsten A",
+              "initials": "TA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9311-7985"
+              }
+            },
+            {
+              "fullName": "Hartung V",
+              "lastName": "Hartung",
+              "firstName": "Viktor",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6273-9172"
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9311-7985"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2784-3257"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6273-9172"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0002-1660-9104"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0009-4110-1960"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4253335,
+          "dateOfPublication": "2026 Sep",
+          "monthOfPublication": 9,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Invest Radiol",
+            "title": "Investigative radiology",
+            "essn": "1536-0210",
+            "issn": "0020-9996",
+            "isoabbreviation": "Invest Radiol",
+            "nlmid": "0045377"
+          },
+          "printPublicationDate": "2026-09-01"
+        },
+        "pubYear": "2026",
+        "abstractText": "<h4>Objectives</h4>Due to its high relaxivity, the second-generation gadolinium-based contrast agent gadopiclenol has been shown to provide equally high image quality with reduced gadolinium dose. Gadopiclenol has not yet been approved for cardiac magnetic resonance imaging (CMR). The aim of this observational feasibility study was to assess late gadolinium enhancement (LGE) image quality and myocardial T1 shortening after application of gadopiclenol at 2 dose levels in patients with Anderson-Fabry disease (AFD) undergoing 3 T CMR.<h4>Materials and methods</h4>In this retrospective single-center study, 133 CMR examinations were screened, and 32 patients met the eligibility criteria of AFD, gadopiclenol administration, documented contrast dose, and complete precontrast and postcontrast T1 mapping. Patients were grouped by dose (0.05 mmol/kg group, ranging from 0.04 to 0.07 mmol/kg vs. 0.1 mmol/kg group, ranging from 0.08 to 0.11 mmol/kg; n=16 each). Three readers independently rated LGE image quality using a 5-point Likert scale. Quantitative analysis included precontrast and postcontrast myocardial T1, ΔT1, and the relaxation rate ΔR1. Segment-level postcontrast effects were analyzed using a mixed-effects model adjusting for acquisition delay.<h4>Results</h4>Both dose levels, the 0.05 mmol/kg and the 0.1 mmol/kg gadopiclenol, resulted in diagnostic examinations with high subjective LGE image quality. The 0.1 mmol/kg group showed slightly higher ratings for overall image quality and bloodpool-to-myocardium contrast, although absolute differences were small and most examinations in the 0.05 mmol/kg group were still rated good to excellent. Native myocardial T1 did not differ between groups (1132.39±61.91 ms vs. 1132.84±53.39 ms; P=0.98). Postcontrast T1 shortening was greater at 0.1 mmol/kg. In segment-level analysis, the higher dose showed greater ΔR1 in all segments, which was statistically significant in unaffected segments (Δ=-0.37 1/s; P=0.003), but not in affected segments (Δ=-0.18 1/s; P=0.48).<h4>Conclusions</h4>In this retrospective 3 T AFD cohort, gadopiclenol provided high LGE image quality at both dose levels. While 0.1 mmol/kg produced slightly stronger qualitative and quantitative contrast effects, 0.05 mmol/kg remained technically feasible. These preliminary findings support that dose reduction to 0.05 mmol/kg gadopiclenol may be feasible in CMR. However, validation through prospective studies is needed before recommending lower-dose gadopiclenol broadly in routine CMR.",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": ["Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-09-25",
+        "dateOfRevision": "2026-09-25",
+        "electronicPublicationDate": "2026-09-25",
+        "firstPublicationDate": "2026-09-25",
+        "firstIndexDate": "2026-09-26",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

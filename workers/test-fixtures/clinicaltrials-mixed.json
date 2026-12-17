@@ -1,0 +1,209 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04073888",
+          "briefTitle": "Study of the Spermatic Characteristics of Patients With Fabry Disease",
+          "officialTitle": "Study of the Spermatic Characteristics of Patients With Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "startDateStruct": {
+            "date": "2009-02-20",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2013-10-18",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-18",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04519749",
+          "briefTitle": "An Open-label, Phase 1/2 Trial of Gene Therapy 4D-310 in Adults With Fabry Disease",
+          "officialTitle": "An Open-label, Phase 1/2 Trial of Gene Therapy 4D-310 in Adults With Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "startDateStruct": {
+            "date": "2020-09-01",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2030-06",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2024-04-08",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["PHASE1", "PHASE2"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06052800",
+          "briefTitle": "Agalsidase Beta Long-Term Treatment Outcome for Fabry Disease Patients With IVS4 Mutation in Taiwan",
+          "officialTitle": "An Observational Study of Enzyme Replacement Therapy-Naïve and Agalsidase Beta-Treated Fabry Disease Patients With GLA IVS4 919 G>A Mutation in Taiwan"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2023-09-13",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2026-10-07",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-12",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05413876",
+          "briefTitle": "Fabry Exercise Intolerance Study",
+          "officialTitle": "Fabry Exercise Intolerance Study (FEISTY)"
+        },
+        "statusModule": {
+          "overallStatus": "UNKNOWN",
+          "startDateStruct": {
+            "date": "2021-10-10",
+            "type": "ACTUAL"
+          },
+          "completionDateStruct": {
+            "date": "2024-01-02",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2023-08-24",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease", "Fabry Disease, Cardiac Variant"]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT02798458",
+          "briefTitle": "Evaluation of the Gastrointestinal Manifestation of Fabry's Disease",
+          "officialTitle": "Evaluation of the Gastrointestinal Manifestation of Fabry's Disease"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "startDateStruct": {
+            "date": "2016-05"
+          },
+          "completionDateStruct": {
+            "date": "2022-11",
+            "type": "ACTUAL"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2023-03-27",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry's Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["NA"]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT01476163",
+          "briefTitle": "Physician Initiated Expanded Access Request for Migalastat in Individual Patients With Fabry Disease",
+          "officialTitle": "Physician Initiated Expanded Access Request for Treatment Use of Migalastat Hydrochloride (AT1001), an Investigational Treatment for Individual Patients With Fabry Disease (AT1001-188)"
+        },
+        "statusModule": {
+          "overallStatus": "AVAILABLE",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-24",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "EXPANDED_ACCESS"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06819514",
+          "briefTitle": "The Safety and Efficacy of Intravenous EXG110 in Patients With Fabry Disease",
+          "officialTitle": "A Phase 1/2, Multicenter, Open-label,Dose-escalation Study to Evaluate the Safety and Efficacy of Intravenous EXG110 in Patients With Fabry Disease"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "startDateStruct": {
+            "date": "2025-03-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2028-03-15",
+            "type": "ESTIMATED"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2025-02-11",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["PHASE1", "PHASE2"]
+        }
+      }
+    }
+  ]
+}

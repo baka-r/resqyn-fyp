@@ -1,0 +1,3895 @@
+{
+  "version": "6.9",
+  "hitCount": 13,
+  "request": {
+    "queryString": "((\"Fabry disease\" OR \"Fabry's disease\") AND SRC:MED AND FIRST_PDATE:[2026-12-01 TO 2026-12-16])",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 100,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "43169453",
+        "source": "MED",
+        "pmid": "43169453",
+        "pmcid": "PMC13854062",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13854062"]
+        },
+        "doi": "10.5414/cncs112022",
+        "title": "Fabry disease - Diagnosis by manual urinalysis: Case series.",
+        "authorString": "Anghileri F, Sepúlveda RA, Huidobro E JP, Jalil R, Downey P.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Anghileri F",
+              "lastName": "Anghileri",
+              "firstName": "Fiorella",
+              "initials": "F"
+            },
+            {
+              "fullName": "Sepúlveda RA",
+              "lastName": "Sepúlveda",
+              "firstName": "Rodrigo A",
+              "initials": "RA"
+            },
+            {
+              "fullName": "Huidobro E JP",
+              "lastName": "Huidobro E",
+              "firstName": "Juan Pablo",
+              "initials": "JP"
+            },
+            {
+              "fullName": "Jalil R",
+              "lastName": "Jalil",
+              "firstName": "Roberto",
+              "initials": "R"
+            },
+            {
+              "fullName": "Downey P",
+              "lastName": "Downey",
+              "firstName": "Patricio",
+              "initials": "P"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": ["supporting_data"]
+        },
+        "journalInfo": {
+          "volume": "14",
+          "journalIssueId": 4120349,
+          "dateOfPublication": "2026 ",
+          "monthOfPublication": 0,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Clin Nephrol Case Stud",
+            "title": "Clinical nephrology. Case studies",
+            "essn": "2196-5293",
+            "issn": "2196-5293",
+            "nlmid": "101638685",
+            "isoabbreviation": "Clin Nephrol Case Stud"
+          },
+          "printPublicationDate": "2026-01-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "99-104",
+        "abstractText": "Fabry disease is a rare inborn error of metabolism caused by the accumulation of the sphingolipid Gb3 due to a deficiency of the enzyme α-galactosidase A. The disorder is multisystemic, primarily affecting heart, kidneys, nervous system, skin, endothelium, and intestine. Diagnostic suspicion can be difficult in late-onset cases. Due to the high prevalence of renal involvement, specific findings in manual urinalysis can be helpful for the early suspicion and diagnosis of this condition. We present 4 cases in adult patients in which manual urinalysis findings led to the suspicion of Fabry disease, guided the study, and ultimately allowed definitive diagnosis. All cases exhibited multisystem involvement in addition to chronic kidney disease. We emphasize the importance of performing manual urinalysis in all patients with chronic kidney disease when conducting an etiologic study.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic-eCollection",
+        "pubTypeList": {
+          "pubType": ["Journal Article", "Case Reports", "case-report"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "dateOfCompletion": "2026-12-11",
+        "dateOfCreation": "2026-12-11",
+        "dateOfRevision": "2026-12-12",
+        "electronicPublicationDate": "2026-12-07",
+        "firstPublicationDate": "2026-12-07",
+        "firstIndexDate": "2026-12-12",
+        "fullTextReceivedDate": "2026-12-12",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43123526",
+        "source": "MED",
+        "pmid": "43123526",
+        "pmcid": "PMC13839846",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13839846"]
+        },
+        "doi": "10.1016/j.jacasi.2026.09.032",
+        "title": "From Snapshot to Trajectory: A New Paradigm for Risk Stratification in Fabry Cardiomyopathy.",
+        "authorString": "Jefferies JL.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Jefferies JL",
+              "lastName": "Jefferies",
+              "firstName": "John L",
+              "initials": "JL"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "12",
+          "volume": "6",
+          "journalIssueId": 4324106,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "JACC Asia",
+            "title": "JACC. Asia",
+            "essn": "2772-3747",
+            "issn": "2772-3747",
+            "nlmid": "9918452380106676",
+            "isoabbreviation": "JACC Asia"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "3041-3043",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": ["Editorial"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by-nc-nd",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-02",
+        "dateOfCreation": "2026-12-02",
+        "dateOfRevision": "2026-12-06",
+        "firstPublicationDate": "2026-12-01",
+        "firstIndexDate": "2026-12-03",
+        "fullTextReceivedDate": "2026-12-09",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43108889",
+        "source": "MED",
+        "pmid": "43108889",
+        "doi": "10.1080/14779072.2026.2770954",
+        "title": "Treatment options for treatment-naïve Fabry disease with cardiac involvement.",
+        "authorString": "Lillo R, Pontecorvo S, Scarica V, Sicignano LL, Verrecchia E, Meucci MC, Iannaccone G, Landi F, Burzotta F, Graziani F.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Lillo R",
+              "lastName": "Lillo",
+              "firstName": "Rosa",
+              "initials": "R"
+            },
+            {
+              "fullName": "Pontecorvo S",
+              "lastName": "Pontecorvo",
+              "firstName": "Sara",
+              "initials": "S"
+            },
+            {
+              "fullName": "Scarica V",
+              "lastName": "Scarica",
+              "firstName": "Vincenzo",
+              "initials": "V"
+            },
+            {
+              "fullName": "Sicignano LL",
+              "lastName": "Sicignano",
+              "firstName": "Ludovico Luca",
+              "initials": "LL"
+            },
+            {
+              "fullName": "Verrecchia E",
+              "lastName": "Verrecchia",
+              "firstName": "Elena",
+              "initials": "E"
+            },
+            {
+              "fullName": "Meucci MC",
+              "lastName": "Meucci",
+              "firstName": "Maria Chiara",
+              "initials": "MC"
+            },
+            {
+              "fullName": "Iannaccone G",
+              "lastName": "Iannaccone",
+              "firstName": "Giulia",
+              "initials": "G"
+            },
+            {
+              "fullName": "Landi F",
+              "lastName": "Landi",
+              "firstName": "Francesco",
+              "initials": "F"
+            },
+            {
+              "fullName": "Burzotta F",
+              "lastName": "Burzotta",
+              "firstName": "Francesco",
+              "initials": "F"
+            },
+            {
+              "fullName": "Graziani F",
+              "lastName": "Graziani",
+              "firstName": "Francesca",
+              "initials": "F"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4322884,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Expert Rev Cardiovasc Ther",
+            "title": "Expert review of cardiovascular therapy",
+            "essn": "1744-8344",
+            "issn": "1477-9072",
+            "nlmid": "101182328",
+            "isoabbreviation": "Expert Rev Cardiovasc Ther"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "1-17",
+        "abstractText": "<h4>Introduction</h4>In Fabry disease (FD) cardiac involvement drives most morbidity and mortality. In treatment-naïve patients, identifying the optimal therapeutic window is critical, but diagnostic delay and gaps in consensus criteria result in many patients being undertreated or treated too late.<h4>Areas covered</h4>This review provides a clinically oriented synthesis of the therapeutic landscape of treatment-naïve FD with cardiac involvement. A literature search was performed in PubMed up to July 2026; we examined and summarized the evidence supporting enzyme replacement therapy and chaperone therapy, and discussed emerging approaches, including substrate reduction and gene-based therapies. Particular attention has been given to unresolved clinical debates that continue to remain central to treatment decisions in everyday practice, namely optimal timing of treatment initiation, management of heterozygous female patients, and stratification of arrhythmic risk.<h4>Expert opinion</h4>Current disease-specific therapies have meaningfully changed the natural history of FD, but the benefit they provide is critically contingent on early initiation, before irreversible myocardial fibrosis has developed. Widespread adoption of validated staging systems, sex-specific diagnostic and prognostic thresholds, and standardized imaging endpoints is a priority, and the greatest gains will likely come from the systematic integration of early diagnosis, individualized treatment strategies, and multidisciplinary expertise.",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": ["Review", "Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-11-30",
+        "dateOfRevision": "2026-12-08",
+        "electronicPublicationDate": "2026-12-08",
+        "firstPublicationDate": "2026-12-08",
+        "firstIndexDate": "2026-11-30",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43164150",
+        "source": "MED",
+        "pmid": "43164150",
+        "doi": "10.33963/v.phj.116180",
+        "title": "Transcatheter edge-to-edge repair of the tricuspid valve in a patient with Anderson-Fabry disease.",
+        "authorString": "Pręgowska M, Byliniak W, Witkowski A, Pręgowski J, Skowroński J, Stokłosa P, Kłopotowski M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Pręgowska M",
+              "lastName": "Pręgowska",
+              "firstName": "Maria",
+              "initials": "M"
+            },
+            {
+              "fullName": "Byliniak W",
+              "lastName": "Byliniak",
+              "firstName": "Weronika",
+              "initials": "W"
+            },
+            {
+              "fullName": "Witkowski A",
+              "lastName": "Witkowski",
+              "firstName": "Adam",
+              "initials": "A"
+            },
+            {
+              "fullName": "Pręgowski J",
+              "lastName": "Pręgowski",
+              "firstName": "Jerzy",
+              "initials": "J"
+            },
+            {
+              "fullName": "Skowroński J",
+              "lastName": "Skowroński",
+              "firstName": "Jarosław",
+              "initials": "J"
+            },
+            {
+              "fullName": "Stokłosa P",
+              "lastName": "Stokłosa",
+              "firstName": "Patrycjusz",
+              "initials": "P"
+            },
+            {
+              "fullName": "Kłopotowski M",
+              "lastName": "Kłopotowski",
+              "firstName": "Mariusz",
+              "initials": "M"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4323136,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Kardiol Pol",
+            "title": "Kardiologia polska",
+            "essn": "1897-4279",
+            "issn": "0022-9032",
+            "nlmid": "0376352",
+            "isoabbreviation": "Kardiol Pol"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": ["Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-10",
+        "dateOfRevision": "2026-12-10",
+        "electronicPublicationDate": "2026-12-10",
+        "firstPublicationDate": "2026-12-10",
+        "firstIndexDate": "2026-12-11",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43163472",
+        "source": "MED",
+        "pmid": "43163472",
+        "pmcid": "PMC13850601",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13850601"]
+        },
+        "doi": "10.1016/j.eclinm.2026.104375",
+        "title": "Immune response to enzyme replacement therapy in Fabry disease: current challenges and practical recommendations.",
+        "authorString": "Lenders M, Brand E.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Lenders M",
+              "lastName": "Lenders",
+              "firstName": "Malte",
+              "initials": "M"
+            },
+            {
+              "fullName": "Brand E",
+              "lastName": "Brand",
+              "firstName": "Eva",
+              "initials": "E"
+            }
+          ]
+        },
+        "journalInfo": {
+          "volume": "102",
+          "journalIssueId": 4316954,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "EClinicalMedicine",
+            "title": "EClinicalMedicine",
+            "essn": "2589-5370",
+            "issn": "2589-5370",
+            "nlmid": "101733727",
+            "isoabbreviation": "EClinicalMedicine"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "104375",
+        "abstractText": "Fabry disease (FD) is a rare X-linked lysosomal storage disorder caused by mutations in the α-galactosidase A gene. The lysosomal accumulation of the substrates globotriaosylceramide (Gb<sub>3</sub>) and globotriaosylsphingosine (lyso-Gb<sub>3</sub>) results in progressive renal and heart failure, and strokes, significantly limiting life expectancy in affected patients. Current treatment options include recombinant enzyme replacement therapies (ERTs) with intravenous agalsidase alfa, agalsidase every 2 weeks, or pegunigalsidase alfa every 2 or 4 weeks, respectively. ERT facilitates cellular Gb<sub>3</sub> clearance and an improvement of disease burden. However, ERT can also lead to infusion-associated reactions (IARs) resulting in reduced clinical safety and/or to the formation of neutralizing anti-drug antibodies (ADAs) leading to reduced therapy efficacy. This narrative review provides a summary of recommendations on how to mitigate IARs. It also offers guidance on when and how which patients should be tested for ADAs, the resulting therapeutic implications, and how it might be possible to prevent the formation of ADAs prior to initiating ERT through immunomodulatory pretreatment in future.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic-eCollection",
+        "pubTypeList": {
+          "pubType": ["review-article", "Review", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-10",
+        "dateOfCreation": "2026-12-10",
+        "dateOfRevision": "2026-12-11",
+        "electronicPublicationDate": "2026-12-02",
+        "firstPublicationDate": "2026-12-02",
+        "firstIndexDate": "2026-12-11",
+        "fullTextReceivedDate": "2026-12-10",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43132478",
+        "source": "MED",
+        "pmid": "43132478",
+        "doi": "10.1016/j.echo.2026.09.003",
+        "title": "Guidelines for the Multimodality Cardiovascular Imaging of Adult Patients with Genetic Cardiomyopathies: Recommendations from the American Society of Echocardiography in Collaboration with the Cardiovascular Imaging Society of the Inter-American Society of Cardiology and the Department of Cardiovascular Imaging of the Brazilian Society of Cardiology.",
+        "authorString": "Woo A, Doan TT, Abraham TP, Fine NM, Ignatowski D, Martinez H, Barros Pena JL, Sanborn DY, Spina S, Tavares de Melo MD, Tsang TSM, Vasquez Ortiz ZY, Campos Vieira ML, Yamat M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Woo A",
+              "lastName": "Woo",
+              "firstName": "Anna",
+              "initials": "A"
+            },
+            {
+              "fullName": "Doan TT",
+              "lastName": "Doan",
+              "firstName": "Tam T",
+              "initials": "TT"
+            },
+            {
+              "fullName": "Abraham TP",
+              "lastName": "Abraham",
+              "firstName": "Theodore P",
+              "initials": "TP"
+            },
+            {
+              "fullName": "Fine NM",
+              "lastName": "Fine",
+              "firstName": "Nowell M",
+              "initials": "NM"
+            },
+            {
+              "fullName": "Ignatowski D",
+              "lastName": "Ignatowski",
+              "firstName": "Denise",
+              "initials": "D"
+            },
+            {
+              "fullName": "Martinez H",
+              "lastName": "Martinez",
+              "firstName": "Hugo",
+              "initials": "H"
+            },
+            {
+              "fullName": "Barros Pena JL",
+              "lastName": "Barros Pena",
+              "firstName": "Jose Luiz",
+              "initials": "JL"
+            },
+            {
+              "fullName": "Sanborn DY",
+              "lastName": "Sanborn",
+              "firstName": "Danita Y",
+              "initials": "DY"
+            },
+            {
+              "fullName": "Spina S",
+              "lastName": "Spina",
+              "firstName": "Salvador",
+              "initials": "S"
+            },
+            {
+              "fullName": "Tavares de Melo MD",
+              "lastName": "Tavares de Melo",
+              "firstName": "Marcelo Dantas",
+              "initials": "MD"
+            },
+            {
+              "fullName": "Tsang TSM",
+              "lastName": "Tsang",
+              "firstName": "Teresa S M",
+              "initials": "TSM"
+            },
+            {
+              "fullName": "Vasquez Ortiz ZY",
+              "lastName": "Vasquez Ortiz",
+              "firstName": "Zuilma Yurith",
+              "initials": "ZY",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5956-7333"
+              }
+            },
+            {
+              "fullName": "Campos Vieira ML",
+              "lastName": "Campos Vieira",
+              "firstName": "Marcelo Luiz",
+              "initials": "ML"
+            },
+            {
+              "fullName": "Yamat M",
+              "lastName": "Yamat",
+              "firstName": "Megan",
+              "initials": "M"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5956-7333"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": ["altmetrics"]
+        },
+        "journalInfo": {
+          "issue": "12",
+          "volume": "39",
+          "journalIssueId": 4327420,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "J Am Soc Echocardiogr",
+            "title": "Journal of the American Society of Echocardiography : official publication of the American Society of Echocardiography",
+            "essn": "1097-6795",
+            "issn": "0894-7317",
+            "nlmid": "8801388",
+            "isoabbreviation": "J Am Soc Echocardiogr"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "1103-1145",
+        "abstractText": "Genetic cardiomyopathies encompass a diverse group of inherited disorders that affect myocardial structure, function, and electrical stability, resulting in heterogeneous phenotypes including increased ventricular wall thickness, ventricular dilation with systolic dysfunction, and a predominant arrhythmogenic phenotype. Advances in multimodality cardiovascular imaging, particularly echocardiography, cardiac magnetic resonance, computed tomography, and nuclear techniques, have improved diagnostic precision, facilitated early detection of subclinical disease, and refined risk stratification and treatment monitoring. This document outlines imaging-based evaluation and management strategies for major genetic cardiomyopathies, including hypertrophic cardiomyopathy, Fabry disease, mucopolysaccharidoses, glycogen storage disorders, Friedreich ataxia, variant transthyretin amyloidosis, familial dilated cardiomyopathy, and arrhythmogenic cardiomyopathy. Key imaging features, phenotype-specific considerations, and surveillance recommendations are synthesized to guide clinical decision-making, support family screening, and identify prognostic markers across disease subtypes.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": ["Practice Guideline", "Journal Article"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-06",
+        "dateOfCreation": "2026-12-03",
+        "dateOfRevision": "2026-12-06",
+        "firstPublicationDate": "2026-12-01",
+        "firstIndexDate": "2026-12-05",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43149409",
+        "source": "MED",
+        "pmid": "43149409",
+        "doi": "10.1016/j.reumae.2026.502254",
+        "title": "Chloroquine-induced phospholipidosis: A case report.",
+        "authorString": "Espir-Sánchez MJ, Arango-Guerra P, Gómez-Villalobos JS, Taborda-Murillo A, Orejuela-Erazo JA.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Espir-Sánchez MJ",
+              "lastName": "Espir-Sánchez",
+              "firstName": "María José",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Arango-Guerra P",
+              "lastName": "Arango-Guerra",
+              "firstName": "Pablo",
+              "initials": "P"
+            },
+            {
+              "fullName": "Gómez-Villalobos JS",
+              "lastName": "Gómez-Villalobos",
+              "firstName": "Juan Sebastián",
+              "initials": "JS"
+            },
+            {
+              "fullName": "Taborda-Murillo A",
+              "lastName": "Taborda-Murillo",
+              "firstName": "Alejandra",
+              "initials": "A"
+            },
+            {
+              "fullName": "Orejuela-Erazo JA",
+              "lastName": "Orejuela-Erazo",
+              "firstName": "Janine Andrea",
+              "initials": "JA"
+            }
+          ]
+        },
+        "journalInfo": {
+          "journalIssueId": 4324841,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Reumatol Clin (Engl Ed)",
+            "title": "Reumatologia clinica",
+            "essn": "2173-5743",
+            "issn": "2173-5743",
+            "nlmid": "101717526",
+            "isoabbreviation": "Reumatol Clin (Engl Ed)"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "502254",
+        "abstractText": "Chloroquine-induced phospholipidosis (PLD) is characterised by the intrapodocytic accumulation of myeloid bodies, a histological finding that is difficult to distinguish from Fabry disease. This entity represents a significant diagnostic challenge in patients with systemic lupus erythematosus (SLE) who develop proteinuria following prolonged exposure to the drug. We report the case of a patient with SLE and a history of chloroquine exposure, in whom normal α-galactosidase A enzyme activity was key to confirming the diagnosis of drug toxicity.",
+        "publicationStatus": "aheadofprint",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": ["Journal Article", "Case Reports"]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-07",
+        "dateOfRevision": "2026-12-07",
+        "electronicPublicationDate": "2026-12-07",
+        "firstPublicationDate": "2026-12-07",
+        "firstIndexDate": "2026-12-08",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "42702502",
+        "source": "MED",
+        "pmid": "42702502",
+        "pmcid": "PMC13847584",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13847584"]
+        },
+        "doi": "10.1093/eurheartj/ehag596",
+        "title": "Reconciling evidence-based and personalized medicine: perspectives in heart failure and cardiomyopathies.",
+        "authorString": "Finocchiaro G, Perotto M, Merlo M, Lüscher TF, McKenna WJ, Sinagra G.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Finocchiaro G",
+              "lastName": "Finocchiaro",
+              "firstName": "Gherardo",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0006-7040-2832"
+              }
+            },
+            {
+              "fullName": "Perotto M",
+              "lastName": "Perotto",
+              "firstName": "Maria",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8252-2934"
+              }
+            },
+            {
+              "fullName": "Merlo M",
+              "lastName": "Merlo",
+              "firstName": "Marco",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1022-3131"
+              }
+            },
+            {
+              "fullName": "Lüscher TF",
+              "lastName": "Lüscher",
+              "firstName": "Thomas F",
+              "initials": "TF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5259-538X"
+              }
+            },
+            {
+              "fullName": "McKenna WJ",
+              "lastName": "McKenna",
+              "firstName": "William J",
+              "initials": "WJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7994-2460"
+              }
+            },
+            {
+              "fullName": "Sinagra G",
+              "lastName": "Sinagra",
+              "firstName": "Gianfranco",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2700-8478"
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7994-2460"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8252-2934"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1022-3131"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5259-538X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2700-8478"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0006-7040-2832"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": ["altmetrics", "supporting_data"]
+        },
+        "journalInfo": {
+          "issue": "46",
+          "volume": "47",
+          "journalIssueId": 4329683,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Eur Heart J",
+            "title": "European heart journal",
+            "essn": "1522-9645",
+            "issn": "0195-668X",
+            "nlmid": "8006263",
+            "isoabbreviation": "Eur Heart J"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "6882-6895",
+        "abstractText": "In the modern era of cardiovascular medicine, clinicians and researchers stand at a pivotal crossroads between the paradigms of evidence-based medicine (EBM) and personalized medicine (PM). This tension is particularly palpable in the management of heart failure (HF) and inherited cardiomyopathies, heterogeneous conditions with complex pathophysiology and variable individual trajectories. While EBM has shaped practice through robust clinical trials and guideline-directed therapies, PM challenges us to consider the uniqueness of the patient beyond population averages. This dilemma is clear when considering that EBM is extensive and robust in the field of HF, instead, high-quality evidence remains relatively scarce for inherited cardiomyopathies, which may often result in HF, further highlighting the critical role of PM in this domain. The divergence underscores a critical epistemological and practical issue: how can clinicians reconcile the generalizability of EBM with the specificity demanded by PM? This review critically examines the philosophical foundations and clinical implications of this paradigm interplay, with a focus on HF and cardiomyopathies. It explores emerging strategies that aim to bridge the gap between standardized care and individualized management. Finally, it proposes a conceptual framework for harmonizing EBM and PM, advocating for a dynamic, context-sensitive approach that leverages the strengths of both paradigms to optimize patient outcomes in an era of personalized cardiovascular care.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": ["review-article", "Review", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "dateOfCompletion": "2026-12-08",
+        "dateOfCreation": "2026-09-06",
+        "dateOfRevision": "2026-12-09",
+        "firstPublicationDate": "2026-12-01",
+        "firstIndexDate": "2026-09-07",
+        "fullTextReceivedDate": "2026-12-10",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43176431",
+        "source": "MED",
+        "pmid": "43176431",
+        "pmcid": "PMC13859474",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13859474"]
+        },
+        "doi": "10.3390/ijms272310993",
+        "title": "Genetic and Epigenetic Insights of Rare Diseases in Saudi Arabia.",
+        "authorString": "Alotaibi AG, Alqubaishi FA, Aljohani SA, Almutairi AS.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Alotaibi AG",
+              "lastName": "Alotaibi",
+              "firstName": "Aminah G",
+              "initials": "AG"
+            },
+            {
+              "fullName": "Alqubaishi FA",
+              "lastName": "Alqubaishi",
+              "firstName": "Fatimah A",
+              "initials": "FA"
+            },
+            {
+              "fullName": "Aljohani SA",
+              "lastName": "Aljohani",
+              "firstName": "Shadi A",
+              "initials": "SA"
+            },
+            {
+              "fullName": "Almutairi AS",
+              "lastName": "Almutairi",
+              "firstName": "Amal S",
+              "initials": "AS"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "23",
+          "volume": "27",
+          "journalIssueId": 4332812,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Int J Mol Sci",
+            "title": "International journal of molecular sciences",
+            "essn": "1422-0067",
+            "issn": "1422-0067",
+            "nlmid": "101092791",
+            "isoabbreviation": "Int J Mol Sci"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "10993",
+        "abstractText": "Rare diseases are individually uncommon but collectively affect millions of people and create substantial diagnostic, therapeutic, and health-planning challenges. This narrative review focuses on six disease groups with documented relevance to Saudi Arabia: familial Mediterranean fever (FMF), autosomal recessive polycystic kidney disease (ARPKD), lysosomal storage disorders (LSDs), spinal muscular atrophy (SMA), cystic fibrosis (CF), and beta-thalassemia. For each group, we summarize disease-associated genes and major pathogenic variants, genotype-phenotype relationships, available standard-of-care and emerging therapies, and the evidence for epigenetic regulation, including DNA methylation, histone modification, chromatin remodeling, and non-coding RNAs. We explicitly distinguish epigenetic findings directly demonstrated in Saudi cohorts from evidence obtained in non-Saudi populations and from proposed future applications in Saudi Arabia. Direct Saudi rare-disease genotype-epigenotype evidence remains limited; accordingly, epigenetic mechanisms are presented as demonstrated, suggested, or hypothetical rather than as established explanations for phenotypic variability. We also distinguish population-based Saudi estimates from referral-center or regional data and identify important epidemiological gaps. Consanguinity, founder effects, and population-specific alleles contribute to the burden of autosomal-recessive disease in Saudi Arabia, while the Saudi Genome Program provides an important infrastructure for future variant discovery, diagnosis, and precision medicine. Integrating genomic, epigenomic, clinical, and registry data could improve early diagnosis, treatment selection, genetic counseling, and health-system planning in Saudi Arabia.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": ["review-article", "Review", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-12",
+        "dateOfRevision": "2026-12-13",
+        "electronicPublicationDate": "2026-12-04",
+        "firstPublicationDate": "2026-12-04",
+        "firstIndexDate": "2026-12-13",
+        "fullTextReceivedDate": "2026-12-12",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43098977",
+        "source": "MED",
+        "pmid": "43098977",
+        "pmcid": "PMC13812195",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13812195"]
+        },
+        "doi": "10.1111/cts.70787",
+        "title": "Rewriting the Safety Script: Including Children Early in Clinical Trials.",
+        "authorString": "Summar ML, Woodcock J, Rutter JL, Gavin P, Bartek RJ, Yao LP, Pediatric Inclusion Alliance.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Summar ML",
+              "lastName": "Summar",
+              "firstName": "Marshall L",
+              "initials": "ML",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8920-0110"
+              }
+            },
+            {
+              "fullName": "Woodcock J",
+              "lastName": "Woodcock",
+              "firstName": "Janet",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3241-1958"
+              }
+            },
+            {
+              "fullName": "Rutter JL",
+              "lastName": "Rutter",
+              "firstName": "Joni L",
+              "initials": "JL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6502-2361"
+              }
+            },
+            {
+              "fullName": "Gavin P",
+              "lastName": "Gavin",
+              "firstName": "Pamela",
+              "initials": "P"
+            },
+            {
+              "fullName": "Bartek RJ",
+              "lastName": "Bartek",
+              "firstName": "Ronald J",
+              "initials": "RJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-8439-5465"
+              }
+            },
+            {
+              "fullName": "Yao LP",
+              "lastName": "Yao",
+              "firstName": "Lynne P",
+              "initials": "LP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0004-7611-217X"
+              }
+            },
+            {
+              "collectiveName": "Pediatric Inclusion Alliance"
+            }
+          ]
+        },
+        "investigatorList": {
+          "investigator": [
+            {
+              "fullName": "Allen AJ",
+              "lastName": "Allen",
+              "firstName": "A J",
+              "initials": "AJ"
+            },
+            {
+              "fullName": "Batabyal R",
+              "lastName": "Batabyal",
+              "firstName": "Rachael",
+              "initials": "R"
+            },
+            {
+              "fullName": "Briscoe C",
+              "lastName": "Briscoe",
+              "firstName": "Christina",
+              "initials": "C"
+            },
+            {
+              "fullName": "Cabello JF",
+              "lastName": "Cabello",
+              "firstName": "Juan Francisco",
+              "initials": "JF"
+            },
+            {
+              "fullName": "Carroll W",
+              "lastName": "Carroll",
+              "firstName": "Wendi",
+              "initials": "W"
+            },
+            {
+              "fullName": "Cherry J",
+              "lastName": "Cherry",
+              "firstName": "Jon",
+              "initials": "J"
+            },
+            {
+              "fullName": "Cleary M",
+              "lastName": "Cleary",
+              "firstName": "Michele",
+              "initials": "M"
+            },
+            {
+              "fullName": "Gallagher K",
+              "lastName": "Gallagher",
+              "firstName": "Kerri",
+              "initials": "K"
+            },
+            {
+              "fullName": "Hassett E",
+              "lastName": "Hassett",
+              "firstName": "Elizabeth",
+              "initials": "E"
+            },
+            {
+              "fullName": "Larkindale J",
+              "lastName": "Larkindale",
+              "firstName": "Jane",
+              "initials": "J"
+            },
+            {
+              "fullName": "Marks P",
+              "lastName": "Marks",
+              "firstName": "Peter",
+              "initials": "P"
+            },
+            {
+              "fullName": "Martin J",
+              "lastName": "Martin",
+              "firstName": "Jewell",
+              "initials": "J"
+            },
+            {
+              "fullName": "Roshan Lal T",
+              "lastName": "Roshan Lal",
+              "firstName": "Tamanna",
+              "initials": "T"
+            },
+            {
+              "fullName": "Ryan P",
+              "lastName": "Ryan",
+              "firstName": "Patrick",
+              "initials": "P"
+            },
+            {
+              "fullName": "Singleton S",
+              "lastName": "Singleton",
+              "firstName": "Sara",
+              "initials": "S"
+            },
+            {
+              "fullName": "Spoon R",
+              "lastName": "Spoon",
+              "firstName": "Robyn",
+              "initials": "R"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8920-0110"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6502-2361"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3241-1958"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-8439-5465"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0004-7611-217X"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "12",
+          "volume": "19",
+          "journalIssueId": 4318011,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Clin Transl Sci",
+            "title": "Clinical and translational science",
+            "essn": "1752-8062",
+            "issn": "1752-8054",
+            "nlmid": "101474067",
+            "isoabbreviation": "Clin Transl Sci"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "e70787",
+        "abstractText": "Pediatric patients are routinely excluded from pre-approval clinical trials and instead receive medications off-label-an exposure pattern that, while declining, still affects roughly one in four pediatric hospital visits and more than half of inpatient and ambulatory visits. The adult-first paradigm of drug development presumes that adult safety data can be extrapolated to children, but developmental differences in absorption, distribution, metabolism, excretion, and immune response mean that adult data often fail to predict the pediatric safety profile, particularly in serious and rare diseases. We reviewed clinical trial data, regulatory documents, and case reports of rare disease therapeutics to identify situations in which pediatric safety profiles diverged from adult experience. Ivacaftor, considered safe in adults, caused liver enzyme elevations in young children; nusinersen (minimal adult data) produced hypersensitivity reactions in infants; and cerliponase alfa, studied only in children, caused hypersensitivity in nearly half of patients. Even when adult and pediatric safety profiles broadly converge-as with hydroxyurea or enzyme replacement therapies-optimal dosing and monitoring may still require pediatric-specific data. Adaptive and age-stratified designs, supported by pharmacometric and real-world data tools, offer feasible, safe pathways to generate pediatric safety data earlier, reduce off-label exposure, and accelerate access to appropriately dosed, evidence-based therapies for children. Pediatric inclusion can be conducted safely with appropriate monitoring, because specific ethical safeguards that apply to research conducted in children do not automatically preclude early pediatric inclusion or pediatric-first therapeutic development. This Review argues that early pediatric inclusion in clinical trials is scientifically necessary, ethically required, and safely conducted.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": ["review-article", "Review", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by-nc",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-11-26",
+        "dateOfCreation": "2026-11-26",
+        "dateOfRevision": "2026-11-28",
+        "firstPublicationDate": "2026-12-01",
+        "firstIndexDate": "2026-11-27",
+        "fullTextReceivedDate": "2026-11-28",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43176550",
+        "source": "MED",
+        "pmid": "43176550",
+        "pmcid": "PMC13859689",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13859689"]
+        },
+        "doi": "10.3390/ijms272311114",
+        "title": "Left Ventricular Remodelling and Dysfunction in Obesity: Therapeutic Approach According to Cardiovascular-Kidney-Metabolic (CKM) Stages.",
+        "authorString": "Sciacqua A, Armentaro G, Mariano E, Tricarico L, Salzano A, La Marca A, Crisci G, Carluccio E, Sisti N, Intravaia RCM, Riccardi M, Inciardi RM, Lombardi CM, Barillà F, Severino P, Mandoli GE, Severini G, Cassano V, Pastura CA, Cardile C, Aimo A, Basile P, Carella MC, Dioguardi E, Mercurio V, Cuomo A, Galati G, Nodari S, Arabia G, Monzo L, Madaudo C, Parlati A, Martini L, Schiavo A, D'Amato A, Indennidate C, Visco V, Ciccarelli M, Paolillo S, Filardi PP, Sinagra G, Correale M, Italian Society Of Cardiology Working Group On Heart Failure.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Sciacqua A",
+              "lastName": "Sciacqua",
+              "firstName": "Angela",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1674-5317"
+              }
+            },
+            {
+              "fullName": "Armentaro G",
+              "lastName": "Armentaro",
+              "firstName": "Giuseppe",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9775-9715"
+              }
+            },
+            {
+              "fullName": "Mariano E",
+              "lastName": "Mariano",
+              "firstName": "Enrica",
+              "initials": "E"
+            },
+            {
+              "fullName": "Tricarico L",
+              "lastName": "Tricarico",
+              "firstName": "Lucia",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4461-1885"
+              }
+            },
+            {
+              "fullName": "Salzano A",
+              "lastName": "Salzano",
+              "firstName": "Andrea",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2352-2103"
+              }
+            },
+            {
+              "fullName": "La Marca A",
+              "lastName": "La Marca",
+              "firstName": "Antonella",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4954-1521"
+              }
+            },
+            {
+              "fullName": "Crisci G",
+              "lastName": "Crisci",
+              "firstName": "Giulia",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-8845-7010"
+              }
+            },
+            {
+              "fullName": "Carluccio E",
+              "lastName": "Carluccio",
+              "firstName": "Erberto",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9296-4397"
+              }
+            },
+            {
+              "fullName": "Sisti N",
+              "lastName": "Sisti",
+              "firstName": "Nicolò",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1795-855X"
+              }
+            },
+            {
+              "fullName": "Intravaia RCM",
+              "lastName": "Intravaia",
+              "firstName": "Rita Cristina Myriam",
+              "initials": "RCM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-0285-6038"
+              }
+            },
+            {
+              "fullName": "Riccardi M",
+              "lastName": "Riccardi",
+              "firstName": "Mauro",
+              "initials": "M"
+            },
+            {
+              "fullName": "Inciardi RM",
+              "lastName": "Inciardi",
+              "firstName": "Riccardo Maria",
+              "initials": "RM"
+            },
+            {
+              "fullName": "Lombardi CM",
+              "lastName": "Lombardi",
+              "firstName": "Carlo Mario",
+              "initials": "CM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8040-0324"
+              }
+            },
+            {
+              "fullName": "Barillà F",
+              "lastName": "Barillà",
+              "firstName": "Francesco",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0594-7212"
+              }
+            },
+            {
+              "fullName": "Severino P",
+              "lastName": "Severino",
+              "firstName": "Paolo",
+              "initials": "P",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6211-4482"
+              }
+            },
+            {
+              "fullName": "Mandoli GE",
+              "lastName": "Mandoli",
+              "firstName": "Giulia Elena",
+              "initials": "GE",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3184-3006"
+              }
+            },
+            {
+              "fullName": "Severini G",
+              "lastName": "Severini",
+              "firstName": "Giandomenico",
+              "initials": "G"
+            },
+            {
+              "fullName": "Cassano V",
+              "lastName": "Cassano",
+              "firstName": "Velia",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0793-1225"
+              }
+            },
+            {
+              "fullName": "Pastura CA",
+              "lastName": "Pastura",
+              "firstName": "Carlo Alberto",
+              "initials": "CA"
+            },
+            {
+              "fullName": "Cardile C",
+              "lastName": "Cardile",
+              "firstName": "Christian",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0008-0145-8597"
+              }
+            },
+            {
+              "fullName": "Aimo A",
+              "lastName": "Aimo",
+              "firstName": "Alberto",
+              "initials": "A"
+            },
+            {
+              "fullName": "Basile P",
+              "lastName": "Basile",
+              "firstName": "Paolo",
+              "initials": "P",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2327-7585"
+              }
+            },
+            {
+              "fullName": "Carella MC",
+              "lastName": "Carella",
+              "firstName": "Maria Cristina",
+              "initials": "MC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5094-2237"
+              }
+            },
+            {
+              "fullName": "Dioguardi E",
+              "lastName": "Dioguardi",
+              "firstName": "Ezio",
+              "initials": "E"
+            },
+            {
+              "fullName": "Mercurio V",
+              "lastName": "Mercurio",
+              "firstName": "Valentina",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9448-2762"
+              }
+            },
+            {
+              "fullName": "Cuomo A",
+              "lastName": "Cuomo",
+              "firstName": "Alessandra",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5781-2865"
+              }
+            },
+            {
+              "fullName": "Galati G",
+              "lastName": "Galati",
+              "firstName": "Giuseppe",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8001-1249"
+              }
+            },
+            {
+              "fullName": "Nodari S",
+              "lastName": "Nodari",
+              "firstName": "Savina",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6650-1735"
+              }
+            },
+            {
+              "fullName": "Arabia G",
+              "lastName": "Arabia",
+              "firstName": "Gianmarco",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2715-2923"
+              }
+            },
+            {
+              "fullName": "Monzo L",
+              "lastName": "Monzo",
+              "firstName": "Luca",
+              "initials": "L"
+            },
+            {
+              "fullName": "Madaudo C",
+              "lastName": "Madaudo",
+              "firstName": "Cristina",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9151-4335"
+              }
+            },
+            {
+              "fullName": "Parlati A",
+              "lastName": "Parlati",
+              "firstName": "Antonio",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0005-2297-7845"
+              }
+            },
+            {
+              "fullName": "Martini L",
+              "lastName": "Martini",
+              "firstName": "Luca",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7596-2963"
+              }
+            },
+            {
+              "fullName": "Schiavo A",
+              "lastName": "Schiavo",
+              "firstName": "Alessandra",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8954-2142"
+              }
+            },
+            {
+              "fullName": "D'Amato A",
+              "lastName": "D'Amato",
+              "firstName": "Andrea",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8227-2154"
+              }
+            },
+            {
+              "fullName": "Indennidate C",
+              "lastName": "Indennidate",
+              "firstName": "Carla",
+              "initials": "C"
+            },
+            {
+              "fullName": "Visco V",
+              "lastName": "Visco",
+              "firstName": "Valeria",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2197-5355"
+              }
+            },
+            {
+              "fullName": "Ciccarelli M",
+              "lastName": "Ciccarelli",
+              "firstName": "Michele",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2379-1960"
+              }
+            },
+            {
+              "fullName": "Paolillo S",
+              "lastName": "Paolillo",
+              "firstName": "Stefania",
+              "initials": "S"
+            },
+            {
+              "fullName": "Filardi PP",
+              "lastName": "Filardi",
+              "firstName": "Pasquale Perrone",
+              "initials": "PP"
+            },
+            {
+              "fullName": "Sinagra G",
+              "lastName": "Sinagra",
+              "firstName": "Gianfranco",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2700-8478"
+              }
+            },
+            {
+              "fullName": "Correale M",
+              "lastName": "Correale",
+              "firstName": "Michele",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7863-253X"
+              }
+            },
+            {
+              "fullName": "Italian Society Of Cardiology Working Group On Heart Failure",
+              "lastName": "Italian Society Of Cardiology Working Group On Heart Failure"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6211-4482"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8227-2154"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9775-9715"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0793-1225"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2197-5355"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2327-7585"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2715-2923"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3184-3006"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5094-2237"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5781-2865"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6650-1735"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7596-2963"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7863-253X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8001-1249"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8040-0324"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8954-2142"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9151-4335"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9296-4397"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9448-2762"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0594-7212"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1674-5317"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1795-855X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2352-2103"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2379-1960"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2700-8478"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4461-1885"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4954-1521"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-0285-6038"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-8845-7010"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0005-2297-7845"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0008-0145-8597"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "23",
+          "volume": "27",
+          "journalIssueId": 4332812,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Int J Mol Sci",
+            "title": "International journal of molecular sciences",
+            "essn": "1422-0067",
+            "issn": "1422-0067",
+            "nlmid": "101092791",
+            "isoabbreviation": "Int J Mol Sci"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "11114",
+        "abstractText": "Obesity is now recognized as the predominant phenotype of heart failure with preserved ejection fraction (HFpEF), driving left ventricular remodelling through epicardial and visceral adiposity, adipokine dysregulation, systemic inflammation, coronary microvascular dysfunction, and impaired myocardial energetics. This review summarizes the pathophysiology linking obesity to left ventricular dysfunction across the cardiovascular-kidney-metabolic (CKM) continuum, the emerging \"adipokine hypothesis\" of HFpEF, and the biology of incretin hormones (GLP-1, GIP, and glucagon) and their receptor agonists. We then review the clinical evidence for sodium-glucose cotransporter-2 inhibitors (SGLT2i) and incretin-based therapies (GLP-1 receptor agonists, dual GIP/GLP-1 receptor agonists, and triple agonists) in randomized cardiovascular and heart failure outcome trials, their anti-inflammatory, anti-fibrotic, and anti-atherosclerotic mechanisms, and their comparative clinical profiles. Finally, we discuss precision-medicine approaches to phenotyping obesity-related HFpEF, integrating imaging, circulating biomarkers, and multi-omics data to identify patients most likely to benefit from incretin-based therapy. SGLT2 inhibitors and incretin-based therapies mark a transition from glucose-centered to cardiometabolic disease-modifying strategies in obesity-related heart failure, with complementary mechanisms that may support combination approaches guided by individual patient phenotype.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": ["review-article", "Review", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-12",
+        "dateOfRevision": "2026-12-13",
+        "electronicPublicationDate": "2026-12-07",
+        "firstPublicationDate": "2026-12-07",
+        "firstIndexDate": "2026-12-13",
+        "fullTextReceivedDate": "2026-12-12",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43171592",
+        "source": "MED",
+        "pmid": "43171592",
+        "pmcid": "PMC13862469",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13862469"]
+        },
+        "doi": "10.36660/abc.20260796",
+        "title": "Brazilian Guideline for Valvular Heart Disease - 2026.",
+        "authorString": "Tarasoutchi F, Fernandes JRC, Rosa VEE, Sampaio RO, Sepulveda DPL, Ramos AIO, Campos CAHM, Moraes Neto FR, Hüning AR, Kiyose AT, Abizaid A, Colafranceschi AS, Tagliari AP, Santis A, Brandão CMA, Weksler C, Nazzetta D, Bihan DCSL, Titinger DP, Nercolini DC, Togna DJD, Melo EFP, Saadi EK, Gaiotto FA, Jatene FB, Brito Junior FS, Tessari FC, Costa FDAD, Magalhães FMA, Ribeiro HB, Lobo Filho HG, Sacilotto I, Leal JCF, Arruda JA, Figueiredo Neto JA, Fonseca JHAPD, Pena JLB, Pires LT, Bassoli LOA, Kirschbaum M, Vieira MLC, Montera MW, Lopes MAAAM, Lopes MP, Dracoulakis MDA, Paixão MR, Foppa M, Cavalcante PN, Caramori PRA, Lemos Neto PA, Pessoa RS, Lopes RD, Nemoto RP, Saadi RP, Leite REGS, Rassi S, Accorsi TAD, Bignoto TC, Moises VA, Esteves V, Vaz VD, Nina VJDS, Avila WS, Esteves WAM.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Tarasoutchi F",
+              "lastName": "Tarasoutchi",
+              "firstName": "Flavio",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9964-3289"
+              }
+            },
+            {
+              "fullName": "Fernandes JRC",
+              "lastName": "Fernandes",
+              "firstName": "João Ricardo Cordeiro",
+              "initials": "JRC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0371-4060"
+              }
+            },
+            {
+              "fullName": "Rosa VEE",
+              "lastName": "Rosa",
+              "firstName": "Vitor Emer Egypto",
+              "initials": "VEE",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6521-2870"
+              }
+            },
+            {
+              "fullName": "Sampaio RO",
+              "lastName": "Sampaio",
+              "firstName": "Roney Orismar",
+              "initials": "RO",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7566-2426"
+              }
+            },
+            {
+              "fullName": "Sepulveda DPL",
+              "lastName": "Sepulveda",
+              "firstName": "Diana Patricia Lamprea",
+              "initials": "DPL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8055-2128"
+              }
+            },
+            {
+              "fullName": "Ramos AIO",
+              "lastName": "Ramos",
+              "firstName": "Auristela Isabel de Oliveira",
+              "initials": "AIO",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7180-5779"
+              }
+            },
+            {
+              "fullName": "Campos CAHM",
+              "lastName": "Campos",
+              "firstName": "Carlos Augusto Homem de Magalhães",
+              "initials": "CAHM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1734-6924"
+              }
+            },
+            {
+              "fullName": "Moraes Neto FR",
+              "lastName": "Moraes Neto",
+              "firstName": "Fernando Ribeiro de",
+              "initials": "FR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2193-5916"
+              }
+            },
+            {
+              "fullName": "Hüning AR",
+              "lastName": "Hüning",
+              "firstName": "Alberto Rodolpho",
+              "initials": "AR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3076-9860"
+              }
+            },
+            {
+              "fullName": "Kiyose AT",
+              "lastName": "Kiyose",
+              "firstName": "Alberto Takeshi",
+              "initials": "AT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0827-9021"
+              }
+            },
+            {
+              "fullName": "Abizaid A",
+              "lastName": "Abizaid",
+              "firstName": "Alexandre",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8689-9990"
+              }
+            },
+            {
+              "fullName": "Colafranceschi AS",
+              "lastName": "Colafranceschi",
+              "firstName": "Alexandre Siciliano",
+              "initials": "AS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0955-9225"
+              }
+            },
+            {
+              "fullName": "Tagliari AP",
+              "lastName": "Tagliari",
+              "firstName": "Ana Paula",
+              "initials": "AP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5325-4229"
+              }
+            },
+            {
+              "fullName": "Santis A",
+              "lastName": "Santis",
+              "firstName": "Antonio De",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2720-8595"
+              }
+            },
+            {
+              "fullName": "Brandão CMA",
+              "lastName": "Brandão",
+              "firstName": "Carlos Manuel de Almeida",
+              "initials": "CMA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4835-2449"
+              }
+            },
+            {
+              "fullName": "Weksler C",
+              "lastName": "Weksler",
+              "firstName": "Clara",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9991-3739"
+              }
+            },
+            {
+              "fullName": "Nazzetta D",
+              "lastName": "Nazzetta",
+              "firstName": "Daniella",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0007-2389-8203"
+              }
+            },
+            {
+              "fullName": "Bihan DCSL",
+              "lastName": "Bihan",
+              "firstName": "David Costa de Souza Le",
+              "initials": "DCSL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1919-164X"
+              }
+            },
+            {
+              "fullName": "Titinger DP",
+              "lastName": "Titinger",
+              "firstName": "David Provenzale",
+              "initials": "DP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8110-9934"
+              }
+            },
+            {
+              "fullName": "Nercolini DC",
+              "lastName": "Nercolini",
+              "firstName": "Deborah Christina",
+              "initials": "DC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6491-4811"
+              }
+            },
+            {
+              "fullName": "Togna DJD",
+              "lastName": "Togna",
+              "firstName": "Dorival Julio Della",
+              "initials": "DJD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7239-1974"
+              }
+            },
+            {
+              "fullName": "Melo EFP",
+              "lastName": "Melo",
+              "firstName": "Eduardo França Pessoa de",
+              "initials": "EFP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9890-4603"
+              }
+            },
+            {
+              "fullName": "Saadi EK",
+              "lastName": "Saadi",
+              "firstName": "Eduardo Keller",
+              "initials": "EK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0126-0520"
+              }
+            },
+            {
+              "fullName": "Gaiotto FA",
+              "lastName": "Gaiotto",
+              "firstName": "Fabio Antonio",
+              "initials": "FA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1615-2557"
+              }
+            },
+            {
+              "fullName": "Jatene FB",
+              "lastName": "Jatene",
+              "firstName": "Fabio Biscegli",
+              "initials": "FB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6175-5595"
+              }
+            },
+            {
+              "fullName": "Brito Junior FS",
+              "lastName": "Brito Junior",
+              "firstName": "Fábio Sândoli de",
+              "initials": "FS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6260-9626"
+              }
+            },
+            {
+              "fullName": "Tessari FC",
+              "lastName": "Tessari",
+              "firstName": "Fernanda Castiglioni",
+              "initials": "FC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0005-1671-2242"
+              }
+            },
+            {
+              "fullName": "Costa FDAD",
+              "lastName": "Costa",
+              "firstName": "Francisco Diniz Affonso da",
+              "initials": "FDAD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7106-945X"
+              }
+            },
+            {
+              "fullName": "Magalhães FMA",
+              "lastName": "Magalhães",
+              "firstName": "Francisco Monteiro de Almeida",
+              "initials": "FMA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3776-1914"
+              }
+            },
+            {
+              "fullName": "Ribeiro HB",
+              "lastName": "Ribeiro",
+              "firstName": "Henrique Barbosa",
+              "initials": "HB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1273-1823"
+              }
+            },
+            {
+              "fullName": "Lobo Filho HG",
+              "lastName": "Lobo Filho",
+              "firstName": "Heraldo Guedis",
+              "initials": "HG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0133-4841"
+              }
+            },
+            {
+              "fullName": "Sacilotto I",
+              "lastName": "Sacilotto",
+              "firstName": "Isabela",
+              "initials": "I",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6668-5311"
+              }
+            },
+            {
+              "fullName": "Leal JCF",
+              "lastName": "Leal",
+              "firstName": "João Carlos Ferreira",
+              "initials": "JCF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5499-2645"
+              }
+            },
+            {
+              "fullName": "Arruda JA",
+              "lastName": "Arruda",
+              "firstName": "José Airton de",
+              "initials": "JA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2129-4947"
+              }
+            },
+            {
+              "fullName": "Figueiredo Neto JA",
+              "lastName": "Figueiredo Neto",
+              "firstName": "José Albuquerque de",
+              "initials": "JA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3739-7702"
+              }
+            },
+            {
+              "fullName": "Fonseca JHAPD",
+              "lastName": "Fonseca",
+              "firstName": "Jose Honorio de Almeida Palma da",
+              "initials": "JHAPD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7780-7951"
+              }
+            },
+            {
+              "fullName": "Pena JLB",
+              "lastName": "Pena",
+              "firstName": "José Luiz Barros",
+              "initials": "JLB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8920-5173"
+              }
+            },
+            {
+              "fullName": "Pires LT",
+              "lastName": "Pires",
+              "firstName": "Lucas Tachotti",
+              "initials": "LT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2484-5879"
+              }
+            },
+            {
+              "fullName": "Bassoli LOA",
+              "lastName": "Bassoli",
+              "firstName": "Lynnie Oberg Arouca",
+              "initials": "LOA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-6560-5279"
+              }
+            },
+            {
+              "fullName": "Kirschbaum M",
+              "lastName": "Kirschbaum",
+              "firstName": "Marcelo",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4007-6694"
+              }
+            },
+            {
+              "fullName": "Vieira MLC",
+              "lastName": "Vieira",
+              "firstName": "Marcelo Luiz Campos",
+              "initials": "MLC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4561-5717"
+              }
+            },
+            {
+              "fullName": "Montera MW",
+              "lastName": "Montera",
+              "firstName": "Marcelo Westerlund",
+              "initials": "MW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8922-4075"
+              }
+            },
+            {
+              "fullName": "Lopes MAAAM",
+              "lastName": "Lopes",
+              "firstName": "Maria Antonieta Albanez A M",
+              "initials": "MAAAM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1473-9223"
+              }
+            },
+            {
+              "fullName": "Lopes MP",
+              "lastName": "Lopes",
+              "firstName": "Mariana Pezzute",
+              "initials": "MP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0532-7841"
+              }
+            },
+            {
+              "fullName": "Dracoulakis MDA",
+              "lastName": "Dracoulakis",
+              "firstName": "Marianna Deway Andrade",
+              "initials": "MDA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5521-5955"
+              }
+            },
+            {
+              "fullName": "Paixão MR",
+              "lastName": "Paixão",
+              "firstName": "Milena Ribeiro",
+              "initials": "MR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1565-3915"
+              }
+            },
+            {
+              "fullName": "Foppa M",
+              "lastName": "Foppa",
+              "firstName": "Murilo",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2914-4406"
+              }
+            },
+            {
+              "fullName": "Cavalcante PN",
+              "lastName": "Cavalcante",
+              "firstName": "Pamela Nogueira",
+              "initials": "PN",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3427-5339"
+              }
+            },
+            {
+              "fullName": "Caramori PRA",
+              "lastName": "Caramori",
+              "firstName": "Paulo Ricardo Avancini",
+              "initials": "PRA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7895-8281"
+              }
+            },
+            {
+              "fullName": "Lemos Neto PA",
+              "lastName": "Lemos Neto",
+              "firstName": "Pedro Alves",
+              "initials": "PA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6782-750X"
+              }
+            },
+            {
+              "fullName": "Pessoa RS",
+              "lastName": "Pessoa",
+              "firstName": "Ranna Santos",
+              "initials": "RS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8328-6758"
+              }
+            },
+            {
+              "fullName": "Lopes RD",
+              "lastName": "Lopes",
+              "firstName": "Renato D",
+              "initials": "RD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2999-4961"
+              }
+            },
+            {
+              "fullName": "Nemoto RP",
+              "lastName": "Nemoto",
+              "firstName": "Renato Paladino",
+              "initials": "RP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0292-4288"
+              }
+            },
+            {
+              "fullName": "Saadi RP",
+              "lastName": "Saadi",
+              "firstName": "Rodrigo Petersen",
+              "initials": "RP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1302-8072"
+              }
+            },
+            {
+              "fullName": "Leite REGS",
+              "lastName": "Leite",
+              "firstName": "Rogerio Eduardo Gomes Sarmento",
+              "initials": "REGS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9674-8528"
+              }
+            },
+            {
+              "fullName": "Rassi S",
+              "lastName": "Rassi",
+              "firstName": "Salvador",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7210-6486"
+              }
+            },
+            {
+              "fullName": "Accorsi TAD",
+              "lastName": "Accorsi",
+              "firstName": "Tarso Augusto Duenhas",
+              "initials": "TAD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8023-3466"
+              }
+            },
+            {
+              "fullName": "Bignoto TC",
+              "lastName": "Bignoto",
+              "firstName": "Tiago Costa",
+              "initials": "TC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3543-754X"
+              }
+            },
+            {
+              "fullName": "Moises VA",
+              "lastName": "Moises",
+              "firstName": "Valdir Ambrósio",
+              "initials": "VA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8952-8474"
+              }
+            },
+            {
+              "fullName": "Esteves V",
+              "lastName": "Esteves",
+              "firstName": "Vinicius",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1152-8946"
+              }
+            },
+            {
+              "fullName": "Vaz VD",
+              "lastName": "Vaz",
+              "firstName": "Vinicius Daher",
+              "initials": "VD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0539-729X"
+              }
+            },
+            {
+              "fullName": "Nina VJDS",
+              "lastName": "Nina",
+              "firstName": "Vinicius Jose da Silva",
+              "initials": "VJDS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0008-7287-8337"
+              }
+            },
+            {
+              "fullName": "Avila WS",
+              "lastName": "Avila",
+              "firstName": "Walkiria Samuel",
+              "initials": "WS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5686-7058"
+              }
+            },
+            {
+              "fullName": "Esteves WAM",
+              "lastName": "Esteves",
+              "firstName": "William Antonio de Magalhães",
+              "initials": "WAM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4754-9423"
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5521-5955"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5686-7058"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6175-5595"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6491-4811"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6521-2870"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6668-5311"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7106-945X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7180-5779"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7210-6486"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7780-7951"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8055-2128"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8689-9990"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8920-5173"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8922-4075"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8952-8474"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9890-4603"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9991-3739"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0126-0520"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0133-4841"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0292-4288"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0532-7841"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0827-9021"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1473-9223"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1565-3915"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1615-2557"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1919-164X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2129-4947"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2720-8595"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3076-9860"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3543-754X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4561-5717"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4835-2449"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5325-4229"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5499-2645"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6260-9626"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6782-750X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7239-1974"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7566-2426"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7895-8281"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8023-3466"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8110-9934"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8328-6758"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9674-8528"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9964-3289"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0371-4060"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0539-729X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0955-9225"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1152-8946"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1273-1823"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1302-8072"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1734-6924"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2193-5916"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2484-5879"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2914-4406"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2999-4961"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3427-5339"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3739-7702"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3776-1914"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4007-6694"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4754-9423"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-6560-5279"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0005-1671-2242"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0007-2389-8203"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0008-7287-8337"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "10",
+          "volume": "123",
+          "journalIssueId": 4332575,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Arq Bras Cardiol",
+            "title": "Arquivos brasileiros de cardiologia",
+            "essn": "1678-4170",
+            "issn": "0066-782X",
+            "nlmid": "0421031",
+            "isoabbreviation": "Arq Bras Cardiol"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "e20260796",
+        "publicationStatus": "epublish",
+        "language": "por",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": ["research-article", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-11",
+        "dateOfRevision": "2026-12-13",
+        "electronicPublicationDate": "2026-12-07",
+        "firstPublicationDate": "2026-12-07",
+        "firstIndexDate": "2026-12-12",
+        "fullTextReceivedDate": "2026-12-12",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43171593",
+        "source": "MED",
+        "pmid": "43171593",
+        "pmcid": "PMC13843536",
+        "fullTextIdList": {
+          "fullTextId": ["PMC13843536"]
+        },
+        "doi": "10.36660/abc.20260830",
+        "title": "Brazilian Guideline for Heart Failure - 2026.",
+        "authorString": "Simões MV, Moura LZ, Alves SMM, Mourilhe-Rocha R, Danzmann LC, Figueiredo Neto JA, Marcondes-Braga FG, Oliveira Junior MT, Albuquerque DC, Freitas AF, Ferraz AS, Sales ALF, Zimerman A, Barretto ACP, Lira CNL, Polanczyk CA, Montenegro CEL, Santos CCD, Valerio CM, Dan DMDC, Gualandro DM, Souza DDSM, Almeida DR, Correia EB, Bocchi EA, Bertoldi EG, Schlabendorff E, Santos Júnior EGD, Rabelo-Silva ER, Figueiredo EL, Mesquita ET, Fernandes F, Cruz FDDD, Albuquerque FN, Ramires FJA, Bacal F, Valicelli FH, Tarasoutchi F, Darrieux F, Ribeiro GCA, Almeida GLG, Villacorta Junior H, Miranda JSDS, Vieira JL, Souza Neto JD, Rossi Neto JM, Ferreira JMBB, Silveira JAD, Goldraich LA, Beck-da-Silva L, Rohde LE, Seguro LFBDC, Canesin MF, Ulhoa Júnior MB, Bittencourt MI, Garcia MI, Montera MW, Bonatto MG, Andrade MVS, Moreira MDCV, Silva MMFD, Avila MS, Lima Filho MO, Clausell N, Silvestre OM, Coelho Filho OR, Schwartzmann PV, Castro RRT, Pereira SB, Rassi S, Mangini S, Hermann SC, Ayub-Ferreira SM, Barzilai VS, Avila WS, Martins WA.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Simões MV",
+              "lastName": "Simões",
+              "firstName": "Marcus Vinicius",
+              "initials": "MV",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6553-8387"
+              }
+            },
+            {
+              "fullName": "Moura LZ",
+              "lastName": "Moura",
+              "firstName": "Lidia Zytynski",
+              "initials": "LZ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4741-322X"
+              }
+            },
+            {
+              "fullName": "Alves SMM",
+              "lastName": "Alves",
+              "firstName": "Silvia Marinho Martins",
+              "initials": "SMM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3093-9743"
+              }
+            },
+            {
+              "fullName": "Mourilhe-Rocha R",
+              "lastName": "Mourilhe-Rocha",
+              "firstName": "Ricardo",
+              "initials": "R",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2501-302X"
+              }
+            },
+            {
+              "fullName": "Danzmann LC",
+              "lastName": "Danzmann",
+              "firstName": "Luiz Claudio",
+              "initials": "LC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5774-2780"
+              }
+            },
+            {
+              "fullName": "Figueiredo Neto JA",
+              "lastName": "Figueiredo Neto",
+              "firstName": "José Albuquerque de",
+              "initials": "JA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3739-7702"
+              }
+            },
+            {
+              "fullName": "Marcondes-Braga FG",
+              "lastName": "Marcondes-Braga",
+              "firstName": "Fabiana Goulart",
+              "initials": "FG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2533-5638"
+              }
+            },
+            {
+              "fullName": "Oliveira Junior MT",
+              "lastName": "Oliveira Junior",
+              "firstName": "Mucio Tavares de",
+              "initials": "MT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9413-3792"
+              }
+            },
+            {
+              "fullName": "Albuquerque DC",
+              "lastName": "Albuquerque",
+              "firstName": "Denilson Campos de",
+              "initials": "DC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1883-6546"
+              }
+            },
+            {
+              "fullName": "Freitas AF Jr",
+              "lastName": "Freitas",
+              "firstName": "Aguinaldo Figueiredo de",
+              "initials": "AF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3778-7153"
+              }
+            },
+            {
+              "fullName": "Ferraz AS",
+              "lastName": "Ferraz",
+              "firstName": "Almir Sérgio",
+              "initials": "AS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2821-1128"
+              }
+            },
+            {
+              "fullName": "Sales ALF",
+              "lastName": "Sales",
+              "firstName": "Ana Luiza Ferreira",
+              "initials": "ALF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2591-2773"
+              }
+            },
+            {
+              "fullName": "Zimerman A",
+              "lastName": "Zimerman",
+              "firstName": "André",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8977-6929"
+              }
+            },
+            {
+              "fullName": "Barretto ACP",
+              "lastName": "Barretto",
+              "firstName": "Antonio Carlos Pereira",
+              "initials": "ACP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9197-406X"
+              }
+            },
+            {
+              "fullName": "Lira CNL",
+              "lastName": "Lira",
+              "firstName": "Camila Nogueira Leandro",
+              "initials": "CNL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0599-4054"
+              }
+            },
+            {
+              "fullName": "Polanczyk CA",
+              "lastName": "Polanczyk",
+              "firstName": "Carisi A",
+              "initials": "CA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2447-2577"
+              }
+            },
+            {
+              "fullName": "Montenegro CEL",
+              "lastName": "Montenegro",
+              "firstName": "Carlos Eduardo Lucena",
+              "initials": "CEL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7330-7674"
+              }
+            },
+            {
+              "fullName": "Santos CCD",
+              "lastName": "Santos",
+              "firstName": "Carolina Casadei Dos",
+              "initials": "CCD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8966-1977"
+              }
+            },
+            {
+              "fullName": "Valerio CM",
+              "lastName": "Valerio",
+              "firstName": "Cynthia Melissa",
+              "initials": "CM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2292-1735"
+              }
+            },
+            {
+              "fullName": "Dan DMDC",
+              "lastName": "Dan",
+              "firstName": "Daniella Motta da Costa",
+              "initials": "DMDC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0003-5239-8508"
+              }
+            },
+            {
+              "fullName": "Gualandro DM",
+              "lastName": "Gualandro",
+              "firstName": "Danielle Menosi",
+              "initials": "DM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9041-6250"
+              }
+            },
+            {
+              "fullName": "Souza DDSM",
+              "lastName": "Souza",
+              "firstName": "Dilma do Socorro Moraes de",
+              "initials": "DDSM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2427-4853"
+              }
+            },
+            {
+              "fullName": "Almeida DR",
+              "lastName": "Almeida",
+              "firstName": "Dirceu Rodrigues de",
+              "initials": "DR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2178-1518"
+              }
+            },
+            {
+              "fullName": "Correia EB",
+              "lastName": "Correia",
+              "firstName": "Edileide de Barros",
+              "initials": "EB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6414-8838"
+              }
+            },
+            {
+              "fullName": "Bocchi EA",
+              "lastName": "Bocchi",
+              "firstName": "Edimar Alcides",
+              "initials": "EA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9204-485X"
+              }
+            },
+            {
+              "fullName": "Bertoldi EG",
+              "lastName": "Bertoldi",
+              "firstName": "Eduardo Gehling",
+              "initials": "EG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7290-0348"
+              }
+            },
+            {
+              "fullName": "Schlabendorff E",
+              "lastName": "Schlabendorff",
+              "firstName": "Eduardo",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6740-5182"
+              }
+            },
+            {
+              "fullName": "Santos Júnior EGD",
+              "lastName": "Santos Júnior",
+              "firstName": "Edval Gomes Dos",
+              "initials": "EGD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3380-9338"
+              }
+            },
+            {
+              "fullName": "Rabelo-Silva ER",
+              "lastName": "Rabelo-Silva",
+              "firstName": "Eneida Rejane",
+              "initials": "ER",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4374-4419"
+              }
+            },
+            {
+              "fullName": "Figueiredo EL",
+              "lastName": "Figueiredo",
+              "firstName": "Estêvão Lanna",
+              "initials": "EL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5420-2482"
+              }
+            },
+            {
+              "fullName": "Mesquita ET",
+              "lastName": "Mesquita",
+              "firstName": "Evandro Tinoco",
+              "initials": "ET",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7452-3870"
+              }
+            },
+            {
+              "fullName": "Fernandes F",
+              "lastName": "Fernandes",
+              "firstName": "Fabio",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9323-8805"
+              }
+            },
+            {
+              "fullName": "Cruz FDDD",
+              "lastName": "Cruz",
+              "firstName": "Fátima das Dores da",
+              "initials": "FDDD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3377-8161"
+              }
+            },
+            {
+              "fullName": "Albuquerque FN",
+              "lastName": "Albuquerque",
+              "firstName": "Felipe Neves de",
+              "initials": "FN",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8692-1115"
+              }
+            },
+            {
+              "fullName": "Ramires FJA",
+              "lastName": "Ramires",
+              "firstName": "Félix José Alvarez",
+              "initials": "FJA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2437-2485"
+              }
+            },
+            {
+              "fullName": "Bacal F",
+              "lastName": "Bacal",
+              "firstName": "Fernando",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7603-2752"
+              }
+            },
+            {
+              "fullName": "Valicelli FH",
+              "lastName": "Valicelli",
+              "firstName": "Flávio Henrique",
+              "initials": "FH",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-6644-7524"
+              }
+            },
+            {
+              "fullName": "Tarasoutchi F",
+              "lastName": "Tarasoutchi",
+              "firstName": "Flávio",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9964-3289"
+              }
+            },
+            {
+              "fullName": "Darrieux F",
+              "lastName": "Darrieux",
+              "firstName": "Francisco",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5818-5958"
+              }
+            },
+            {
+              "fullName": "Ribeiro GCA",
+              "lastName": "Ribeiro",
+              "firstName": "Gustavo Calado de Aguiar",
+              "initials": "GCA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6616-2422"
+              }
+            },
+            {
+              "fullName": "Almeida GLG Jr",
+              "lastName": "Almeida",
+              "firstName": "Gustavo Luiz Gouvêa de",
+              "initials": "GLG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9755-8849"
+              }
+            },
+            {
+              "fullName": "Villacorta Junior H",
+              "lastName": "Villacorta Junior",
+              "firstName": "Humberto",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1654-4531"
+              }
+            },
+            {
+              "fullName": "Miranda JSDS",
+              "lastName": "Miranda",
+              "firstName": "Jacqueline Sampaio Dos Santos",
+              "initials": "JSDS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3715-6442"
+              }
+            },
+            {
+              "fullName": "Vieira JL",
+              "lastName": "Vieira",
+              "firstName": "Jefferson Luis",
+              "initials": "JL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5982-8847"
+              }
+            },
+            {
+              "fullName": "Souza Neto JD",
+              "lastName": "Souza Neto",
+              "firstName": "João David de",
+              "initials": "JD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6767-4785"
+              }
+            },
+            {
+              "fullName": "Rossi Neto JM",
+              "lastName": "Rossi Neto",
+              "firstName": "João Manoel",
+              "initials": "JM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5959-9359"
+              }
+            },
+            {
+              "fullName": "Ferreira JMBB",
+              "lastName": "Ferreira",
+              "firstName": "João Marcos Bemfica Barbosa",
+              "initials": "JMBB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8836-345X"
+              }
+            },
+            {
+              "fullName": "Silveira JAD",
+              "lastName": "Silveira",
+              "firstName": "Jose Alexandre da",
+              "initials": "JAD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0000-3328-700X"
+              }
+            },
+            {
+              "fullName": "Goldraich LA",
+              "lastName": "Goldraich",
+              "firstName": "Livia Adams",
+              "initials": "LA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1523-4286"
+              }
+            },
+            {
+              "fullName": "Beck-da-Silva L",
+              "lastName": "Beck-da-Silva",
+              "firstName": "Luis",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5702-210X"
+              }
+            },
+            {
+              "fullName": "Rohde LE",
+              "lastName": "Rohde",
+              "firstName": "Luis Eduardo",
+              "initials": "LE",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6557-393X"
+              }
+            },
+            {
+              "fullName": "Seguro LFBDC",
+              "lastName": "Seguro",
+              "firstName": "Luis Fernando Bernal da Costa",
+              "initials": "LFBDC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7857-9863"
+              }
+            },
+            {
+              "fullName": "Canesin MF",
+              "lastName": "Canesin",
+              "firstName": "Manoel Fernandes",
+              "initials": "MF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6014-5533"
+              }
+            },
+            {
+              "fullName": "Ulhoa Júnior MB",
+              "lastName": "Ulhoa Júnior",
+              "firstName": "Marcelo Botelho",
+              "initials": "MB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0403-6559"
+              }
+            },
+            {
+              "fullName": "Bittencourt MI",
+              "lastName": "Bittencourt",
+              "firstName": "Marcelo Imbroinise",
+              "initials": "MI",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1206-9489"
+              }
+            },
+            {
+              "fullName": "Garcia MI",
+              "lastName": "Garcia",
+              "firstName": "Marcelo Iorio",
+              "initials": "MI",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2591-7742"
+              }
+            },
+            {
+              "fullName": "Montera MW",
+              "lastName": "Montera",
+              "firstName": "Marcelo Wersterlund",
+              "initials": "MW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8922-4075"
+              }
+            },
+            {
+              "fullName": "Bonatto MG",
+              "lastName": "Bonatto",
+              "firstName": "Marcely Gimenes",
+              "initials": "MG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1761-8662"
+              }
+            },
+            {
+              "fullName": "Andrade MVS",
+              "lastName": "Andrade",
+              "firstName": "Marcus Vinicius Santos",
+              "initials": "MVS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6599-5702"
+              }
+            },
+            {
+              "fullName": "Moreira MDCV",
+              "lastName": "Moreira",
+              "firstName": "Maria da Consolação V",
+              "initials": "MDCV",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5704-7967"
+              }
+            },
+            {
+              "fullName": "Silva MMFD",
+              "lastName": "Silva",
+              "firstName": "Miguel Morita Fernandes da",
+              "initials": "MMFD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0095-9049"
+              }
+            },
+            {
+              "fullName": "Avila MS",
+              "lastName": "Avila",
+              "firstName": "Mônica Samuel",
+              "initials": "MS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3712-1175"
+              }
+            },
+            {
+              "fullName": "Lima Filho MO",
+              "lastName": "Lima Filho",
+              "firstName": "Moysés de Oliveira",
+              "initials": "MO",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5073-8407"
+              }
+            },
+            {
+              "fullName": "Clausell N",
+              "lastName": "Clausell",
+              "firstName": "Nadine",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4207-3809"
+              }
+            },
+            {
+              "fullName": "Silvestre OM",
+              "lastName": "Silvestre",
+              "firstName": "Odilson Marcos",
+              "initials": "OM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5538-7455"
+              }
+            },
+            {
+              "fullName": "Coelho Filho OR",
+              "lastName": "Coelho Filho",
+              "firstName": "Otavio Rizzi",
+              "initials": "OR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4428-5186"
+              }
+            },
+            {
+              "fullName": "Schwartzmann PV",
+              "lastName": "Schwartzmann",
+              "firstName": "Pedro Vellosa",
+              "initials": "PV",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0706-0933"
+              }
+            },
+            {
+              "fullName": "Castro RRT",
+              "lastName": "Castro",
+              "firstName": "Renata Rodrigues Teixeira de",
+              "initials": "RRT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5560-693X"
+              }
+            },
+            {
+              "fullName": "Pereira SB",
+              "lastName": "Pereira",
+              "firstName": "Sabrina Bernardez",
+              "initials": "SB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7577-8018"
+              }
+            },
+            {
+              "fullName": "Rassi S",
+              "lastName": "Rassi",
+              "firstName": "Salvador",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7210-6486"
+              }
+            },
+            {
+              "fullName": "Mangini S",
+              "lastName": "Mangini",
+              "firstName": "Sandrigo",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0894-1131"
+              }
+            },
+            {
+              "fullName": "Hermann SC",
+              "lastName": "Hermann",
+              "firstName": "Sheila Carrara",
+              "initials": "SC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0007-0506-1602"
+              }
+            },
+            {
+              "fullName": "Ayub-Ferreira SM",
+              "lastName": "Ayub-Ferreira",
+              "firstName": "Silvia Moreira",
+              "initials": "SM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9271-8233"
+              }
+            },
+            {
+              "fullName": "Barzilai VS",
+              "lastName": "Barzilai",
+              "firstName": "Vitor Salvatore",
+              "initials": "VS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5116-5655"
+              }
+            },
+            {
+              "fullName": "Avila WS",
+              "lastName": "Avila",
+              "firstName": "Walkiria Samuel",
+              "initials": "WS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5686-7058"
+              }
+            },
+            {
+              "fullName": "Martins WA",
+              "lastName": "Martins",
+              "firstName": "Wolney de Andrade",
+              "initials": "WA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2284-8251"
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5073-8407"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5116-5655"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5420-2482"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5560-693X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5686-7058"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5704-7967"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5818-5958"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5982-8847"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6014-5533"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6414-8838"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6553-8387"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6616-2422"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6740-5182"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7210-6486"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7290-0348"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7577-8018"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7603-2752"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8692-1115"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8922-4075"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8977-6929"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9041-6250"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9197-406X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9204-485X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9413-3792"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0095-9049"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0403-6559"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0599-4054"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0706-0933"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1523-4286"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1761-8662"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2178-1518"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2284-8251"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2427-4853"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2447-2577"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2533-5638"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2591-2773"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2591-7742"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3093-9743"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3380-9338"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3715-6442"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4374-4419"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4741-322X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5538-7455"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5702-210X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5774-2780"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5959-9359"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6557-393X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6599-5702"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6767-4785"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7330-7674"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7452-3870"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7857-9863"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8836-345X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8966-1977"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9271-8233"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9323-8805"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9755-8849"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9964-3289"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0894-1131"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1206-9489"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1654-4531"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1883-6546"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2292-1735"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2437-2485"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2501-302X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2821-1128"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3377-8161"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3712-1175"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3739-7702"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3778-7153"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4207-3809"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4428-5186"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-3328-700X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0000-6644-7524"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0003-5239-8508"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0007-0506-1602"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "10",
+          "volume": "123",
+          "journalIssueId": 4332575,
+          "dateOfPublication": "2026 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Arq Bras Cardiol",
+            "title": "Arquivos brasileiros de cardiologia",
+            "essn": "1678-4170",
+            "issn": "0066-782X",
+            "nlmid": "0421031",
+            "isoabbreviation": "Arq Bras Cardiol"
+          },
+          "printPublicationDate": "2026-12-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "e20260830",
+        "publicationStatus": "epublish",
+        "language": "por",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": ["research-article", "Journal Article"]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCreation": "2026-12-11",
+        "dateOfRevision": "2026-12-13",
+        "electronicPublicationDate": "2026-12-07",
+        "firstPublicationDate": "2026-12-07",
+        "firstIndexDate": "2026-12-12",
+        "fullTextReceivedDate": "2026-12-09",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}
