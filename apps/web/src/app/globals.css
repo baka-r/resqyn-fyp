@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 /*
  * Design tokens. Names match the variables in the Figma file ("resqyn-fyp"), so a Figma
@@ -53,13 +54,24 @@
   --color-ink: var(--color-text-primary);
   --color-ink-secondary: var(--color-text-secondary);
   --color-brand: var(--color-brand-default);
+  --color-brand-subtle: var(--color-brand-subtle);
+  --color-line-strong: var(--color-border-strong);
+  --color-action: var(--color-action-primary-bg);
+  --color-success-bg: var(--color-status-success-bg);
+  --color-success: var(--color-status-success-fg);
+  --color-info-bg: var(--color-status-info-bg);
+  --color-info: var(--color-status-info-fg);
+  --color-warning-bg: var(--color-status-warning-bg);
+  --color-warning: var(--color-status-warning-fg);
+  --color-danger-bg: var(--color-status-danger-bg);
+  --color-danger: var(--color-status-danger-fg);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
   --font-sans:
-    Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+    'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
 }
 
 body {
@@ -72,4 +84,29 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand-default);
   outline-offset: 2px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Visible keyboard focus on every interactive element (WCAG 2.2 AA). */
+button,
+a,
+input,
+select,
+textarea,
+[role='tab'],
+[role='menuitem'] {
+  outline-offset: 2px;
+}
+
+/* Honour the visitor's motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
