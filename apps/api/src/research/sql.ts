@@ -4,6 +4,18 @@ import type { PublicationIdentifier } from '@resqyn/shared';
 export const PUBLISHED = `(select id from lookup_record_status where code = 'published')`;
 export const APPROVED = `(select id from lookup_link_review_status where code = 'approved')`;
 
+/**
+ * What a researcher may see: a record is published (it passed validation) AND at least one of its
+ * disease links is approved. A record that matched a disease only by search (a link waiting in
+ * "needs review") stays out of every list and count until an administrator approves the link.
+ */
+export const publicationVisible = (alias = 'p'): string =>
+  `${alias}.record_status_id = ${PUBLISHED} and exists (select 1 from disease_publication_link vl
+     where vl.publication_id = ${alias}.id and vl.review_status_id = ${APPROVED})`;
+export const studyVisible = (alias = 's'): string =>
+  `${alias}.record_status_id = ${PUBLISHED} and exists (select 1 from disease_study_link vl
+     where vl.study_id = ${alias}.id and vl.review_status_id = ${APPROVED})`;
+
 /** Order in which a publication's identifiers are preferred for display. */
 export const IDENTIFIER_ORDER = `array['pmid', 'pmcid', 'doi', 'europe_pmc_id']`;
 

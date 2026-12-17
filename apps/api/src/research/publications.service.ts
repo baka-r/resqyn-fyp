@@ -14,7 +14,7 @@ import {
   IDENTIFIER_ORDER,
   likePattern,
   pagination,
-  PUBLISHED,
+  publicationVisible,
   publicationIdentifier,
   Where,
 } from './sql.js';
@@ -84,7 +84,7 @@ export class PublicationsService {
   }
 
   private buildWhere(query: ListFilters): { where: string; params: unknown[] } {
-    const where = new Where().addRaw(`p.record_status_id = ${PUBLISHED}`);
+    const where = new Where().addRaw(publicationVisible('p'));
     if (query.q) {
       where.add(
         (ph) => `(p.title ilike ${ph} escape '\\' or exists (
@@ -153,7 +153,7 @@ export class PublicationsService {
          select t.code as type, i.value from publication_identifier i
            join lookup_identifier_type t on t.id = i.identifier_type_id
          where i.publication_id = p.id order by array_position(${IDENTIFIER_ORDER}, t.code) limit 1) ident on true
-       where p.id = $1 and p.record_status_id = ${PUBLISHED}`,
+       where p.id = $1 and ${publicationVisible('p')}`,
       [id, userId],
     );
     if (!row) throw new NotFoundException({ message: 'Publication not found', code: 'not_found' });
