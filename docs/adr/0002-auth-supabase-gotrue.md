@@ -37,9 +37,10 @@ Supabase stack.
   dropped in a later migration if the team agrees.
 - There is no database foreign key from `app_user.auth_user_id` to `auth.users(id)` because the two
   schemas have different owners and GoTrue creates its tables after our migrations run.
-- Logout revokes the session in GoTrue (`/logout`), so the refresh token stops working; an access
-  token already issued stays valid until it expires (at most 15 minutes). This is the normal JWT
-  trade-off and is why the lifetime is short.
+- Logout revokes the session in GoTrue (`/logout`), so the refresh token stops working. A bare JWT
+  would stay valid until it expires (at most 15 minutes), so the API also checks that the token's
+  `session_id` still has a row in `auth.sessions`. After sign-out the old access token is rejected
+  at once (`401 session_ended`). The cost is one indexed lookup per request.
 - If GoTrue on plain Postgres becomes a maintenance burden, the fallback is the official
   `supabase/docker` compose files described in `infra/supabase/README.md`.
 

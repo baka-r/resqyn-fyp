@@ -79,6 +79,7 @@ export default async function PublicationsPage({
         }
       />
       <Page>
+        <h1 className="sr-only">Publications</h1>
         <ListFilters
           searchLabel="Search within publications"
           searchPlaceholder="Search within publications"
