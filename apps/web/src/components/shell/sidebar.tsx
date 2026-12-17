@@ -53,7 +53,7 @@ function NavGroup({
 }) {
   return (
     <div>
-      <div className="px-3 text-[11.5px] font-medium uppercase leading-4 tracking-[0.05em] text-ink-secondary">
+      <div className="text-[11.5px] font-medium uppercase leading-4 tracking-[0.05em] text-ink-secondary">
         {title}
       </div>
       <ul className="mt-[2px] flex flex-col gap-1">
@@ -65,11 +65,11 @@ function NavGroup({
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex h-[34px] items-center gap-3 rounded-lg px-3 text-[13px] leading-5 transition-colors',
+                  'flex h-[34px] items-center gap-2 rounded-[8px] px-3 text-[13px] leading-5 transition-colors',
                   active ? 'bg-muted text-ink' : 'text-ink-secondary hover:bg-muted/70',
                 )}
               >
-                <Icon aria-hidden="true" className="size-[18px] text-ink" strokeWidth={2} />
+                <Icon aria-hidden="true" className="size-4 text-ink" strokeWidth={2} />
                 {label}
               </Link>
             </li>

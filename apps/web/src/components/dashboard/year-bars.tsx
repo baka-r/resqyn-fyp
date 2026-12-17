@@ -1,0 +1,20 @@
+import type { YearCount } from '@resqyn/shared';
+
+/** Vertical bars drawn with plain elements; each bar carries its value as visible text. */
+export function YearBars({ data }: { data: YearCount[] }) {
+  const max = Math.max(1, ...data.map((point) => point.count));
+  return (
+    <ul className="flex h-[230px] items-end justify-around gap-4" aria-label="Publications by year">
+      {data.map((point) => (
+        <li key={point.year} className="flex flex-1 flex-col items-center justify-end">
+          <span className="mb-1 text-[12.5px] leading-4 text-ink">{point.count}</span>
+          <div
+            className="w-20 max-w-full rounded-t-[6px] rounded-b-[4px] bg-brand"
+            style={{ height: `${Math.max(4, Math.round((point.count / max) * 176))}px` }}
+          />
+          <span className="mt-1.5 text-[12.5px] leading-4 text-ink-secondary">{point.year}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
