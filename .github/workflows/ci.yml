@@ -61,10 +61,11 @@ jobs:
         run: docker compose -f docker-compose.dev.yml up -d --wait postgres
       - name: Apply
         run: docker compose -f docker-compose.dev.yml --profile tools run --rm migrate up
-      - name: Roll back every migration
+      - name: Roll back every migration (four of them)
         run: |
-          docker compose -f docker-compose.dev.yml --profile tools run --rm migrate rollback
-          docker compose -f docker-compose.dev.yml --profile tools run --rm migrate rollback
+          for i in 1 2 3 4; do
+            docker compose -f docker-compose.dev.yml --profile tools run --rm migrate rollback
+          done
       - name: Re-apply
         run: docker compose -f docker-compose.dev.yml --profile tools run --rm migrate up
 
