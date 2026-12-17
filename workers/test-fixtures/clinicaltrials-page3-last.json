@@ -1,0 +1,92 @@
+{
+  "totalCount": 4,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT01476163",
+          "briefTitle": "Physician Initiated Expanded Access Request for Migalastat in Individual Patients With Fabry Disease",
+          "officialTitle": "Physician Initiated Expanded Access Request for Treatment Use of Migalastat Hydrochloride (AT1001), an Investigational Treatment for Individual Patients With Fabry Disease (AT1001-188)"
+        },
+        "statusModule": {
+          "overallStatus": "AVAILABLE",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-24",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "EXPANDED_ACCESS"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07762638",
+          "briefTitle": "Post Trial Access to Lucerastat for Patients With Fabry Disease Who Participated in Study ID-069A302"
+        },
+        "statusModule": {
+          "overallStatus": "AVAILABLE",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-08-13",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "EXPANDED_ACCESS"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT01031173",
+          "briefTitle": "Treatment Protocol of Replagal for Patients With Fabry Disease",
+          "officialTitle": "An Open-label Treatment Protocol to Evaluate the Safety of Replagal Treatment in Patients With Fabry Disease."
+        },
+        "statusModule": {
+          "overallStatus": "NO_LONGER_AVAILABLE",
+          "lastUpdatePostDateStruct": {
+            "date": "2021-05-24",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "EXPANDED_ACCESS"
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04552691",
+          "briefTitle": "Open-Label Expanded Access Treatment With Pegunigalsidase Alfa for Fabry Disease Patients",
+          "officialTitle": "Expanded Access Treatment With Open-Label Pegunigalsidase Alfa for Fabry Patients"
+        },
+        "statusModule": {
+          "overallStatus": "APPROVED_FOR_MARKETING",
+          "lastUpdatePostDateStruct": {
+            "date": "2024-07-31",
+            "type": "ACTUAL"
+          }
+        },
+        "conditionsModule": {
+          "conditions": ["Fabry Disease"]
+        },
+        "designModule": {
+          "studyType": "EXPANDED_ACCESS"
+        }
+      }
+    }
+  ]
+}

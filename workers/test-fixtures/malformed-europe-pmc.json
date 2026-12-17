@@ -1,0 +1,244 @@
+{
+  "version": "6.9",
+  "hitCount": 10,
+  "request": {
+    "queryString": "fixture",
+    "resultType": "core",
+    "pageSize": 100
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "99990001",
+        "source": "MED",
+        "pmid": "99990001",
+        "title": "Fixture publication 99990001 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01",
+        "doi": "10.9999/fixture.1"
+      },
+      {
+        "id": "99990002",
+        "source": "MED",
+        "pmid": "99990002",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01",
+        "doi": "10.9999/fixture.2"
+      },
+      {
+        "id": "99990003",
+        "source": "MED",
+        "pmid": "123456789",
+        "title": "Fixture publication 99990003 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01"
+      },
+      {
+        "id": "99990004",
+        "source": "MED",
+        "pmid": "99990004",
+        "title": "Fixture publication 99990004 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01",
+        "pmcid": "PMCabc"
+      },
+      {
+        "id": "99990005",
+        "source": "MED",
+        "pmid": "99990005",
+        "title": "Fixture publication 99990005 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01",
+        "doi": "doi:10.1/x"
+      },
+      {
+        "id": "99990006",
+        "source": "MED",
+        "pmid": "99990006",
+        "title": "Fixture publication 99990006 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-02-31",
+        "dateOfRevision": "2024-06-01"
+      },
+      {
+        "id": "99990007",
+        "source": "MED",
+        "pmid": "99990007",
+        "title": "Fixture publication 99990007 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2999-01-01",
+        "dateOfRevision": "2024-06-01"
+      },
+      {
+        "id": "PPR99990008",
+        "source": "PPR",
+        "title": "Fixture publication PPR99990008 about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01"
+      },
+      {
+        "id": "99990009",
+        "source": "MED",
+        "pmid": "99990009",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2999-12-31",
+        "dateOfRevision": "2024-06-01",
+        "doi": "not-a-doi"
+      },
+      {
+        "source": "MED",
+        "title": "Fixture publication x about Fabry disease.",
+        "authorString": "Fixture A, Fixture B.",
+        "journalInfo": {
+          "journal": {
+            "title": "Fixture journal",
+            "issn": "1234-5678"
+          },
+          "yearOfPublication": 2024,
+          "monthOfPublication": 5
+        },
+        "pubYear": "2024",
+        "abstractText": "Abstract of the fixture record.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "firstPublicationDate": "2024-05-01",
+        "dateOfRevision": "2024-06-01",
+        "doi": "10.9999/fixture.10"
+      }
+    ]
+  }
+}
