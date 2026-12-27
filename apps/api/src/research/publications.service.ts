@@ -2,19 +2,19 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type {
   DataSourceCode,
   DatePrecision,
-  Page,
+  DetailQuery,
+  EvidencePage,
   PublicationDetail,
   PublicationListQuery,
   PublicationSummary,
   TextLevel,
 } from '@resqyn/shared';
 import { Database } from '../database/database.service.js';
+import { DatasetReader, versionRef } from './dataset.js';
 import {
-  APPROVED,
-  IDENTIFIER_ORDER,
   likePattern,
+  missingPublicationIdentifiers,
   pagination,
-  publicationVisible,
   publicationIdentifier,
   Where,
 } from './sql.js';
@@ -26,69 +26,73 @@ interface ListRow {
   text_level: TextLevel;
   source_code: DataSourceCode;
   source_name: string;
-  id_type: string | null;
-  id_value: string | null;
+  source_url: string | null;
+  identifiers: Array<{ type: string; value: string }>;
 }
 
-type ListFilters = Partial<
-  Pick<PublicationListQuery, 'q' | 'disease' | 'yearFrom' | 'yearTo' | 'textLevel' | 'source'>
-> & {
-  page: number;
-  pageSize: number;
-};
+type ListFilters = Partial<PublicationListQuery> & { page: number; pageSize: number };
+
+const COLUMNS = `p.publication_id as id, p.title, extract(year from p.published_on)::int as year,
+  p.text_level, p.source_code, p.source_name, p.source_url, p.identifiers`;
 
 function toSummary(row: ListRow): PublicationSummary {
+  const first = row.identifiers[0];
   return {
     id: row.id,
     title: row.title,
     year: row.year,
-    identifier:
-      row.id_type && row.id_value ? publicationIdentifier(row.id_type, row.id_value) : null,
+    identifier: first ? publicationIdentifier(first.type, first.value) : null,
     source: row.source_name,
     sourceCode: row.source_code,
     textLevel: row.text_level,
+    sourceUrl: row.source_url,
   };
 }
 
+const unavailable = () =>
+  new NotFoundException({ message: 'This publication is not available', code: 'not_found' });
+
 @Injectable()
 export class PublicationsService {
-  constructor(@Inject(Database) private readonly db: Database) {}
+  constructor(
+    @Inject(Database) private readonly db: Database,
+    @Inject(DatasetReader) private readonly dataset: DatasetReader,
+  ) {}
 
-  async list(query: ListFilters): Promise<Page<PublicationSummary>> {
-    const sql = this.buildWhere(query);
+  async list(query: ListFilters): Promise<EvidencePage<PublicationSummary>> {
+    const version = await this.dataset.current(query.version);
+    if (query.disease) await this.dataset.requirePilotDisease(query.disease);
+    const base = { page: query.page, pageSize: query.pageSize };
+    if (!version) return { ...base, items: [], total: 0, datasetVersion: null };
+
+    const where = this.buildWhere(version.id, query);
     const { limit, offset } = pagination(query.page, query.pageSize);
-
-    const rows = await this.db.query<ListRow>(
-      `select p.id, p.title, extract(year from p.published_on)::int as year, tl.code as text_level,
-              src.code as source_code, src.name as source_name, ident.type as id_type, ident.value as id_value
-       from publication p
-       join lookup_text_level tl on tl.id = p.text_level_id
-       left join lateral (
-         select ds.code, ds.name from publication_source_record r
-           join data_source ds on ds.id = r.data_source_id
-         where r.publication_id = p.id order by r.retrieved_at desc limit 1) src on true
-       left join lateral (
-         select t.code as type, i.value from publication_identifier i
-           join lookup_identifier_type t on t.id = i.identifier_type_id
-         where i.publication_id = p.id order by array_position(${IDENTIFIER_ORDER}, t.code) limit 1) ident on true
-       ${sql.where}
-       order by p.published_on desc nulls last, p.title
-       limit ${limit} offset ${offset}`,
-      sql.params,
-    );
-    const [{ count } = { count: 0 }] = await this.db.query<{ count: number }>(
-      `select count(*)::int as count from publication p join lookup_text_level tl on tl.id = p.text_level_id ${sql.where}`,
-      sql.params,
-    );
-    return { items: rows.map(toSummary), total: count, page: query.page, pageSize: query.pageSize };
+    const [rows, totals] = await Promise.all([
+      this.db.query<ListRow>(
+        `select ${COLUMNS} from published_publication p ${where.sql}
+          order by p.published_on desc nulls last, p.title, p.publication_id
+          limit ${limit} offset ${offset}`,
+        where.params,
+      ),
+      this.db.one<{ count: number }>(
+        `select count(*)::int as count from published_publication p ${where.sql}`,
+        where.params,
+      ),
+    ]);
+    return {
+      ...base,
+      items: rows.map(toSummary),
+      total: totals?.count ?? 0,
+      datasetVersion: versionRef(version),
+    };
   }
 
-  private buildWhere(query: ListFilters): { where: string; params: unknown[] } {
-    const where = new Where().addRaw(publicationVisible('p'));
+  private buildWhere(versionId: string, query: ListFilters): Where {
+    const where = new Where().add((ph) => `p.dataset_version_id = ${ph}`, versionId);
     if (query.q) {
       where.add(
         (ph) => `(p.title ilike ${ph} escape '\\' or exists (
-           select 1 from publication_identifier i where i.publication_id = p.id and i.value ilike ${ph} escape '\\'))`,
+           select 1 from jsonb_array_elements(p.identifiers) i where i->>'value' ilike ${ph} escape '\\'))`,
         likePattern(query.q),
       );
     }
@@ -96,8 +100,9 @@ export class PublicationsService {
       where.add(
         (
           ph,
-        ) => `exists (select 1 from disease_publication_link l join disease d on d.id = l.disease_id
-                         where l.publication_id = p.id and d.slug = ${ph} and l.review_status_id = ${APPROVED})`,
+        ) => `exists (select 1 from published_publication_link l join disease d on d.id = l.disease_id
+                  where l.dataset_version_id = p.dataset_version_id
+                    and l.publication_id = p.publication_id and d.slug = ${ph})`,
         query.disease,
       );
     }
@@ -105,89 +110,62 @@ export class PublicationsService {
       where.add((ph) => `p.published_on >= make_date(${ph}::int, 1, 1)`, query.yearFrom);
     if (query.yearTo)
       where.add((ph) => `p.published_on < make_date(${ph}::int + 1, 1, 1)`, query.yearTo);
-    if (query.textLevel) {
-      where.add((ph) => `tl.code = ${ph}`, query.textLevel);
-    }
-    if (query.source) {
-      where.add(
-        (
-          ph,
-        ) => `exists (select 1 from publication_source_record r join data_source ds on ds.id = r.data_source_id
-                         where r.publication_id = p.id and ds.code = ${ph})`,
-        query.source,
-      );
-    }
-    return { where: where.sql, params: where.params };
+    if (query.textLevel) where.add((ph) => `p.text_level = ${ph}`, query.textLevel);
+    if (query.source) where.add((ph) => `p.source_code = ${ph}`, query.source);
+    return where;
   }
 
-  async detail(id: string, userId: string): Promise<PublicationDetail> {
-    if (!/^[0-9a-f-]{36}$/i.test(id))
-      throw new NotFoundException({ message: 'Publication not found', code: 'not_found' });
-    const [row] = await this.db.query<
+  /**
+   * A record of the current version. With a disease in the query the record must be linked to it,
+   * so a detail page never shows evidence of another disease in that context.
+   */
+  async detail(id: string, userId: string, query: DetailQuery = {}): Promise<PublicationDetail> {
+    const version = await this.dataset.current(query.version);
+    if (!version) throw unavailable();
+
+    const row = await this.db.one<
       ListRow & {
         published_on: string | null;
-        precision: DatePrecision | null;
+        date_precision: DatePrecision | null;
         journal: string | null;
-        source_url: string | null;
         abstract: string | null;
-        retrieved_at: Date | null;
+        authors: string[];
+        source_record_id: string;
+        retrieved_at: Date;
         saved: boolean;
+        diseases: { slug: string; name: string }[];
       }
     >(
-      `select p.id, p.title, extract(year from p.published_on)::int as year, tl.code as text_level,
-              src.code as source_code, src.name as source_name, ident.type as id_type, ident.value as id_value,
-              p.published_on::text as published_on, dp.code as precision, j.name as journal, p.source_url,
-              (select body from publication_text t join lookup_text_level l on l.id = t.text_level_id
-                 where t.publication_id = p.id and l.code = 'abstract') as abstract,
-              (select max(r.retrieved_at) from publication_source_record r where r.publication_id = p.id) as retrieved_at,
-              exists (select 1 from saved_publication sp where sp.publication_id = p.id and sp.user_id = $2) as saved
-       from publication p
-       join lookup_text_level tl on tl.id = p.text_level_id
-       left join lookup_date_precision dp on dp.id = p.date_precision_id
-       left join journal j on j.id = p.journal_id
-       left join lateral (
-         select ds.code, ds.name from publication_source_record r
-           join data_source ds on ds.id = r.data_source_id
-         where r.publication_id = p.id order by r.retrieved_at desc limit 1) src on true
-       left join lateral (
-         select t.code as type, i.value from publication_identifier i
-           join lookup_identifier_type t on t.id = i.identifier_type_id
-         where i.publication_id = p.id order by array_position(${IDENTIFIER_ORDER}, t.code) limit 1) ident on true
-       where p.id = $1 and ${publicationVisible('p')}`,
-      [id, userId],
+      `select ${COLUMNS}, p.published_on::text as published_on, p.date_precision, p.journal,
+              p.abstract, p.authors, p.source_record_id, p.retrieved_at,
+              exists (select 1 from saved_publication sp
+                       where sp.publication_id = p.publication_id and sp.user_id = $3) as saved,
+              coalesce((select json_agg(json_build_object('slug', d.slug, 'name', d.name) order by d.name)
+                          from published_publication_link l join disease d on d.id = l.disease_id
+                         where l.dataset_version_id = p.dataset_version_id
+                           and l.publication_id = p.publication_id), '[]'::json) as diseases
+         from published_publication p
+        where p.dataset_version_id = $1 and p.publication_id = $2`,
+      [version.id, id, userId],
     );
-    if (!row) throw new NotFoundException({ message: 'Publication not found', code: 'not_found' });
+    if (!row) throw unavailable();
+    if (query.disease && !row.diseases.some((disease) => disease.slug === query.disease))
+      throw unavailable();
 
-    const [authors, identifiers, diseases] = await Promise.all([
-      this.db.query<{ full_name: string }>(
-        `select a.full_name from publication_author pa join author a on a.id = pa.author_id
-         where pa.publication_id = $1 order by pa.position`,
-        [id],
-      ),
-      this.db.query<{ type: string; value: string }>(
-        `select t.code as type, i.value from publication_identifier i
-           join lookup_identifier_type t on t.id = i.identifier_type_id
-         where i.publication_id = $1 order by array_position(${IDENTIFIER_ORDER}, t.code)`,
-        [id],
-      ),
-      this.db.query<{ slug: string; name: string }>(
-        `select d.slug, d.name from disease_publication_link l join disease d on d.id = l.disease_id
-         where l.publication_id = $1 and l.review_status_id = ${APPROVED} order by d.name`,
-        [id],
-      ),
-    ]);
-
+    const identifiers = row.identifiers.map((item) => publicationIdentifier(item.type, item.value));
     return {
       ...toSummary(row),
-      authors: authors.map((author) => author.full_name),
+      authors: row.authors,
       journal: row.journal,
       publishedOn: row.published_on,
-      datePrecision: row.precision,
-      retrievedAt: row.retrieved_at ? row.retrieved_at.toISOString() : null,
-      identifiers: identifiers.map((item) => publicationIdentifier(item.type, item.value)),
-      sourceUrl: row.source_url,
+      datePrecision: row.date_precision,
+      retrievedAt: row.retrieved_at.toISOString(),
+      identifiers,
+      missingIdentifiers: missingPublicationIdentifiers(identifiers).map((item) => item.label),
+      sourceRecordId: row.source_record_id,
+      datasetVersion: versionRef(version),
       abstract: row.abstract,
-      diseases,
+      diseases: row.diseases,
       saved: row.saved,
     };
   }
