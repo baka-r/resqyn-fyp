@@ -16,6 +16,9 @@
   the retrieval time and a content hash; `import_run` stores the query, window and counts.
 - Missing versus not applicable (studies): `lookup_study_phase.code = 'NA'` means the field does not
   apply; `UNKNOWN` or a null column means the source did not report a value.
+- Working copy versus published: `publication`, `study` and their links are written by importers
+  and reviewers. Researchers read only the `published_*` rows of the current `dataset_version`
+  (see [dataset-publishing.md](dataset-publishing.md)).
 - Soft link to authentication: `app_user.auth_user_id` holds the GoTrue user id (`auth.users.id`).
   The two schemas are owned by different roles, so there is no database foreign key.
   `user_session` is not used (GoTrue keeps sessions); see ADR 0002.
@@ -246,15 +249,20 @@ Keys and constraints:
 
 ### `dataset_version`
 
-| Column          | Type                     | Null | Default             |
-| --------------- | ------------------------ | ---- | ------------------- |
-| `id`            | uuid                     | no   | `gen_random_uuid()` |
-| `version_label` | text                     | no   |                     |
-| `note`          | text                     | yes  |                     |
-| `published_at`  | timestamp with time zone | yes  |                     |
-| `created_by`    | uuid                     | yes  |                     |
-| `created_at`    | timestamp with time zone | no   | `now()`             |
-| `updated_at`    | timestamp with time zone | no   | `now()`             |
+| Column              | Type                     | Null | Default             |
+| ------------------- | ------------------------ | ---- | ------------------- |
+| `id`                | uuid                     | no   | `gen_random_uuid()` |
+| `version_label`     | text                     | no   |                     |
+| `note`              | text                     | yes  |                     |
+| `published_at`      | timestamp with time zone | yes  |                     |
+| `created_by`        | uuid                     | yes  |                     |
+| `created_at`        | timestamp with time zone | no   | `now()`             |
+| `updated_at`        | timestamp with time zone | no   | `now()`             |
+| `version_number`    | integer                  | yes  |                     |
+| `is_current`        | boolean                  | no   | `false`             |
+| `publication_count` | integer                  | no   | `0`                 |
+| `study_count`       | integer                  | no   | `0`                 |
+| `link_count`        | integer                  | no   | `0`                 |
 
 Keys and constraints:
 
@@ -283,6 +291,9 @@ Keys and constraints:
 | `updated_at`         | timestamp with time zone | no   | `now()`             |
 | `disease_id`         | uuid                     | yes  |                     |
 | `error_summary`      | text                     | yes  |                     |
+| `records_created`    | integer                  | yes  |                     |
+| `records_updated`    | integer                  | yes  |                     |
+| `records_unchanged`  | integer                  | yes  |                     |
 
 Keys and constraints:
 
@@ -367,6 +378,99 @@ Keys and constraints:
 - `FOREIGN KEY (disease_id) REFERENCES resqyn.disease(id) ON DELETE CASCADE`
 - `PRIMARY KEY (id)`
 - `UNIQUE (disease_id, synonym)`
+
+## Published dataset (what researchers read)
+
+### `published_publication`
+
+| Column               | Type                     | Null | Default       |
+| -------------------- | ------------------------ | ---- | ------------- |
+| `dataset_version_id` | uuid                     | no   |               |
+| `publication_id`     | uuid                     | no   |               |
+| `title`              | text                     | no   |               |
+| `journal`            | text                     | yes  |               |
+| `published_on`       | date                     | yes  |               |
+| `date_precision`     | text                     | yes  |               |
+| `text_level`         | text                     | no   |               |
+| `source_url`         | text                     | yes  |               |
+| `abstract`           | text                     | yes  |               |
+| `authors`            | jsonb                    | no   | `'[]'::jsonb` |
+| `identifiers`        | jsonb                    | no   |               |
+| `source_code`        | text                     | no   |               |
+| `source_name`        | text                     | no   |               |
+| `source_record_id`   | text                     | no   |               |
+| `source_updated_on`  | date                     | yes  |               |
+| `retrieved_at`       | timestamp with time zone | no   |               |
+| `created_at`         | timestamp with time zone | no   | `now()`       |
+
+Keys and constraints:
+
+- `FOREIGN KEY (dataset_version_id) REFERENCES resqyn.dataset_version(id) ON DELETE CASCADE`
+- `FOREIGN KEY (publication_id) REFERENCES resqyn.publication(id) ON DELETE RESTRICT`
+- `PRIMARY KEY (dataset_version_id, publication_id)`
+
+### `published_publication_link`
+
+| Column               | Type                     | Null | Default |
+| -------------------- | ------------------------ | ---- | ------- |
+| `dataset_version_id` | uuid                     | no   |         |
+| `disease_id`         | uuid                     | no   |         |
+| `publication_id`     | uuid                     | no   |         |
+| `mapping_basis`      | text                     | no   |         |
+| `created_at`         | timestamp with time zone | no   | `now()` |
+
+Keys and constraints:
+
+- `FOREIGN KEY (dataset_version_id, publication_id) REFERENCES resqyn.published_publication(dataset_version_id, publication_id) ON DELETE CASCADE`
+- `FOREIGN KEY (disease_id) REFERENCES resqyn.disease(id) ON DELETE RESTRICT`
+- `PRIMARY KEY (dataset_version_id, disease_id, publication_id)`
+
+### `published_study`
+
+| Column                 | Type                     | Null | Default       |
+| ---------------------- | ------------------------ | ---- | ------------- |
+| `dataset_version_id`   | uuid                     | no   |               |
+| `study_id`             | uuid                     | no   |               |
+| `nct_id`               | text                     | no   |               |
+| `title`                | text                     | no   |               |
+| `study_type`           | text                     | no   |               |
+| `phase`                | text                     | no   |               |
+| `phase_reported`       | text                     | no   |               |
+| `status`               | text                     | no   |               |
+| `start_on`             | date                     | yes  |               |
+| `start_precision`      | text                     | yes  |               |
+| `completion_on`        | date                     | yes  |               |
+| `completion_precision` | text                     | yes  |               |
+| `source_url`           | text                     | yes  |               |
+| `conditions`           | jsonb                    | no   | `'[]'::jsonb` |
+| `source_code`          | text                     | no   |               |
+| `source_name`          | text                     | no   |               |
+| `source_record_id`     | text                     | no   |               |
+| `source_updated_on`    | date                     | yes  |               |
+| `retrieved_at`         | timestamp with time zone | no   |               |
+| `created_at`           | timestamp with time zone | no   | `now()`       |
+
+Keys and constraints:
+
+- `FOREIGN KEY (dataset_version_id) REFERENCES resqyn.dataset_version(id) ON DELETE CASCADE`
+- `FOREIGN KEY (study_id) REFERENCES resqyn.study(id) ON DELETE RESTRICT`
+- `PRIMARY KEY (dataset_version_id, study_id)`
+
+### `published_study_link`
+
+| Column               | Type                     | Null | Default |
+| -------------------- | ------------------------ | ---- | ------- |
+| `dataset_version_id` | uuid                     | no   |         |
+| `disease_id`         | uuid                     | no   |         |
+| `study_id`           | uuid                     | no   |         |
+| `mapping_basis`      | text                     | no   |         |
+| `created_at`         | timestamp with time zone | no   | `now()` |
+
+Keys and constraints:
+
+- `FOREIGN KEY (dataset_version_id, study_id) REFERENCES resqyn.published_study(dataset_version_id, study_id) ON DELETE CASCADE`
+- `FOREIGN KEY (disease_id) REFERENCES resqyn.disease(id) ON DELETE RESTRICT`
+- `PRIMARY KEY (dataset_version_id, disease_id, study_id)`
 
 ## Publications
 

@@ -23,7 +23,8 @@ it cannot disturb them.
 3. `deploy/vps/deploy.sh ship <tag>` builds the images and copies them and the config to `/opt/resqyn-fyp`.
 4. `ADMIN_EMAIL=you@example.com deploy/vps/deploy.sh init-env <tag>` creates the server `.env` with secrets
    generated on the server.
-5. `deploy/vps/deploy.sh up`, then `seed` (first administrator) and `import` (publications and studies).
+5. `deploy/vps/deploy.sh up`, then `seed` (first administrator), `import` (publications and studies) and
+   `publish` (make the validated records visible to researchers).
 6. `deploy/vps/deploy.sh verify` runs the schema checks and the data-quality gate (caps, duplicates, date and NCT
    formats, stored validation errors, no demo accounts). Do not continue if it reports a failure.
 7. `deploy/vps/deploy.sh route` adds the Caddy block. It aborts unless the host name already resolves to the VPS.
@@ -31,6 +32,17 @@ it cannot disturb them.
 
 Read the generated administrator password on the server with `grep ADMIN_PASSWORD /opt/resqyn-fyp/.env`,
 sign in, then change it on the Account page.
+
+## Upgrading a running deployment
+
+1. `deploy/vps/backup.sh` on the server, and note the current `RESQYN_TAG`.
+2. `deploy/vps/deploy.sh preflight`, then `ship <tag>`.
+3. `deploy/vps/deploy.sh set-tag <tag>` (changes only the tag line in the server `.env`), then `up`.
+   Migrations run as part of `up`; records already visible become dataset version v1.
+4. `deploy/vps/deploy.sh verify`, then check the site over HTTPS.
+
+To go back: `set-tag <previous tag>` and `up`. The Sprint 2 and 3 schema changes must be rolled back
+with them (`dbmate rollback` twice), or restore the backup.
 
 ## Known limits
 

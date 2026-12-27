@@ -24,7 +24,8 @@ Browser ──> web (Next.js, :3000) ──> api (NestJS, :4000) ──> Postgre
 
 ## Data rules (from the proposal)
 
-- Browsing reads only validated, published records; imports are staged first.
+- Browsing reads only the current published dataset version; imports are staged first
+  ([dataset-publishing.md](dataset-publishing.md)).
 - Every record keeps its source identifier and retrieval time; unknown values are never invented.
 - Publications and studies are separate record types; disease links are reviewed before publishing.
 - Private notes are never indexed for AI retrieval.

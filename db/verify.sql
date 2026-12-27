@@ -49,6 +49,26 @@ with checks(name, ok, detail) as (
                  where not exists (select 1 from resqyn.study_identifier i where i.study_id = st.id)
                     or not exists (select 1 from resqyn.study_source_record r where r.study_id = st.id)),
      'published studies'),
+  ('every record marked published is in the current dataset version',
+     not exists (select 1 from resqyn.publication p
+                 join resqyn.lookup_record_status s on s.id = p.record_status_id and s.code = 'published'
+                 where not exists (select 1 from resqyn.published_publication x
+                                     join resqyn.dataset_version v on v.id = x.dataset_version_id and v.is_current
+                                    where x.publication_id = p.id))
+       and not exists (select 1 from resqyn.study st
+                 join resqyn.lookup_record_status s on s.id = st.record_status_id and s.code = 'published'
+                 where not exists (select 1 from resqyn.published_study x
+                                     join resqyn.dataset_version v on v.id = x.dataset_version_id and v.is_current
+                                    where x.study_id = st.id)),
+     'record status'),
+  ('dataset version counts match the published rows',
+     not exists (select 1 from resqyn.dataset_version v
+                 where v.version_number is not null and (
+                   v.publication_count <> (select count(*) from resqyn.published_publication x where x.dataset_version_id = v.id)
+                   or v.study_count <> (select count(*) from resqyn.published_study x where x.dataset_version_id = v.id)
+                   or v.link_count <> (select count(*) from resqyn.published_publication_link x where x.dataset_version_id = v.id)
+                                    + (select count(*) from resqyn.published_study_link x where x.dataset_version_id = v.id))),
+     'dataset versions'),
   ('import_run counts add up (fetched = valid + invalid)',
      not exists (select 1 from resqyn.import_run
                  where status <> 'running' and records_fetched <> records_valid + records_invalid),

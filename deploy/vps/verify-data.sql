@@ -41,6 +41,9 @@ with checks(name, ok, detail) as (
   ('no demo or test accounts exist',
      not exists (select 1 from resqyn.app_user where email ~* '(\.local|\.invalid|\.test|example\.(com|org))$'),
      (select count(*)::text from resqyn.app_user) || ' account(s)'),
+  ('researchers have a current dataset version',
+     exists (select 1 from resqyn.dataset_version where is_current and publication_count + study_count > 0),
+     coalesce((select version_label from resqyn.dataset_version where is_current), 'none')),
   ('at least one active administrator',
      exists (select 1 from resqyn.app_user u
              join resqyn.user_role ur on ur.user_id = u.id

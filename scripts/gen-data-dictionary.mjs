@@ -48,6 +48,7 @@ const groups = [
   ['Identity and access', /^(app_user|role|user_role|user_session)$/],
   ['Sources and ingestion', /^(data_source|dataset_version|import_run|import_run_error)$/],
   ['Diseases', /^disease(_synonym|_identifier)?$/],
+  ['Published dataset (what researchers read)', /^published_/],
   ['Publications', /^(journal|author|publication.*)$/],
   ['Studies', /^study.*$/],
   ['Disease links (reviewed)', /^disease_(publication|study)_link$/],
@@ -80,6 +81,9 @@ let out = `# Data dictionary
   the retrieval time and a content hash; \`import_run\` stores the query, window and counts.
 - Missing versus not applicable (studies): \`lookup_study_phase.code = 'NA'\` means the field does not
   apply; \`UNKNOWN\` or a null column means the source did not report a value.
+- Working copy versus published: \`publication\`, \`study\` and their links are written by importers
+  and reviewers. Researchers read only the \`published_*\` rows of the current \`dataset_version\`
+  (see [dataset-publishing.md](dataset-publishing.md)).
 - Soft link to authentication: \`app_user.auth_user_id\` holds the GoTrue user id (\`auth.users.id\`).
   The two schemas are owned by different roles, so there is no database foreign key.
   \`user_session\` is not used (GoTrue keeps sessions); see ADR 0002.
