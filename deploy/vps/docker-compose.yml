@@ -175,6 +175,17 @@ services:
       DATABASE_URL: *database-url
       REDIS_URL: redis://redis:6379
 
+  publish:
+    image: resqyn-fyp/api:${RESQYN_TAG}
+    profiles: ['tools']
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    entrypoint: ['node', 'dist/cli/publish.js']
+    environment:
+      DATABASE_URL: *database-url
+
   ai:
     image: resqyn-fyp/ai:${RESQYN_TAG}
     restart: unless-stopped

@@ -4,9 +4,11 @@
 #   deploy/vps/deploy.sh preflight        read-only checks (network, memory, name clashes)
 #   deploy/vps/deploy.sh ship <tag>       build images here, copy images + config to the server
 #   deploy/vps/deploy.sh init-env <tag>   create the server's .env with random secrets (once)
+#   deploy/vps/deploy.sh set-tag <tag>    point an existing .env at newly shipped images
 #   deploy/vps/deploy.sh up               start or update the Resqyn stack
 #   deploy/vps/deploy.sh seed             create the first administrator
 #   deploy/vps/deploy.sh import           load publications and studies (one time)
+#   deploy/vps/deploy.sh publish          publish imported records as the next dataset version
 #   deploy/vps/deploy.sh route            add the site block to Skyfall's Caddy (needs DNS first)
 #   deploy/vps/deploy.sh unroute          remove that block again
 #   deploy/vps/deploy.sh verify           data-quality checks on the server database (read-only)
@@ -57,6 +59,13 @@ case "${1:-}" in
     run_remote init-env "REMOTE_DIR=$REMOTE_DIR TAG=$tag HOST=$PUBLIC_HOST ADMIN_EMAIL=$ADMIN_EMAIL"
     ;;
 
+  set-tag)
+    tag="${2:?usage: deploy.sh set-tag <tag>}"
+    [[ "$tag" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "invalid tag: $tag" >&2; exit 1; }
+    # init-env never overwrites .env, so an upgrade changes this one line; secrets are not read.
+    remote "cd $REMOTE_DIR && docker image inspect resqyn-fyp/api:$tag resqyn-fyp/workers:$tag resqyn-fyp/web:$tag resqyn-fyp/ai:$tag >/dev/null && grep -q '^RESQYN_TAG=' .env && sed -i 's/^RESQYN_TAG=.*/RESQYN_TAG=$tag/' .env && grep '^RESQYN_TAG=' .env"
+    ;;
+
   up)
     preflight
     echo "running containers before: $(remote 'docker ps -q | wc -l')"
@@ -66,6 +75,7 @@ case "${1:-}" in
 
   seed)   compose --profile tools run --rm seed ;;
   import) compose --profile tools run --rm import ;;
+  publish) compose --profile tools run --rm publish ;;
   status) compose ps ;;
   verify) run_remote verify "REMOTE_DIR=$REMOTE_DIR" ;;
   down)   compose down ;;
@@ -80,5 +90,5 @@ case "${1:-}" in
     run_remote backup-cron "REMOTE_DIR=$REMOTE_DIR"
     ;;
 
-  *) sed -n '2,16p' "$0"; exit 1 ;;
+  *) sed -n '2,18p' "$0"; exit 1 ;;
 esac

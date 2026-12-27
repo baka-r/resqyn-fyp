@@ -1,10 +1,8 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { SavedRecord } from '@resqyn/shared';
+import { recordIdSchema, type SavedRecord } from '@resqyn/shared';
 import { Database } from '../database/database.service.js';
 
 type Kind = 'publication' | 'study';
-
-const UUID = /^[0-9a-f-]{36}$/i;
 
 /** A user's saved records and private notes. Notes are never read by any other user or the AI. */
 @Injectable()
@@ -22,7 +20,10 @@ export class WorkspaceService {
       notes: { id: string; body: string; updatedAt: string }[];
     }>(
       `select * from (
-         select sp.id, 'publication'::text as kind, p.id as record_id, p.title,
+         select sp.id, 'publication'::text as kind, p.id as record_id,
+                coalesce((select x.title from published_publication x
+                            join dataset_version v on v.id = x.dataset_version_id and v.is_current
+                           where x.publication_id = p.id), p.title) as title,
                 (select upper(t.code) || ' ' || i.value from publication_identifier i
                    join lookup_identifier_type t on t.id = i.identifier_type_id
                   where i.publication_id = p.id order by array_position(array['pmid','pmcid','doi'], t.code) limit 1) as subtitle,
@@ -33,7 +34,10 @@ export class WorkspaceService {
          from saved_publication sp join publication p on p.id = sp.publication_id
          where sp.user_id = $1
          union all
-         select ss.id, 'study', s.id, s.title,
+         select ss.id, 'study', s.id,
+                coalesce((select x.title from published_study x
+                            join dataset_version v on v.id = x.dataset_version_id and v.is_current
+                           where x.study_id = s.id), s.title),
                 (select i.value from study_identifier i where i.study_id = s.id limit 1),
                 ss.created_at,
                 coalesce((select json_agg(json_build_object('id', n.id, 'body', n.body, 'updatedAt', n.updated_at)
@@ -58,8 +62,11 @@ export class WorkspaceService {
   async save(userId: string, kind: Kind, recordId: string): Promise<void> {
     this.assertId(recordId);
     const [recordTable, savedTable, column] = this.tables(kind);
+    // Only a record of the current dataset version can be saved.
     const exists = await this.db.one(
-      `select 1 from ${recordTable} where id = $1 and record_status_id = (select id from lookup_record_status where code = 'published')`,
+      `select 1 from published_${recordTable} x
+         join dataset_version v on v.id = x.dataset_version_id and v.is_current
+        where x.${column} = $1`,
       [recordId],
     );
     if (!exists) throw new NotFoundException({ message: 'Record not found', code: 'not_found' });
@@ -112,7 +119,7 @@ export class WorkspaceService {
   }
 
   private assertId(id: string): void {
-    if (!UUID.test(id))
+    if (!recordIdSchema.safeParse(id).success)
       throw new NotFoundException({ message: 'Record not found', code: 'not_found' });
   }
 }

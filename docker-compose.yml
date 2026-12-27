@@ -161,6 +161,16 @@ services:
       DATABASE_URL: *database-url
       REDIS_URL: redis://redis:6379
 
+  # Publishes imported records as the next dataset version (same function as the admin screen).
+  publish:
+    image: resqyn/api:local
+    profiles: ['tools']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    entrypoint: ['node', 'dist/cli/publish.js']
+    environment:
+      DATABASE_URL: *database-url
+
   ai:
     build: { context: services/ai }
     restart: unless-stopped

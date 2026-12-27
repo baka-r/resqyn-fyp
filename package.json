@@ -25,23 +25,28 @@
     "prepare": "husky",
     "stack:init": "node scripts/init-env.mjs",
     "e2e": "playwright test -c e2e/playwright.config.ts",
+    "test:selenium": "node --test --test-concurrency=1 e2e/selenium/journeys.test.mjs",
+    "test:integration": "node scripts/test-integration.mjs",
     "stack:up": "node scripts/init-env.mjs && docker compose up -d --build --wait",
     "stack:down": "docker compose down",
     "stack:reset": "docker compose down -v && docker compose up -d --build --wait && pnpm stack:seed",
     "stack:seed": "docker compose --profile tools run --rm seed",
     "stack:import": "docker compose --profile tools run --rm import",
+    "stack:publish": "docker compose --profile tools run --rm publish",
     "stack:logs": "docker compose logs -f --tail 100"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}": "prettier --write"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@playwright/test": "^1.66.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.10.1",
+    "selenium-webdriver": "^4.55.0",
     "turbo": "^2.11.11",
     "typescript": "catalog:"
   }
