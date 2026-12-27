@@ -10,6 +10,8 @@ export {
   FileText,
   FlaskConical,
   House,
+  Layers,
+  Menu,
   Send,
   Shield,
   Sparkle,

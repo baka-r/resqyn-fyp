@@ -20,13 +20,14 @@ export function defaultRunId(
   return (withProblems ?? runs[0])?.id ?? null;
 }
 
-export const SHOWN_ERRORS = 3;
+export const ERROR_PAGE_SIZE = 10;
 
-/** "2 more errors" line under the first errors of a run. */
-export function moreErrorsLabel(total: number, shown: number): string | null {
-  const rest = total - shown;
-  if (rest <= 0) return null;
-  return `${rest} more ${rest === 1 ? 'error' : 'errors'}`;
+/** What happened to the valid records, or null for runs made before this was recorded. */
+export function outcomeLabel(
+  run: Pick<ImportRunSummary, 'created' | 'updated' | 'unchanged'>,
+): string | null {
+  if (run.created === null || run.updated === null || run.unchanged === null) return null;
+  return `${run.created} new, ${run.updated} updated, ${run.unchanged} unchanged`;
 }
 
 export const DISEASE_OPTIONS = [

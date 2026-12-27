@@ -52,11 +52,9 @@ export function BrandMenu() {
   const { signOut, busy } = useSignOut();
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger
-        aria-label="Open account menu"
-        className="flex items-center gap-2 rounded-md px-1 py-1 data-[state=open]:bg-muted"
-      >
+      <DropdownMenu.Trigger className="flex items-center gap-2 rounded-md px-1 py-1 data-[state=open]:bg-muted">
         <Logo size="sm" />
+        <span className="sr-only">open account menu</span>
         <ChevronDown aria-hidden="true" className="size-4 text-ink" strokeWidth={2} />
       </DropdownMenu.Trigger>
       <MenuContent onSignOut={() => void signOut()} busy={busy} />
@@ -78,10 +76,7 @@ export function UserFooter({
   const label = name ?? email;
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger
-        aria-label={`Account menu for ${label}`}
-        className="flex w-full items-center gap-[9px] rounded-lg px-[7px] py-2 text-left data-[state=open]:bg-muted"
-      >
+      <DropdownMenu.Trigger className="flex w-full items-center gap-[9px] rounded-lg px-[7px] py-2 text-left data-[state=open]:bg-muted">
         <span
           aria-hidden="true"
           className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-[12px] font-medium text-brand"
@@ -94,6 +89,7 @@ export function UserFooter({
           </span>
           <span className="block text-[13px] leading-[17px] text-ink-secondary">{role}</span>
         </span>
+        <span className="sr-only">Account menu</span>
       </DropdownMenu.Trigger>
       <MenuContent onSignOut={() => void signOut()} busy={busy} />
     </DropdownMenu.Root>

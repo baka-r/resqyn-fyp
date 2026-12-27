@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { Dialog } from 'radix-ui';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { Role } from '@resqyn/shared';
@@ -11,6 +12,8 @@ import {
   FileText,
   FlaskConical,
   House,
+  Layers,
+  Menu,
   Shield,
   Sparkle,
   User,
@@ -40,6 +43,7 @@ const WORKSPACE: NavItem[] = [
 const ADMIN: NavItem[] = [
   { href: '/admin/ingestion-runs', label: 'Ingestion runs', icon: Database },
   { href: '/admin/link-review', label: 'Link review', icon: Shield },
+  { href: '/admin/datasets', label: 'Datasets', icon: Layers },
 ];
 
 function NavGroup({
@@ -80,11 +84,50 @@ function NavGroup({
   );
 }
 
-export function Sidebar({
-  user,
-}: {
-  user: { displayName: string | null; email: string; roles: Role[] };
-}) {
+interface SidebarUser {
+  displayName: string | null;
+  email: string;
+  roles: Role[];
+}
+
+/** The navigation column. Below 1024px it moves into a drawer opened from a menu button. */
+export function Sidebar({ user }: { user: SidebarUser }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const [openedOn, setOpenedOn] = useState(pathname);
+  // Following a link closes the drawer.
+  if (pathname !== openedOn) {
+    setOpenedOn(pathname);
+    setOpen(false);
+  }
+  return (
+    <>
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-subtle px-3 pb-[14px] pt-3 lg:flex">
+        <SidebarBody user={user} searchId="quick-search" />
+      </aside>
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Trigger
+          aria-label="Open navigation"
+          className="fixed bottom-4 right-4 z-30 flex size-11 items-center justify-center rounded-full bg-action text-white shadow-[0_8px_24px_rgba(15,15,20,0.2)] lg:hidden"
+        >
+          <Menu aria-hidden="true" className="size-5" strokeWidth={2} />
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/40 lg:hidden" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r border-line bg-subtle px-3 pb-[14px] pt-3 lg:hidden"
+          >
+            <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+            <SidebarBody user={user} searchId="quick-search-drawer" />
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
+  );
+}
+
+function SidebarBody({ user, searchId }: { user: SidebarUser; searchId: string }) {
   const pathname = usePathname();
   const router = useRouter();
   const [search, setSearch] = useState('');
@@ -97,16 +140,16 @@ export function Sidebar({
   }
 
   return (
-    <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-line bg-subtle px-3 pb-[14px] pt-3">
+    <>
       <div className="px-1">
         <BrandMenu />
       </div>
       <form role="search" onSubmit={submitSearch} className="mt-[13px]">
-        <label htmlFor="quick-search" className="sr-only">
+        <label htmlFor={searchId} className="sr-only">
           Quick search publications
         </label>
         <input
-          id="quick-search"
+          id={searchId}
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -124,6 +167,6 @@ export function Sidebar({
         email={user.email}
         role={isAdmin ? 'Administrator' : 'Researcher'}
       />
-    </aside>
+    </>
   );
 }

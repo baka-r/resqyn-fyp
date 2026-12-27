@@ -2,25 +2,17 @@ import type { LinkReviewItem } from '@resqyn/shared';
 
 export type Decision = 'approved' | 'rejected';
 
-/** Screen-reader announcement after a decision. */
+/** What the reviewer saw; the server refuses the decision if the link has moved on since. */
+export function seenState(status: LinkReviewItem['status']): Decision | 'pending' {
+  return status === 'approved' || status === 'rejected' ? status : 'pending';
+}
+
+/** Announcement after a decision. */
 export function decisionMessage(decision: Decision, item: LinkReviewItem): string {
-  return `${decision === 'approved' ? 'Approved' : 'Rejected'} link: ${item.disease.name}, ${item.recordTitle}.`;
+  return `${decision === 'approved' ? 'Approved' : 'Rejected'} link: ${item.disease.name}, ${item.recordTitle}. It changes what researchers see only after the next publish.`;
 }
 
 /** Footer line under the table. */
-export function showingLabel(shown: number, pending: number): string {
-  return `Showing ${shown} of ${pending} pending ${pending === 1 ? 'link' : 'links'}`;
-}
-
-/** Puts a row back where it was (after a failed decision), keeping the list order. */
-export function restoreItem(
-  items: LinkReviewItem[],
-  item: LinkReviewItem,
-  index: number,
-): LinkReviewItem[] {
-  if (items.some((existing) => existing.kind === item.kind && existing.id === item.id))
-    return items;
-  const next = items.slice();
-  next.splice(Math.min(index, next.length), 0, item);
-  return next;
+export function showingLabel(shown: number, total: number, kind: 'pending' | 'reviewed'): string {
+  return `Showing ${shown} of ${total} ${kind} ${total === 1 ? 'link' : 'links'}`;
 }
