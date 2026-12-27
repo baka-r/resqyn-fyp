@@ -33,3 +33,38 @@ export const STUDY_PHASES = [
   'UNKNOWN',
 ] as const;
 export type StudyPhase = (typeof STUDY_PHASES)[number];
+
+/** ClinicalTrials.gov API v2 overall statuses (lookup_study_status). */
+export const STUDY_STATUSES = [
+  'NOT_YET_RECRUITING',
+  'RECRUITING',
+  'ENROLLING_BY_INVITATION',
+  'ACTIVE_NOT_RECRUITING',
+  'COMPLETED',
+  'SUSPENDED',
+  'TERMINATED',
+  'WITHDRAWN',
+  'UNKNOWN',
+  'AVAILABLE',
+  'NO_LONGER_AVAILABLE',
+  'APPROVED_FOR_MARKETING',
+  'TEMPORARILY_NOT_AVAILABLE',
+] as const;
+export type StudyStatus = (typeof STUDY_STATUSES)[number];
+
+export const STUDY_TYPES = [
+  'INTERVENTIONAL',
+  'OBSERVATIONAL',
+  'EXPANDED_ACCESS',
+  'UNKNOWN',
+] as const;
+export type StudyType = (typeof STUDY_TYPES)[number];
+
+/** Pilot limit: publications and studies together. */
+export const RECORD_CAP = 5000;
+
+/**
+ * Postgres advisory lock that keeps publishing apart from record writes: importers and link
+ * reviews take it shared, resqyn.publish_dataset() takes it exclusively (see the migration).
+ */
+export const PUBLISH_LOCK_KEY = 7273001;
