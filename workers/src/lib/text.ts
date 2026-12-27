@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import { normalizePhrase } from '@resqyn/shared';
+
+export { normalizePhrase };
 
 const NAMED_ENTITIES: Record<string, string> = {
   amp: '&',
@@ -69,21 +72,6 @@ export function canonicalJson(value: unknown): string {
 
 export function sha256Hex(text: string): string {
   return createHash('sha256').update(text).digest('hex');
-}
-
-/**
- * Normalises text for whole-phrase comparison: lower case, accents removed, apostrophes dropped
- * (Huntington's = Huntingtons), every other non-alphanumeric character (hyphen, comma, ...) becomes a
- * single space.
- */
-export function normalizePhrase(text: string): string {
-  return text
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/['‘’ʼ´`]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
 }
 
 /** True when the normalised phrase occurs in the normalised text as whole words. */

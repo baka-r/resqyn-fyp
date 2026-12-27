@@ -1,20 +1,10 @@
-import type { PublicationIdentifier } from '@resqyn/shared';
-
-/** Reusable SQL fragments. Only published records are ever read by the API (PB-15). */
-export const PUBLISHED = `(select id from lookup_record_status where code = 'published')`;
-export const APPROVED = `(select id from lookup_link_review_status where code = 'approved')`;
+import type { PublicationIdentifier, RecordIdentifier } from '@resqyn/shared';
 
 /**
- * What a researcher may see: a record is published (it passed validation) AND at least one of its
- * disease links is approved. A record that matched a disease only by search (a link waiting in
- * "needs review") stays out of every list and count until an administrator approves the link.
+ * Reusable SQL fragments. Researcher reads use only the published_* snapshot tables, which hold
+ * validated records with approved disease links of one dataset version (PB-21).
  */
-export const publicationVisible = (alias = 'p'): string =>
-  `${alias}.record_status_id = ${PUBLISHED} and exists (select 1 from disease_publication_link vl
-     where vl.publication_id = ${alias}.id and vl.review_status_id = ${APPROVED})`;
-export const studyVisible = (alias = 's'): string =>
-  `${alias}.record_status_id = ${PUBLISHED} and exists (select 1 from disease_study_link vl
-     where vl.study_id = ${alias}.id and vl.review_status_id = ${APPROVED})`;
+export const APPROVED = `(select id from lookup_link_review_status where code = 'approved')`;
 
 /** Order in which a publication's identifiers are preferred for display. */
 export const IDENTIFIER_ORDER = `array['pmid', 'pmcid', 'doi', 'europe_pmc_id']`;
@@ -35,6 +25,25 @@ export function publicationIdentifier(type: string, value: string): PublicationI
     europe_pmc_id: `https://europepmc.org/article/${value.replace(':', '/')}`,
   };
   return { type: known, label: LABELS[known], value, url: urls[known] };
+}
+
+export function studyIdentifier(nctId: string): RecordIdentifier {
+  return {
+    type: 'nct',
+    label: 'NCT ID',
+    value: nctId,
+    url: `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}`,
+  };
+}
+
+/** The identifiers a reader expects of a publication that this record does not have. */
+export function missingPublicationIdentifiers(
+  present: Array<{ type: string }>,
+): Array<{ type: string; label: string }> {
+  const have = new Set(present.map((identifier) => identifier.type));
+  return (['pmid', 'pmcid', 'doi'] as const)
+    .filter((type) => !have.has(type))
+    .map((type) => ({ type, label: LABELS[type] }));
 }
 
 export function pagination(page: number, pageSize: number): { limit: number; offset: number } {
