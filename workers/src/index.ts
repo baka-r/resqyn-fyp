@@ -20,6 +20,11 @@ const processIngestionJob = createIngestionProcessor(
   ),
 );
 
+void store
+  .failStaleRuns()
+  .then((count) => count > 0 && log(`[workers] closed ${count} interrupted import run(s)`))
+  .catch((error: Error) => log(`[warn] could not close interrupted runs: ${error.message}`));
+
 const worker = new Worker(INGESTION_QUEUE, (job) => processIngestionJob(job.data), {
   connection: redisConnection(config.REDIS_URL),
   concurrency: config.INGESTION_CONCURRENCY,

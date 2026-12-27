@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { STUDY_PHASES } from '@resqyn/shared';
+import { STUDY_PHASES, STUDY_STATUSES, STUDY_TYPES } from '@resqyn/shared';
 import type { MappedPublication, MappedStudy, ValidationIssue } from '../domain/types.js';
 import type { MappedDate } from '../lib/dates.js';
 import { toIsoDate } from '../lib/dates.js';
@@ -10,34 +10,7 @@ export const PMCID_PATTERN = /^PMC\d+$/;
 export const DOI_PATTERN = /^10\.\d{4,9}\/\S+$/;
 export const NCT_PATTERN = /^NCT\d{8}$/;
 
-export const STUDY_TYPES = [
-  'INTERVENTIONAL',
-  'OBSERVATIONAL',
-  'EXPANDED_ACCESS',
-  'UNKNOWN',
-] as const;
-
-/**
- * Status values of the ClinicalTrials.gov API v2 that the importer accepts. The first nine are in
- * lookup_study_status; the last three are expanded-access statuses reported by the live API that the
- * lookup table does not have yet. They are valid source values, so records are not rejected for them;
- * the store falls back to UNKNOWN for a code the database does not know (see persistence).
- */
-export const STUDY_STATUSES = [
-  'NOT_YET_RECRUITING',
-  'RECRUITING',
-  'ENROLLING_BY_INVITATION',
-  'ACTIVE_NOT_RECRUITING',
-  'COMPLETED',
-  'SUSPENDED',
-  'TERMINATED',
-  'WITHDRAWN',
-  'UNKNOWN',
-  'AVAILABLE',
-  'NO_LONGER_AVAILABLE',
-  'APPROVED_FOR_MARKETING',
-  'TEMPORARILY_NOT_AVAILABLE',
-] as const;
+export { STUDY_STATUSES, STUDY_TYPES };
 
 interface IssueParams {
   errorCode: ValidationErrorCode;

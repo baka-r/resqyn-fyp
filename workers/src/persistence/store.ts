@@ -15,8 +15,6 @@ export interface RunContext {
   runId: string;
   source: DataSourceCode;
   dataSourceId: string;
-  datasetVersionId: string;
-  datasetVersionLabel: string;
   disease: DiseaseContext;
 }
 
@@ -35,6 +33,10 @@ export interface RunFinish {
   fetched: number;
   valid: number;
   invalid: number;
+  /** What happened to the valid records; a repeated import is all `unchanged`. */
+  created: number;
+  updated: number;
+  unchanged: number;
   errorSummary: string | null;
 }
 
@@ -45,7 +47,8 @@ export interface Provenance {
 
 /**
  * Persistence used by the importer. Every method that writes a record runs in one transaction, so a
- * record is either completely stored (and published) or not stored at all.
+ * record is either completely stored or not stored at all. Stored records are `validated`; researchers
+ * see them only after a dataset version is published.
  */
 export interface ImportStore {
   getDisease(slug: string): Promise<DiseaseContext | null>;
@@ -54,9 +57,10 @@ export interface ImportStore {
   startRun(start: RunStart): Promise<RunContext>;
   finishRun(run: RunContext, finish: RunFinish): Promise<void>;
   /**
-   * Stores a VALID publication as `published`. Matches an existing one by source record, then by
+   * Stores a VALID publication as `validated`. Matches an existing one by source record, then by
    * identifier; a changed content hash updates it and adds a source_record row, an unchanged one only
-   * bumps retrieved_at. Always keeps the disease link (see LinkDecision).
+   * bumps retrieved_at. Always keeps the disease link (see LinkDecision). A new record beyond the
+   * pilot record limit is reported as an error and returns `capped`.
    */
   savePublication(
     run: RunContext,

@@ -51,7 +51,7 @@ function errorMessage(error: unknown): string {
 
 /**
  * Runs one import: one source for one disease. Every record is mapped, validated and then either
- * stored as published or recorded as invalid (never published). The run row always ends with
+ * stored as validated or recorded as invalid (never published). The run row always ends with
  * records_fetched = records_valid + records_invalid, also when the run fails half-way.
  */
 export async function runImport(
@@ -104,10 +104,13 @@ export async function runImport(
                 decidePublicationLink(disease, mapped),
               )
             : await store.saveStudy(run, mapped, provenance, decideStudyLink(disease, mapped));
-        valid += 1;
-        if (outcome === 'created') created += 1;
-        else if (outcome === 'updated') updated += 1;
-        else unchanged += 1;
+        if (outcome === 'capped') invalid += 1;
+        else {
+          valid += 1;
+          if (outcome === 'created') created += 1;
+          else if (outcome === 'updated') updated += 1;
+          else unchanged += 1;
+        }
       } else {
         await store.rejectRecord(run, mapped, provenance, validation.issues, raw);
         invalid += 1;
@@ -129,7 +132,16 @@ export async function runImport(
     );
   }
   const status: RunStatus = failed ? 'failed' : invalid > 0 ? 'partial' : 'succeeded';
-  await store.finishRun(run, { status, fetched, valid, invalid, errorSummary });
+  await store.finishRun(run, {
+    status,
+    fetched,
+    valid,
+    invalid,
+    created,
+    updated,
+    unchanged,
+    errorSummary,
+  });
   log(
     `[${adapter.source}] ${disease.slug}: ${status}, fetched ${fetched} (valid ${valid}, invalid ${invalid})`,
   );

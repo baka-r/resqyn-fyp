@@ -81,6 +81,9 @@ export async function main(argv: string[]): Promise<number> {
         ),
     );
     process.stdout.write(`${formatSummary(result)}\n`);
+    log(
+      'Imported records appear to researchers after an administrator publishes a dataset version.',
+    );
     const failed = result.runs.filter((run) => run.status === 'failed');
     for (const run of failed)
       console.error(`FAILED ${run.source} ${run.diseaseSlug}: ${run.errorSummary ?? ''}`);

@@ -82,4 +82,5 @@ export interface LinkDecision {
   mappingBasis: string;
 }
 
-export type UpsertOutcome = 'created' | 'updated' | 'unchanged';
+/** 'capped': a new record that was not stored because the pilot record limit is reached. */
+export type UpsertOutcome = 'created' | 'updated' | 'unchanged' | 'capped';

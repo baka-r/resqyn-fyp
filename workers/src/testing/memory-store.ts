@@ -17,7 +17,7 @@ import type {
 
 export interface StoredRecord {
   record: MappedRecord;
-  status: 'published' | 'rejected';
+  status: 'validated' | 'rejected';
   contentHash: string;
   retrievedAt: Date;
   link: LinkDecision | null;
@@ -54,8 +54,6 @@ export class MemoryImportStore implements ImportStore {
       runId: `run-${this.runs.length + 1}`,
       source: start.source,
       dataSourceId: start.source,
-      datasetVersionId: 'dv1',
-      datasetVersionLabel: 'v1',
       disease: start.disease,
     };
     this.runs.push({ run, start, finish: null });
@@ -84,14 +82,14 @@ export class MemoryImportStore implements ImportStore {
     if (
       existing &&
       existing.contentHash === provenance.contentHash &&
-      existing.status === 'published'
+      existing.status === 'validated'
     ) {
       existing.retrievedAt = provenance.retrievedAt;
       return 'unchanged';
     }
     this.records.set(key, {
       record,
-      status: 'published',
+      status: 'validated',
       contentHash: provenance.contentHash,
       retrievedAt: provenance.retrievedAt,
       link,
@@ -136,7 +134,7 @@ export class MemoryImportStore implements ImportStore {
     }
     if (!record.title || !record.sourceRecordId) return;
     const key = this.key(run, record);
-    if (this.records.get(key)?.status === 'published') return;
+    if (this.records.get(key)?.status === 'validated') return;
     this.records.set(key, {
       record,
       status: 'rejected',
@@ -147,8 +145,8 @@ export class MemoryImportStore implements ImportStore {
     });
   }
 
-  published(): StoredRecord[] {
-    return [...this.records.values()].filter((entry) => entry.status === 'published');
+  stored(): StoredRecord[] {
+    return [...this.records.values()].filter((entry) => entry.status === 'validated');
   }
 
   rejected(): StoredRecord[] {

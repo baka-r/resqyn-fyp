@@ -1,3 +1,4 @@
+import { PUBLISH_LOCK_KEY, RECORD_CAP } from '@resqyn/shared';
 import type pg from 'pg';
 import type {
   DiseaseContext,
@@ -12,7 +13,17 @@ import type { ImportStore, Provenance, RunContext, RunFinish, RunStart } from '.
 
 type Client = pg.PoolClient;
 
-export const DATASET_VERSION_LABEL = 'v1';
+/** Advisory lock held while a new record is counted and inserted, so the cap cannot be overshot. */
+const RECORD_CAP_LOCK_KEY = 7273002;
+
+const CAP_ISSUE: ValidationIssue = {
+  code: 'PILOT_RECORD_LIMIT',
+  field: 'record',
+  message: `the pilot limit of ${RECORD_CAP} publications and studies is reached; not stored`,
+};
+
+/** A run still "running" after this long belongs to a process that died. */
+const STALE_RUN_HOURS = 2;
 
 interface Lookups {
   recordStatus: Map<string, string>;
@@ -60,7 +71,6 @@ function jsonParam(value: unknown): string {
 
 export class PgImportStore implements ImportStore {
   private lookupCache: Lookups | null = null;
-  private datasetVersion: { id: string; label: string } | null = null;
   private readonly journalCache = new Map<string, string>();
   private readonly authorCache = new Map<string, string>();
 
@@ -71,10 +81,21 @@ export class PgImportStore implements ImportStore {
 
   // ------------------------------------------------------------------ transactions and lookups
 
-  private async tx<T>(work: (client: Client) => Promise<T>): Promise<T> {
+  /**
+   * One write transaction. It holds the publication lock shared, so a dataset version being
+   * published sees each record either completely or not at all. `keys` are locked for the
+   * transaction, so two imports of the same record cannot both create it; they are sorted to rule
+   * out deadlocks.
+   */
+  private async tx<T>(keys: string[], work: (client: Client) => Promise<T>): Promise<T> {
     const client = await this.pool.connect();
     try {
       await client.query('begin');
+      await client.query('select pg_advisory_xact_lock_shared($1)', [PUBLISH_LOCK_KEY]);
+      await client.query(
+        'select pg_advisory_xact_lock(hashtextextended(k, 0)) from unnest($1::text[]) as k',
+        [[...new Set(keys)].sort()],
+      );
       const result = await work(client);
       await client.query('commit');
       return result;
@@ -139,26 +160,7 @@ export class PgImportStore implements ImportStore {
     return result.rows;
   }
 
-  private async ensureDatasetVersion(): Promise<{ id: string; label: string }> {
-    if (this.datasetVersion) return this.datasetVersion;
-    await this.pool.query(
-      `insert into dataset_version (version_label, note, published_at)
-       values ($1, 'Sprint 1 pilot import', now())
-       on conflict (version_label) do nothing`,
-      [DATASET_VERSION_LABEL],
-    );
-    const latest = await this.pool.query<{ id: string; version_label: string }>(
-      `select id, version_label from dataset_version
-        order by published_at desc nulls last, created_at desc limit 1`,
-    );
-    const row = latest.rows[0];
-    if (!row) throw new Error('No dataset_version row exists');
-    this.datasetVersion = { id: row.id, label: row.version_label };
-    return this.datasetVersion;
-  }
-
   async startRun(start: RunStart): Promise<RunContext> {
-    const version = await this.ensureDatasetVersion();
     const source = await this.pool.query<{ id: string }>(
       'select id from data_source where code = $1',
       [start.source],
@@ -168,15 +170,14 @@ export class PgImportStore implements ImportStore {
     const run = await this.pool.query<{ id: string }>(
       `insert into import_run
          (data_source_id, started_by, query_text, window_start, window_end, status,
-          dataset_version_id, disease_id)
-       values ($1, $2, $3, $4, $5, 'running', $6, $7) returning id`,
+          disease_id)
+       values ($1, $2, $3, $4, $5, 'running', $6) returning id`,
       [
         dataSourceId,
         start.requestedBy ?? null,
         start.queryText,
         start.window.start,
         start.window.end,
-        version.id,
         start.disease.id,
       ],
     );
@@ -186,8 +187,6 @@ export class PgImportStore implements ImportStore {
       runId,
       source: start.source,
       dataSourceId,
-      datasetVersionId: version.id,
-      datasetVersionLabel: version.label,
       disease: start.disease,
     };
   }
@@ -196,10 +195,33 @@ export class PgImportStore implements ImportStore {
     await this.pool.query(
       `update import_run
           set status = $2, finished_at = now(), records_fetched = $3, records_valid = $4,
-              records_invalid = $5, error_summary = $6
+              records_invalid = $5, records_created = $6, records_updated = $7,
+              records_unchanged = $8, error_summary = $9
         where id = $1`,
-      [run.runId, finish.status, finish.fetched, finish.valid, finish.invalid, finish.errorSummary],
+      [
+        run.runId,
+        finish.status,
+        finish.fetched,
+        finish.valid,
+        finish.invalid,
+        finish.created,
+        finish.updated,
+        finish.unchanged,
+        finish.errorSummary,
+      ],
     );
+  }
+
+  /** Closes runs left "running" by a process that was stopped mid-import. Returns how many. */
+  async failStaleRuns(): Promise<number> {
+    const result = await this.pool.query(
+      `update import_run
+          set status = 'failed', finished_at = now(),
+              error_summary = 'The run was interrupted before it finished.'
+        where status = 'running' and started_at < now() - make_interval(hours => $1)`,
+      [STALE_RUN_HOURS],
+    );
+    return result.rowCount ?? 0;
   }
 
   // ------------------------------------------------------------------ shared helpers
@@ -307,19 +329,6 @@ export class PgImportStore implements ImportStore {
     );
   }
 
-  private async setStatus(
-    client: Client,
-    tables: EvidenceTables,
-    entityId: string,
-    code: string,
-  ): Promise<void> {
-    const lookups = await this.lookups();
-    await client.query(`update ${tables.entity} set record_status_id = $2 where id = $1`, [
-      entityId,
-      requireId(lookups.recordStatus, code, 'lookup_record_status'),
-    ]);
-  }
-
   private async bumpSourceRecord(
     client: Client,
     tables: EvidenceTables,
@@ -348,6 +357,15 @@ export class PgImportStore implements ImportStore {
         [run.runId, record.sourceRecordId, issue.code, `${issue.field}: ${issue.message}`, payload],
       );
     }
+  }
+
+  /** True when the pilot holds no room for another publication or study. Locks until commit. */
+  private async atRecordCap(client: Client): Promise<boolean> {
+    await client.query('select pg_advisory_xact_lock($1)', [RECORD_CAP_LOCK_KEY]);
+    const result = await client.query<{ total: number }>(
+      `select (select count(*) from publication)::int + (select count(*) from study)::int as total`,
+    );
+    return (result.rows[0]?.total ?? 0) >= RECORD_CAP;
   }
 
   // ------------------------------------------------------------------ publications
@@ -416,18 +434,22 @@ export class PgImportStore implements ImportStore {
     if (!sourceRecordId)
       throw new Error('savePublication needs a source record id (validate first)');
     const lookups = await this.lookups();
+    const candidates: Array<{ type: string; value: string | null }> = [
+      { type: 'pmid', value: record.identifiers.pmid },
+      { type: 'pmcid', value: record.identifiers.pmcid },
+      { type: 'doi', value: record.identifiers.doi },
+      { type: 'europe_pmc_id', value: record.identifiers.europePmcId },
+    ];
+    const identifiers = candidates.flatMap((c) =>
+      c.value === null ? [] : [{ type: c.type, value: c.value }],
+    );
+    const keys = [
+      `publication:source:${run.dataSourceId}:${sourceRecordId}`,
+      ...identifiers.map((i) => `publication:${i.type}:${i.value}`),
+      ...(record.journal ? [`journal:${record.journal.title}:${record.journal.issn ?? ''}`] : []),
+    ];
     try {
-      return await this.tx(async (client) => {
-        const candidates: Array<{ type: string; value: string | null }> = [
-          { type: 'pmid', value: record.identifiers.pmid },
-          { type: 'pmcid', value: record.identifiers.pmcid },
-          { type: 'doi', value: record.identifiers.doi },
-          { type: 'europe_pmc_id', value: record.identifiers.europePmcId },
-        ];
-        const identifiers = candidates.flatMap((c) =>
-          c.value === null ? [] : [{ type: c.type, value: c.value }],
-        );
-
+      return await this.tx(keys, async (client) => {
         const existing = await this.findExisting(
           client,
           PUBLICATION,
@@ -438,11 +460,16 @@ export class PgImportStore implements ImportStore {
         if (
           existing?.sourceRow &&
           existing.sourceRow.contentHash === provenance.contentHash &&
-          existing.status === 'published'
+          existing.status !== 'rejected'
         ) {
           await this.bumpSourceRecord(client, PUBLICATION, run, existing.sourceRow.id, provenance);
           await this.upsertLink(client, PUBLICATION, run, existing.entityId, link);
           return 'unchanged';
+        }
+
+        if (!existing && (await this.atRecordCap(client))) {
+          await this.recordIssues(client, run, record, [CAP_ISSUE], null);
+          return 'capped';
         }
 
         const journalId = record.journal ? await this.journalId(client, record.journal) : null;
@@ -455,8 +482,8 @@ export class PgImportStore implements ImportStore {
             ? requireId(lookups.datePrecision, date.precision, 'lookup_date_precision')
             : null,
           record.sourceUrl,
+          // New or changed: it waits for the next published dataset version.
           requireId(lookups.recordStatus, 'validated', 'lookup_record_status'),
-          run.datasetVersionId,
           requireId(lookups.textLevel, record.textLevel, 'lookup_text_level'),
         ];
         let publicationId = existing?.entityId;
@@ -464,7 +491,7 @@ export class PgImportStore implements ImportStore {
         if (publicationId) {
           await client.query(
             `update publication set title = $2, journal_id = $3, published_on = $4, date_precision_id = $5,
-                    source_url = $6, record_status_id = $7, dataset_version_id = $8, text_level_id = $9
+                    source_url = $6, record_status_id = $7, text_level_id = $8
               where id = $1`,
             [publicationId, ...fields],
           );
@@ -472,8 +499,8 @@ export class PgImportStore implements ImportStore {
         } else {
           const created = await client.query<{ id: string }>(
             `insert into publication (title, journal_id, published_on, date_precision_id, source_url,
-                                      record_status_id, dataset_version_id, text_level_id)
-             values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`,
+                                      record_status_id, text_level_id)
+             values ($1, $2, $3, $4, $5, $6, $7) returning id`,
             fields,
           );
           publicationId = created.rows[0]?.id;
@@ -516,7 +543,6 @@ export class PgImportStore implements ImportStore {
           provenance,
         );
         await this.upsertLink(client, PUBLICATION, run, publicationId, link);
-        await this.setStatus(client, PUBLICATION, publicationId, 'published');
         return outcome;
       });
     } catch (error) {
@@ -540,19 +566,25 @@ export class PgImportStore implements ImportStore {
       throw new Error('saveStudy needs an NCT id (validate first)');
     const nctId = record.nctId;
     const lookups = await this.lookups();
+    const keys = [`study:source:${run.dataSourceId}:${sourceRecordId}`, `study:nct:${nctId}`];
     try {
-      return await this.tx(async (client) => {
+      return await this.tx(keys, async (client) => {
         const existing = await this.findExisting(client, STUDY, run, sourceRecordId, [
           { type: 'nct', value: nctId },
         ]);
         if (
           existing?.sourceRow &&
           existing.sourceRow.contentHash === provenance.contentHash &&
-          existing.status === 'published'
+          existing.status !== 'rejected'
         ) {
           await this.bumpSourceRecord(client, STUDY, run, existing.sourceRow.id, provenance);
           await this.upsertLink(client, STUDY, run, existing.entityId, link);
           return 'unchanged';
+        }
+
+        if (!existing && (await this.atRecordCap(client))) {
+          await this.recordIssues(client, run, record, [CAP_ISSUE], null);
+          return 'capped';
         }
 
         let statusId = lookups.studyStatus.get(record.status);
@@ -581,7 +613,6 @@ export class PgImportStore implements ImportStore {
             : null,
           record.sourceUrl,
           requireId(lookups.recordStatus, 'validated', 'lookup_record_status'),
-          run.datasetVersionId,
         ];
         let studyId = existing?.entityId;
         let outcome: UpsertOutcome;
@@ -589,7 +620,7 @@ export class PgImportStore implements ImportStore {
           await client.query(
             `update study set title = $2, study_type_id = $3, phase_id = $4, status_id = $5, start_on = $6,
                     start_date_precision_id = $7, completion_on = $8, completion_date_precision_id = $9,
-                    source_url = $10, record_status_id = $11, dataset_version_id = $12
+                    source_url = $10, record_status_id = $11
               where id = $1`,
             [studyId, ...fields],
           );
@@ -598,8 +629,8 @@ export class PgImportStore implements ImportStore {
           const created = await client.query<{ id: string }>(
             `insert into study (title, study_type_id, phase_id, status_id, start_on, start_date_precision_id,
                                 completion_on, completion_date_precision_id, source_url,
-                                record_status_id, dataset_version_id)
-             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) returning id`,
+                                record_status_id)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
             fields,
           );
           studyId = created.rows[0]?.id;
@@ -630,7 +661,6 @@ export class PgImportStore implements ImportStore {
           provenance,
         );
         await this.upsertLink(client, STUDY, run, studyId, link);
-        await this.setStatus(client, STUDY, studyId, 'published');
         return outcome;
       });
     } catch (error) {
@@ -650,7 +680,8 @@ export class PgImportStore implements ImportStore {
     rawPayload: unknown,
   ): Promise<void> {
     const tables = record.kind === 'publication' ? PUBLICATION : STUDY;
-    await this.tx(async (client) => {
+    const keys = [`${tables.entity}:source:${run.dataSourceId}:${record.sourceRecordId ?? ''}`];
+    await this.tx(keys, async (client) => {
       await this.recordIssues(client, run, record, issues, rawPayload);
       const title = record.title?.trim();
       const sourceRecordId = record.sourceRecordId?.trim();
@@ -658,8 +689,8 @@ export class PgImportStore implements ImportStore {
 
       const lookups = await this.lookups();
       const existing = await this.findExisting(client, tables, run, sourceRecordId, []);
-      // A record that is already published keeps its last valid version; a bad new version of it
-      // is only reported, never published and never allowed to hide the good one.
+      // A valid record keeps its last valid version; a bad new version of it is only reported,
+      // never published and never allowed to hide the good one.
       if (existing && existing.status !== 'rejected') return;
 
       let entityId = existing?.entityId;
@@ -669,26 +700,23 @@ export class PgImportStore implements ImportStore {
       }
       const rejectedId = requireId(lookups.recordStatus, 'rejected', 'lookup_record_status');
       if (entityId) {
-        await client.query(
-          `update ${tables.entity} set title = $2, dataset_version_id = $3 where id = $1`,
-          [entityId, title, run.datasetVersionId],
-        );
+        await client.query(`update ${tables.entity} set title = $2 where id = $1`, [
+          entityId,
+          title,
+        ]);
+      } else if (await this.atRecordCap(client)) {
+        return; // the error rows are kept; no room for a stub
       } else if (record.kind === 'publication') {
         const created = await client.query<{ id: string }>(
-          `insert into publication (title, record_status_id, dataset_version_id, text_level_id)
-           values ($1, $2, $3, $4) returning id`,
-          [
-            title,
-            rejectedId,
-            run.datasetVersionId,
-            requireId(lookups.textLevel, 'title_only', 'lookup_text_level'),
-          ],
+          `insert into publication (title, record_status_id, text_level_id)
+           values ($1, $2, $3) returning id`,
+          [title, rejectedId, requireId(lookups.textLevel, 'title_only', 'lookup_text_level')],
         );
         entityId = created.rows[0]?.id;
       } else {
         const created = await client.query<{ id: string }>(
-          `insert into study (title, record_status_id, dataset_version_id) values ($1, $2, $3) returning id`,
-          [title, rejectedId, run.datasetVersionId],
+          'insert into study (title, record_status_id) values ($1, $2) returning id',
+          [title, rejectedId],
         );
         entityId = created.rows[0]?.id;
       }
