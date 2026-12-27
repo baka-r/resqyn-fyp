@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 export function TableShell({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('overflow-hidden rounded-xl border border-line bg-surface', className)}
+      className={cn('overflow-x-auto rounded-xl border border-line bg-surface', className)}
       {...props}
     />
   );

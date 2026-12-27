@@ -31,6 +31,15 @@ export function PublicationDetailPanel({ publication: p }: { publication: Public
           { label: 'Source', value: p.source },
           { label: 'Retrieved', value: formatDate(p.retrievedAt) },
           { label: 'Text level', value: textLevelLabel(p.textLevel) },
+          { label: 'Source record', value: p.sourceRecordId },
+          { label: 'Dataset', value: p.datasetVersion.label },
+          {
+            label: 'Linked topics',
+            value:
+              p.diseases.length > 0
+                ? p.diseases.map((d) => d.name).join(', ')
+                : 'None approved yet',
+          },
         ]}
       />
       {p.identifiers.length > 0 ? (
@@ -45,6 +54,11 @@ export function PublicationDetailPanel({ publication: p }: { publication: Public
           ))}
         </div>
       ) : null}
+      {p.missingIdentifiers.length > 0 ? (
+        <p className="mt-2 text-[12.5px] leading-[18px] text-ink-secondary">
+          Not supplied by the source: {p.missingIdentifiers.join(', ')}.
+        </p>
+      ) : null}
       <p className="mt-[14px] text-[12.5px] leading-[18px] text-ink-secondary">
         Abstract is shown only where the source permits. Full text is not stored for records marked
         &lsquo;Title only&rsquo; or &lsquo;Abstract&rsquo;.
@@ -56,7 +70,11 @@ export function PublicationDetailPanel({ publication: p }: { publication: Public
           </summary>
           <p className="mt-2 whitespace-pre-line text-ink-secondary">{p.abstract}</p>
         </details>
-      ) : null}
+      ) : (
+        <p className="mt-3 rounded-lg border border-line bg-surface p-3 text-[12.5px] leading-[18px] text-ink">
+          Abstract unavailable: the source supplied none that can be shown.
+        </p>
+      )}
       <div className="mt-3 flex flex-col gap-3">
         {p.sourceUrl ? (
           <a
@@ -67,7 +85,11 @@ export function PublicationDetailPanel({ publication: p }: { publication: Public
           >
             Open original source
           </a>
-        ) : null}
+        ) : (
+          <p className="text-[12.5px] leading-[18px] text-ink-secondary">
+            Original source link unavailable.
+          </p>
+        )}
         <SaveToWorkspaceButton kind="publication" recordId={p.id} initiallySaved={p.saved} />
       </div>
     </DetailPanel>

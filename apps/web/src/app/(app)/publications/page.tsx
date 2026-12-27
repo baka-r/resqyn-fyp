@@ -2,73 +2,89 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type {
   DiseaseSummary,
-  Page as Paged,
+  EvidencePage,
   PublicationDetail,
   PublicationSummary,
 } from '@resqyn/shared';
 import { TextLevelBadge } from '@/components/records/badges';
+import { DetailPanel } from '@/components/records/detail-panel';
+import { ExportLink } from '@/components/records/export-link';
 import { ListFilters } from '@/components/records/list-filters';
+import {
+  DatasetLine,
+  EmptyList,
+  InvalidFilters,
+  NotInPilot,
+  RecordTypeSwitch,
+} from '@/components/records/list-states';
 import { Pager, withParams } from '@/components/records/pager';
 import { PublicationDetailPanel } from '@/components/records/publication-detail-panel';
-import { ExportLink } from '@/components/records/export-link';
 import { Page } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
 import { Button } from '@/components/ui/button';
 import { Table, TableShell, Td, Th, Tr } from '@/components/ui/table';
 import { api, query } from '@/lib/api';
 import { cn } from '@/lib/cn';
+import { loadList, loadRecord, single, type SearchParams } from '@/lib/research';
 
 export const metadata: Metadata = { title: 'Publications' };
 
 const PAGE_SIZE = 10;
-const YEAR_OPTIONS = ['2024', '2020', '2015', '2010', '2000'].map((year) => ({
-  value: year,
-  label: `${year} or later`,
-}));
-
-type Params = {
-  q?: string;
-  disease?: string;
-  yearFrom?: string;
-  textLevel?: string;
-  source?: string;
-  page?: string;
-  selected?: string;
-};
+const BASE = '/publications';
 
 export default async function PublicationsPage({
   searchParams,
 }: {
-  searchParams: Promise<Params>;
+  searchParams: Promise<SearchParams>;
 }) {
   const params = await searchParams;
-  const page = Math.max(1, Number(params.page) || 1);
   const filters = {
-    q: params.q,
-    disease: params.disease,
-    yearFrom: params.yearFrom,
-    textLevel: params.textLevel,
-    source: params.source,
+    q: single(params, 'q'),
+    disease: single(params, 'disease'),
+    yearFrom: single(params, 'yearFrom'),
+    yearTo: single(params, 'yearTo'),
+    textLevel: single(params, 'textLevel'),
+    source: single(params, 'source'),
   };
-  const [diseases, result] = await Promise.all([
+  const latestHref = () => withParams(BASE, filters, { notice: 'updated' });
+  const [diseases, loaded] = await Promise.all([
     api<DiseaseSummary[]>('/diseases'),
-    api<Paged<PublicationSummary>>(
-      `/publications${query({ ...filters, page, pageSize: PAGE_SIZE })}`,
+    loadList<EvidencePage<PublicationSummary>>(
+      BASE,
+      {
+        ...filters,
+        version: single(params, 'version'),
+        page: single(params, 'page'),
+        pageSize: PAGE_SIZE,
+      },
+      latestHref,
     ),
   ]);
-  const selectedId = result.items.some((item) => item.id === params.selected)
-    ? params.selected
-    : result.items[0]?.id;
-  const detail = selectedId ? await api<PublicationDetail>(`/publications/${selectedId}`) : null;
+  const disease = diseases.find((d) => d.slug === filters.disease);
+  const result = loaded.state === 'ok' ? loaded.data : null;
+
+  // Links keep the dataset version, so paging never mixes two datasets.
+  const scope = { ...filters, version: result?.datasetVersion?.label };
   const keep: Record<string, string | undefined> = {
-    ...filters,
-    page: page > 1 ? String(page) : undefined,
+    ...scope,
+    page: result && result.page > 1 ? String(result.page) : undefined,
   };
+  const requested = single(params, 'selected');
+  const selectedId = requested ?? result?.items[0]?.id;
+  const detail =
+    result && selectedId
+      ? await loadRecord<PublicationDetail>(
+          `${BASE}/${encodeURIComponent(selectedId)}`,
+          { version: result.datasetVersion?.label, disease: filters.disease },
+          latestHref,
+        )
+      : null;
 
   return (
     <>
       <TopBar
         title="Publications"
+        parent={disease ? { label: disease.name, href: `/discover/${disease.slug}` } : undefined}
         actions={
           <>
             <ExportLink href={`/api/export/publications${query(filters)}`} />
@@ -80,6 +96,7 @@ export default async function PublicationsPage({
       />
       <Page>
         <h1 className="sr-only">Publications</h1>
+        <RecordTypeSwitch active="publications" disease={filters.disease} q={filters.q} />
         <ListFilters
           searchLabel="Search within publications"
           searchPlaceholder="Search within publications"
@@ -90,7 +107,6 @@ export default async function PublicationsPage({
               anyLabel: 'All',
               options: diseases.map((d) => ({ value: d.slug, label: d.name })),
             },
-            { name: 'yearFrom', label: 'Year', anyLabel: 'Any', options: YEAR_OPTIONS },
             {
               name: 'textLevel',
               label: 'Text level',
@@ -108,70 +124,96 @@ export default async function PublicationsPage({
               options: [{ value: 'europe_pmc', label: 'Europe PMC' }],
             },
           ]}
+          yearLabel="Year"
         />
-        <div className="mt-5 grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <div>
-            <TableShell>
-              <Table>
-                <thead>
-                  <tr>
-                    <Th>Title</Th>
-                    <Th className="w-[68px]">Year</Th>
-                    <Th className="w-[140px]">Identifier</Th>
-                    <Th className="w-[126px]">Text</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.items.map((publication) => {
-                    const isSelected = publication.id === selectedId;
-                    return (
-                      <Tr
-                        key={publication.id}
-                        className={cn(isSelected && 'bg-brand-subtle')}
-                        aria-selected={isSelected}
-                      >
-                        <Td>
-                          <Link
-                            href={withParams('/publications', keep, { selected: publication.id })}
-                            aria-current={isSelected ? 'true' : undefined}
-                            className="hover:underline"
-                          >
-                            {publication.title}
-                          </Link>
-                        </Td>
-                        <Td>{publication.year ?? 'n/a'}</Td>
-                        <Td>
-                          {publication.identifier
-                            ? `${publication.identifier.label} ${publication.identifier.value}`
-                            : 'Not reported'}
-                        </Td>
-                        <Td>
-                          <TextLevelBadge level={publication.textLevel} />
-                        </Td>
-                      </Tr>
-                    );
-                  })}
-                </tbody>
-              </Table>
-              {result.items.length === 0 ? (
-                <p role="status" className="px-4 py-8 text-center text-[13px] text-ink-secondary">
-                  No publications match the active filters. Clear a filter or search for another
-                  term.
-                </p>
-              ) : null}
-            </TableShell>
-            <Pager
-              base="/publications"
-              params={filters}
-              page={page}
-              pageSize={PAGE_SIZE}
-              total={result.total}
-              shown={result.items.length}
-              noun="records"
+        {loaded.state === 'invalid' ? <InvalidFilters href={BASE} /> : null}
+        {loaded.state === 'not_in_pilot' ? <NotInPilot /> : null}
+        {result ? (
+          <>
+            <DatasetLine
+              version={result.datasetVersion}
+              superseded={single(params, 'notice') === 'updated'}
+              disease={disease}
             />
-          </div>
-          {detail ? <PublicationDetailPanel key={detail.id} publication={detail} /> : null}
-        </div>
+            <div className="mt-3 grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+              <div className="min-w-0">
+                <TableShell>
+                  <Table className="min-w-[560px]">
+                    <caption className="sr-only">Publications, newest first</caption>
+                    <thead>
+                      <tr>
+                        <Th>Title</Th>
+                        <Th className="w-[68px]">Year</Th>
+                        <Th className="w-[160px]">Identifier</Th>
+                        <Th className="w-[110px]">Text</Th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {result.items.map((publication) => {
+                        const isSelected = publication.id === selectedId;
+                        return (
+                          <Tr key={publication.id} className={cn(isSelected && 'bg-brand-subtle')}>
+                            <Td>
+                              <Link
+                                href={withParams(BASE, keep, { selected: publication.id })}
+                                aria-current={isSelected ? 'true' : undefined}
+                                className="hover:underline"
+                              >
+                                {publication.title}
+                              </Link>
+                            </Td>
+                            <Td>{publication.year ?? 'Not reported'}</Td>
+                            <Td>
+                              <span className="block break-all">
+                                {publication.identifier
+                                  ? `${publication.identifier.label} ${publication.identifier.value}`
+                                  : 'No identifier'}
+                              </span>
+                              <span className="block text-[12px] leading-4 text-ink-secondary">
+                                {publication.source}
+                              </span>
+                            </Td>
+                            <Td>
+                              <TextLevelBadge level={publication.textLevel} />
+                            </Td>
+                          </Tr>
+                        );
+                      })}
+                    </tbody>
+                  </Table>
+                  {result.items.length === 0 ? (
+                    <EmptyList
+                      noun="publications"
+                      filtered={Object.values(filters).some(Boolean)}
+                      pastEnd={result.total > 0}
+                      firstPageHref={withParams(BASE, scope, {})}
+                      clearHref={BASE}
+                    />
+                  ) : null}
+                </TableShell>
+                <Pager
+                  base={BASE}
+                  params={scope}
+                  page={result.page}
+                  pageSize={PAGE_SIZE}
+                  total={result.total}
+                  shown={result.items.length}
+                  noun="records"
+                />
+              </div>
+              {detail ? (
+                <PublicationDetailPanel key={detail.id} publication={detail} />
+              ) : requested ? (
+                <DetailPanel kicker="Publication detail">
+                  <p role="status" className="mt-3 text-[13px] leading-5 text-ink">
+                    This publication is not available in the current dataset
+                    {disease ? ` for ${disease.name}` : ''}.
+                  </p>
+                </DetailPanel>
+              ) : null}
+            </div>
+          </>
+        ) : null}
       </Page>
     </>
   );

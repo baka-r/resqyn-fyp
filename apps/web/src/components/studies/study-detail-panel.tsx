@@ -63,6 +63,8 @@ export function StudyDetailPanel({ study: s }: { study: StudyDetail }) {
                     : 'None approved yet',
               },
               { label: 'Retrieved', value: formatDate(s.retrievedAt) },
+              { label: 'Source record', value: s.sourceRecordId },
+              { label: 'Dataset', value: s.datasetVersion.label },
             ]}
           />
         </TabsContent>
@@ -80,7 +82,11 @@ export function StudyDetailPanel({ study: s }: { study: StudyDetail }) {
           >
             Open original ClinicalTrials.gov record
           </a>
-        ) : null}
+        ) : (
+          <p className="text-[12.5px] leading-[18px] text-ink-secondary">
+            Original source link unavailable.
+          </p>
+        )}
         <SaveToWorkspaceButton kind="study" recordId={s.id} initiallySaved={s.saved} />
       </div>
     </DetailPanel>

@@ -1,9 +1,13 @@
 'use client';
 
-import { useRef, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Popover } from 'radix-ui';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { ChevronDown } from '@/components/ui/icons';
 import { cn } from '@/lib/cn';
+import { yearRangeLabel } from './year-range';
 
 export interface FilterOption {
   value: string;
@@ -21,6 +25,11 @@ export interface FilterSelectConfig {
   separateChevron?: boolean;
 }
 
+const FIRST_YEAR = 1950;
+
+const chipClasses =
+  'flex items-center whitespace-nowrap border border-line bg-surface px-3 font-medium leading-none text-ink';
+
 /**
  * Search box plus filter chips for list pages. State lives in the URL (?q=&phase=&page=), so a
  * filtered view can be shared and the server renders it. A chip is a native <select> under a
@@ -30,17 +39,24 @@ export function ListFilters({
   searchLabel,
   searchPlaceholder,
   selects,
+  yearLabel,
   searchWidthClass = 'w-80',
 }: {
   searchLabel: string;
   searchPlaceholder: string;
   selects: FilterSelectConfig[];
+  /** Shows a "from year - to year" chip with this label. */
+  yearLabel?: string;
   searchWidthClass?: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
+  const q = params.get('q') ?? '';
+  const active = ['q', ...selects.map((s) => s.name), 'yearFrom', 'yearTo'].some((name) =>
+    params.get(name),
+  );
 
   function navigate(changes: Record<string, string>) {
     const next = new URLSearchParams(params.toString());
@@ -48,8 +64,8 @@ export function ListFilters({
       if (value) next.set(key, value);
       else next.delete(key);
     }
-    next.delete('page');
-    next.delete('selected');
+    // A new filter starts at the first page of the newest dataset.
+    for (const key of ['page', 'selected', 'version', 'notice']) next.delete(key);
     const text = next.toString();
     router.push(text ? `${pathname}?${text}` : pathname);
   }
@@ -61,15 +77,17 @@ export function ListFilters({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <form role="search" onSubmit={onSearch} className={searchWidthClass}>
+      <form role="search" onSubmit={onSearch} className={cn('max-w-full', searchWidthClass)}>
         <label htmlFor="list-search" className="sr-only">
           {searchLabel}
         </label>
         <input
+          key={q}
           id="list-search"
           ref={searchRef}
           type="search"
-          defaultValue={params.get('q') ?? ''}
+          maxLength={200}
+          defaultValue={q}
           placeholder={searchPlaceholder}
           className="h-9 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-ink-secondary"
         />
@@ -77,7 +95,7 @@ export function ListFilters({
       {selects.map((select) => {
         const current = params.get(select.name) ?? '';
         const selected = select.options.find((option) => option.value === current);
-        const text = selected?.label ?? select.anyLabel ?? 'Any';
+        const text = selected?.label ?? (current ? 'Not valid' : (select.anyLabel ?? 'Any'));
         const id = `filter-${select.name}`;
         return (
           <div
@@ -91,7 +109,7 @@ export function ListFilters({
             <span
               aria-hidden="true"
               className={cn(
-                'flex items-center whitespace-nowrap border border-line bg-surface px-3 font-medium leading-none text-ink',
+                chipClasses,
                 select.separateChevron
                   ? 'h-[34px] rounded-[10px] text-[13px]'
                   : 'h-[26px] rounded-lg text-[12.5px]',
@@ -124,6 +142,103 @@ export function ListFilters({
           </div>
         );
       })}
+      {yearLabel ? (
+        <YearRange
+          label={yearLabel}
+          from={params.get('yearFrom') ?? ''}
+          to={params.get('yearTo') ?? ''}
+          onApply={(yearFrom, yearTo) => navigate({ yearFrom, yearTo })}
+        />
+      ) : null}
+      {active ? (
+        <Link href={pathname} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
+          Clear filters
+        </Link>
+      ) : null}
     </div>
+  );
+}
+
+function YearRange({
+  label,
+  from,
+  to,
+  onApply,
+}: {
+  label: string;
+  from: string;
+  to: string;
+  onApply: (from: string, to: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [start, setStart] = useState(from);
+  const [end, setEnd] = useState(to);
+  const thisYear = new Date().getUTCFullYear();
+  const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => String(thisYear - i));
+  const backwards = start !== '' && end !== '' && Number(start) > Number(end);
+
+  function onOpenChange(next: boolean) {
+    setOpen(next);
+    if (next) {
+      setStart(from);
+      setEnd(to);
+    }
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (backwards) return;
+    setOpen(false);
+    onApply(start, end);
+  }
+
+  const select = (id: string, text: string, value: string, set: (value: string) => void) => (
+    <label htmlFor={id} className="flex flex-col gap-1 text-[12px] font-medium text-ink">
+      {text}
+      <select
+        id={id}
+        value={value}
+        onChange={(event) => set(event.target.value)}
+        className="h-9 rounded-[10px] border border-line bg-surface px-2 text-[13px] font-normal"
+      >
+        <option value="">Any</option>
+        {years.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <Popover.Root open={open} onOpenChange={onOpenChange}>
+      <Popover.Trigger className={cn(chipClasses, 'h-[26px] rounded-lg text-[12.5px]')}>
+        {label}: {yearRangeLabel(from, to)}
+        <ChevronDown aria-hidden="true" className="ml-1.5 size-3.5" strokeWidth={2.2} />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          align="start"
+          sideOffset={6}
+          collisionPadding={16}
+          aria-label={`${label} range`}
+          className="z-20 w-[240px] rounded-xl border border-line bg-surface p-4 shadow-[0_8px_24px_rgba(15,15,20,0.12)]"
+        >
+          <form onSubmit={submit} className="flex flex-col gap-3">
+            {select('filter-year-from', 'From year', start, setStart)}
+            {select('filter-year-to', 'To year', end, setEnd)}
+            {backwards ? (
+              <p role="alert" className="text-[12px] leading-4 text-danger">
+                The end year is before the start year.
+              </p>
+            ) : null}
+            <Button type="submit" size="md" disabled={backwards}>
+              Apply years
+            </Button>
+          </form>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
