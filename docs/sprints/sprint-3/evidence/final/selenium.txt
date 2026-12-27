@@ -1,0 +1,73 @@
+$ node --test --test-concurrency=1 e2e/selenium/journeys.test.mjs
+TAP version 13
+# Subtest: researcher journeys
+    # Subtest: SEL-01 (PB-23) a synonym finds its disease; an unknown name is "not in the pilot"
+    ok 1 - SEL-01 (PB-23) a synonym finds its disease; an unknown name is "not in the pilot"
+      ---
+      duration_ms: 1585.741
+      type: 'test'
+      ...
+    # Subtest: SEL-02 (PB-24, PB-26) a profile shows coverage with sources
+    ok 2 - SEL-02 (PB-24, PB-26) a profile shows coverage with sources
+      ---
+      duration_ms: 1398.0667
+      type: 'test'
+      ...
+    # Subtest: SEL-03 (PB-25, PB-27, PB-28, PB-19) filter publications and open the original source
+    ok 3 - SEL-03 (PB-25, PB-27, PB-28, PB-19) filter publications and open the original source
+      ---
+      duration_ms: 1049.0123
+      type: 'test'
+      ...
+    # Subtest: SEL-04 (PB-30, PB-31) a study shows its NCT ID and labelled fields
+    ok 4 - SEL-04 (PB-30, PB-31) a study shows its NCT ID and labelled fields
+      ---
+      duration_ms: 662.0399
+      type: 'test'
+      ...
+    # Subtest: SEL-05 (PB-25) a page number that cannot be used is reported, not shown as empty
+    ok 5 - SEL-05 (PB-25) a page number that cannot be used is reported, not shown as empty
+      ---
+      duration_ms: 118.0166
+      type: 'test'
+      ...
+    # Subtest: SEL-06 (PB-12) a researcher is refused on the admin pages
+    ok 6 - SEL-06 (PB-12) a researcher is refused on the admin pages
+      ---
+      duration_ms: 502.5725
+      type: 'test'
+      ...
+    1..6
+ok 1 - researcher journeys
+  ---
+  duration_ms: 7123.8416
+  type: 'suite'
+  ...
+# Subtest: administrator journeys
+    # Subtest: SEL-07 (PB-17) the run history opens a run with its counts
+    ok 1 - SEL-07 (PB-17) the run history opens a run with its counts
+      ---
+      duration_ms: 744.4457
+      type: 'test'
+      ...
+    # Subtest: SEL-08 (PB-20, PB-21) the review queue and the dataset history are shown
+    ok 2 - SEL-08 (PB-20, PB-21) the review queue and the dataset history are shown
+      ---
+      duration_ms: 2025.1588
+      type: 'test'
+      ...
+    1..2
+ok 2 - administrator journeys
+  ---
+  duration_ms: 3220.7616
+  type: 'suite'
+  ...
+1..2
+# tests 8
+# suites 2
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10748.6181

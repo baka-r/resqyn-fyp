@@ -1,0 +1,42 @@
+$ turbo run typecheck
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running typecheck in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:typecheck: cache hit, replaying logs bdd6e294c78e7d1c
+@resqyn/shared:typecheck: $ tsc --noEmit
+@resqyn/shared:build: cache hit, replaying logs 8bd5bda9ed56ab61
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: CLI Building entry: src/index.ts
+@resqyn/shared:build: CLI Using tsconfig: tsconfig.json
+@resqyn/shared:build: CLI tsup v9.0.0
+@resqyn/shared:build: CLI Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: CLI Target: es2022
+@resqyn/shared:build: CLI Cleaning output folder
+@resqyn/shared:build: ESM Build start
+@resqyn/shared:build: CJS Build start
+@resqyn/shared:build: CJS dist\index.cjs     10.07 KB
+@resqyn/shared:build: CJS dist\index.cjs.map 15.77 KB
+@resqyn/shared:build: CJS ⚡️ Build success in 26ms
+@resqyn/shared:build: ESM dist\index.js     6.81 KB
+@resqyn/shared:build: ESM dist\index.js.map 15.42 KB
+@resqyn/shared:build: ESM ⚡️ Build success in 26ms
+@resqyn/shared:build: DTS Build start
+@resqyn/shared:build: DTS ⚡️ Build success in 2020ms
+@resqyn/shared:build: DTS dist\index.d.ts  19.58 KB
+@resqyn/shared:build: DTS dist\index.d.cts 19.58 KB
+@resqyn/web:typecheck: cache miss, executing 7e88b21eb7dcf227
+@resqyn/workers:typecheck: cache hit, replaying logs cf87c52c3d642f48
+@resqyn/api:typecheck: cache hit, replaying logs 9e1cdc2ec9b44c70
+@resqyn/workers:typecheck: $ tsc --noEmit
+@resqyn/api:typecheck: $ tsc --noEmit && tsc -p test/tsconfig.json --noEmit
+@resqyn/web:typecheck: $ next typegen && tsc --noEmit
+@resqyn/web:typecheck: Generating route types...
+@resqyn/web:typecheck: ✓ Types generated successfully
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    4.904s 
+

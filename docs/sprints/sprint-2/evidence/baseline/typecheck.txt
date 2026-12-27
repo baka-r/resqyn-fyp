@@ -1,0 +1,42 @@
+$ turbo run typecheck
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running typecheck in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:build: cache hit, replaying logs fde60316db9d808c
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: [34mCLI[39m Building entry: src/index.ts
+@resqyn/shared:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@resqyn/shared:build: [34mCLI[39m tsup v9.0.0
+@resqyn/shared:build: [34mCLI[39m Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: [34mCLI[39m Target: es2022
+@resqyn/shared:build: [34mCLI[39m Cleaning output folder
+@resqyn/shared:build: [34mESM[39m Build start
+@resqyn/shared:build: [34mCJS[39m Build start
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs     [22m[32m6.82 KB[39m
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs.map [22m[32m9.91 KB[39m
+@resqyn/shared:build: [32mCJS[39m ⚡️ Build success in 50ms
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js     [22m[32m4.21 KB[39m
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js.map [22m[32m9.65 KB[39m
+@resqyn/shared:build: [32mESM[39m ⚡️ Build success in 52ms
+@resqyn/shared:build: [34mDTS[39m Build start
+@resqyn/shared:build: [32mDTS[39m ⚡️ Build success in 822ms
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.ts  [22m[32m11.80 KB[39m
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.cts [22m[32m11.80 KB[39m
+@resqyn/web:typecheck: cache hit, replaying logs 7d79551af0186853
+@resqyn/workers:typecheck: cache hit, replaying logs 01a27807636fadf7
+@resqyn/shared:typecheck: cache hit, replaying logs 1e44ddc2976c799a
+@resqyn/api:typecheck: cache hit, replaying logs 61f8c095f004f4e2
+@resqyn/web:typecheck: $ next typegen && tsc --noEmit
+@resqyn/web:typecheck: Generating route types...
+@resqyn/web:typecheck: ✓ Types generated successfully
+@resqyn/shared:typecheck: $ tsc --noEmit
+@resqyn/workers:typecheck: $ tsc --noEmit
+@resqyn/api:typecheck: $ tsc --noEmit
+
+ Tasks:    5 successful, 5 total
+Cached:    5 cached, 5 total
+  Time:    100ms >>> FULL TURBO
+

@@ -1,0 +1,130 @@
+{
+  "/discover": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 44,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.leading-4"
+    }
+  ],
+  "/discover/huntingtons-disease": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 32,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/discover/huntingtons-disease?tab=coverage": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 38,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/publications?disease=huntingtons-disease": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 45,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/publications?yearFrom=abc": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 14,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.leading-4"
+    }
+  ],
+  "/studies": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 45,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/dashboard": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 33,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.tracking-\\[0\\.05em\\]"
+    }
+  ],
+  "/ask": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 25,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.tracking-\\[0\\.05em\\]"
+    }
+  ],
+  "/workspace": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 16,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.leading-4"
+    }
+  ],
+  "/account": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 21,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].uppercase.tracking-\\[0\\.05em\\]"
+    }
+  ],
+  "/admin/ingestion-runs": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 62,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/admin/link-review": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 100,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/admin/link-review?status=reviewed": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 40,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/admin/datasets": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 28,
+      "example": "div:nth-child(1) > .text-\\[11\\.5px\\].tracking-\\[0\\.05em\\].uppercase"
+    }
+  ],
+  "/sign-in": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 2,
+      "example": ".mt-\\[4px\\]"
+    }
+  ],
+  "/register": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 2,
+      "example": ".mt-\\[4px\\]"
+    }
+  ]
+}

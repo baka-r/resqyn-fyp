@@ -1,0 +1,16 @@
+source              disease              fetched  valid  invalid  status   
+------------------  -------------------  -------  -----  -------  ---------
+europe_pmc          huntingtons-disease  500      500    0        succeeded
+clinicaltrials_gov  huntingtons-disease  300      300    0        succeeded
+europe_pmc          alzheimers-disease   500      500    0        succeeded
+clinicaltrials_gov  alzheimers-disease   300      300    0        succeeded
+europe_pmc          fabry-disease        500      500    0        succeeded
+clinicaltrials_gov  fabry-disease        259      259    0        succeeded
+europe_pmc          gaucher-disease      500      500    0        succeeded
+clinicaltrials_gov  gaucher-disease      181      181    0        succeeded
+europe_pmc          breast-cancer        500      500    0        succeeded
+clinicaltrials_gov  breast-cancer        300      300    0        succeeded
+europe_pmc          appendiceal-cancer   500      500    0        succeeded
+clinicaltrials_gov  appendiceal-cancer   90       90     0        succeeded
+------------------  -------------------  -------  -----  -------  ---------
+TOTAL                                    4430     4430   0                 

@@ -1,0 +1,120 @@
+$ turbo run test
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running test in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:build: cache hit, replaying logs fde60316db9d808c
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: [34mCLI[39m Building entry: src/index.ts
+@resqyn/shared:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@resqyn/shared:build: [34mCLI[39m tsup v9.0.0
+@resqyn/shared:build: [34mCLI[39m Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: [34mCLI[39m Target: es2022
+@resqyn/shared:build: [34mCLI[39m Cleaning output folder
+@resqyn/shared:build: [34mESM[39m Build start
+@resqyn/shared:build: [34mCJS[39m Build start
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs     [22m[32m6.82 KB[39m
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs.map [22m[32m9.91 KB[39m
+@resqyn/shared:build: [32mCJS[39m ⚡️ Build success in 50ms
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js     [22m[32m4.21 KB[39m
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js.map [22m[32m9.65 KB[39m
+@resqyn/shared:build: [32mESM[39m ⚡️ Build success in 52ms
+@resqyn/shared:build: [34mDTS[39m Build start
+@resqyn/shared:build: [32mDTS[39m ⚡️ Build success in 822ms
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.ts  [22m[32m11.80 KB[39m
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.cts [22m[32m11.80 KB[39m
+@resqyn/workers:test: cache hit, replaying logs e62808e83a6250d6
+@resqyn/shared:test: cache hit, replaying logs 61ca5236a7bb360c
+@resqyn/web:test: cache hit, replaying logs 3e2387b13657927a
+@resqyn/api:test: cache hit, replaying logs 510f62ee36d063f7
+@resqyn/api:test: $ vitest run
+@resqyn/api:test: 
+@resqyn/api:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Baka-r/FYP-1/resqyn-fyp/apps/api[39m
+@resqyn/api:test: 
+@resqyn/api:test:  [32m✓[39m src/config/env.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/auth/auth.schemas.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/common/zod-validation.pipe.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/auth/roles.guard.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/auth/token-verifier.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 125[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/auth/auth.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/auth/auth.guard.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@resqyn/api:test:  [32m✓[39m src/health/health.controller.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7905[2mms[22m[39m
+@resqyn/api:test:    [32m✓[39m HealthController [2m(1)[22m
+@resqyn/api:test:      [33m[2m✓[22m[39m reports ok with the service name and configured version[33m 7902[2mms[22m[39m
+@resqyn/api:test: 
+@resqyn/api:test: [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+@resqyn/api:test: [2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+@resqyn/api:test: [2m   Start at [22m 20:29:40
+@resqyn/api:test: [2m   Duration [22m 30.64s[2m (import 90%, tests 6%, transform 4%, worker 1%)[22m
+@resqyn/api:test: 
+@resqyn/web:test: $ vitest run --passWithNoTests
+@resqyn/web:test: 
+@resqyn/web:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Baka-r/FYP-1/resqyn-fyp/apps/web[39m
+@resqyn/web:test: 
+@resqyn/web:test:  [32m✓[39m src/components/admin/link-decisions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@resqyn/web:test:  [32m✓[39m src/components/admin/run-status.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@resqyn/web:test:  [32m✓[39m src/components/workspace/note-state.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@resqyn/web:test:  [32m✓[39m src/lib/csv.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@resqyn/web:test:  [32m✓[39m src/components/account/validation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+@resqyn/web:test:  [32m✓[39m src/app/health/route.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 165[2mms[22m[39m
+@resqyn/web:test: 
+@resqyn/web:test: [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@resqyn/web:test: [2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+@resqyn/web:test: [2m   Start at [22m 00:01:40
+@resqyn/web:test: [2m   Duration [22m 2.01s[2m (import 70%, transform 20%, tests 8%, worker 2%)[22m
+@resqyn/web:test: 
+@resqyn/shared:test: $ vitest run
+@resqyn/shared:test: 
+@resqyn/shared:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Baka-r/FYP-1/resqyn-fyp/packages/shared[39m
+@resqyn/shared:test: 
+@resqyn/shared:test:  [32m✓[39m src/lookup-sync.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@resqyn/shared:test:  [32m✓[39m src/shared.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+@resqyn/shared:test: 
+@resqyn/shared:test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@resqyn/shared:test: [2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+@resqyn/shared:test: [2m   Start at [22m 19:59:05
+@resqyn/shared:test: [2m   Duration [22m 1.26s[2m (import 61%, transform 30%, tests 5%, worker 3%)[22m
+@resqyn/shared:test: 
+@resqyn/workers:test: $ vitest run
+@resqyn/workers:test: 
+@resqyn/workers:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Baka-r/FYP-1/resqyn-fyp/workers[39m
+@resqyn/workers:test: 
+@resqyn/workers:test:  [32m✓[39m src/lib/http.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 741[2mms[22m[39m
+@resqyn/workers:test:    [32m✓[39m createHttpClient [2m(9)[22m
+@resqyn/workers:test:      [33m[2m✓[22m[39m sends a generic user agent and returns the parsed body[33m 555[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/persistence/pg-store.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/connectors/europe-pmc.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 810[2mms[22m[39m
+@resqyn/workers:test:    [32m✓[39m EuropePmc paging [2m(5)[22m
+@resqyn/workers:test:      [33m[2m✓[22m[39m follows nextCursorMark until it is absent[33m 388[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/connectors/clinicaltrials.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 934[2mms[22m[39m
+@resqyn/workers:test:    [32m✓[39m ClinicalTrials.gov paging [2m(4)[22m
+@resqyn/workers:test:      [33m[2m✓[22m[39m follows nextPageToken until the last page and projects the fields[33m 554[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/lib/text.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/linking/disease-match.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/import/plan.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/processors/ingestion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 144[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/validation/validate.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 786[2mms[22m[39m
+@resqyn/workers:test:    [32m✓[39m error code list [2m(1)[22m
+@resqyn/workers:test:      [33m[2m✓[22m[39m has unique codes, and every publication/study code is exercised by a fixture above[33m 303[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/import/run-import.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1836[2mms[22m[39m
+@resqyn/workers:test:    [32m✓[39m runImport: Europe PMC [2m(9)[22m
+@resqyn/workers:test:      [33m[2m✓[22m[39m imports the fixture pages, keeps fetched = valid + invalid and links by title[33m 543[2mms[22m[39m
+@resqyn/workers:test:      [33m[2m✓[22m[39m is idempotent: a second run creates nothing and counts unchanged records as valid[33m 510[2mms[22m[39m
+@resqyn/workers:test:  [32m✓[39m src/cli/args.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+@resqyn/workers:test: 
+@resqyn/workers:test: [2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+@resqyn/workers:test: [2m      Tests [22m [1m[32m141 passed[39m[22m[90m (141)[39m
+@resqyn/workers:test: [2m   Start at [22m 20:29:39
+@resqyn/workers:test: [2m   Duration [22m 13.24s[2m (import 53%, transform 34%, tests 12%, worker 1%)[22m
+@resqyn/workers:test: 
+@resqyn/workers:test: [2m    Isolate [22m [33m12 workers spawned[39m[2m · ~1.54s startup each (spawn + environment, per file)[22m
+@resqyn/workers:test: [2m            [22m [2mat least ~1.10s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+@resqyn/workers:test: 
+
+ Tasks:    5 successful, 5 total
+Cached:    5 cached, 5 total
+  Time:    103ms >>> FULL TURBO
+

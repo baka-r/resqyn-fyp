@@ -1,0 +1,46 @@
+$ turbo run lint
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running lint in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:lint: cache hit, replaying logs 6477d03d180a5fbc
+@resqyn/shared:build: cache hit, replaying logs fde60316db9d808c
+@resqyn/shared:lint: $ eslint .
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: [34mCLI[39m Building entry: src/index.ts
+@resqyn/shared:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@resqyn/shared:build: [34mCLI[39m tsup v9.0.0
+@resqyn/shared:build: [34mCLI[39m Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: [34mCLI[39m Target: es2022
+@resqyn/shared:build: [34mCLI[39m Cleaning output folder
+@resqyn/shared:build: [34mESM[39m Build start
+@resqyn/shared:build: [34mCJS[39m Build start
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs     [22m[32m6.82 KB[39m
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs.map [22m[32m9.91 KB[39m
+@resqyn/shared:build: [32mCJS[39m ⚡️ Build success in 50ms
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js     [22m[32m4.21 KB[39m
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js.map [22m[32m9.65 KB[39m
+@resqyn/shared:build: [32mESM[39m ⚡️ Build success in 52ms
+@resqyn/shared:build: [34mDTS[39m Build start
+@resqyn/shared:build: [32mDTS[39m ⚡️ Build success in 822ms
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.ts  [22m[32m11.80 KB[39m
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.cts [22m[32m11.80 KB[39m
+@resqyn/workers:lint: cache hit, replaying logs 5a8e45cb2dd2b9ed
+@resqyn/web:lint: cache hit, replaying logs 281350bae4c2276e
+@resqyn/api:lint: cache hit, replaying logs f949e8b92a42d1e9
+@resqyn/workers:lint: $ eslint .
+@resqyn/api:lint: $ eslint .
+@resqyn/web:lint: $ eslint .
+@resqyn/web:lint: 
+@resqyn/web:lint: C:\Baka-r\FYP-1\resqyn-fyp\apps\web\src\lib\client-api.ts
+@resqyn/web:lint:   30:5  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+@resqyn/web:lint: 
+@resqyn/web:lint: ✖ 1 problem (0 errors, 1 warning)
+@resqyn/web:lint: 
+
+ Tasks:    5 successful, 5 total
+Cached:    5 cached, 5 total
+  Time:    154ms >>> FULL TURBO
+

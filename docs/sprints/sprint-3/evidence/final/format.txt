@@ -1,0 +1,6 @@
+$ prettier --check .
+Checking formatting...
+[[33mwarn[39m] docs/diagrams/OPEN_LINKS_ERD.md
+[[33mwarn[39m] docs/diagrams/OPEN_LINKS.md
+[[33mwarn[39m] Code style issues found in 2 files. Run Prettier with --write to fix.
+[ELIFECYCLE] Command failed with exit code 1.

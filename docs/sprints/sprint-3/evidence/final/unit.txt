@@ -1,0 +1,117 @@
+$ turbo run test
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running test in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:test: cache hit, replaying logs c76457956830e63a
+@resqyn/shared:test: $ vitest run
+@resqyn/shared:test: 
+@resqyn/shared:test:  RUN  v5.1.0 C:/Baka-r/FYP-1/resqyn-fyp/packages/shared
+@resqyn/shared:test: 
+@resqyn/shared:test:  ✓ src/lookup-sync.test.ts (7 tests) 13ms
+@resqyn/shared:test:  ✓ src/shared.test.ts (5 tests) 28ms
+@resqyn/shared:test: 
+@resqyn/shared:test:  Test Files  2 passed (2)
+@resqyn/shared:test:       Tests  12 passed (12)
+@resqyn/shared:test:    Start at  15:33:53
+@resqyn/shared:test:    Duration  2.31s (import 67%, transform 28%, tests 3%, worker 2%)
+@resqyn/shared:test: 
+@resqyn/shared:build: cache hit, replaying logs 8bd5bda9ed56ab61
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: CLI Building entry: src/index.ts
+@resqyn/shared:build: CLI Using tsconfig: tsconfig.json
+@resqyn/shared:build: CLI tsup v9.0.0
+@resqyn/shared:build: CLI Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: CLI Target: es2022
+@resqyn/shared:build: CLI Cleaning output folder
+@resqyn/shared:build: ESM Build start
+@resqyn/shared:build: CJS Build start
+@resqyn/shared:build: CJS dist\index.cjs     10.07 KB
+@resqyn/shared:build: CJS dist\index.cjs.map 15.77 KB
+@resqyn/shared:build: CJS ⚡️ Build success in 26ms
+@resqyn/shared:build: ESM dist\index.js     6.81 KB
+@resqyn/shared:build: ESM dist\index.js.map 15.42 KB
+@resqyn/shared:build: ESM ⚡️ Build success in 26ms
+@resqyn/shared:build: DTS Build start
+@resqyn/shared:build: DTS ⚡️ Build success in 2020ms
+@resqyn/shared:build: DTS dist\index.d.ts  19.58 KB
+@resqyn/shared:build: DTS dist\index.d.cts 19.58 KB
+@resqyn/web:test: cache miss, executing bf9a526435b042cc
+@resqyn/api:test: cache hit, replaying logs 108790c8446b6d0a
+@resqyn/workers:test: cache hit, replaying logs 5d4f043f9c5c336f
+@resqyn/api:test: $ vitest run
+@resqyn/api:test: 
+@resqyn/api:test:  RUN  v5.1.0 C:/Baka-r/FYP-1/resqyn-fyp/apps/api
+@resqyn/api:test: 
+@resqyn/api:test:  ✓ src/config/env.spec.ts (3 tests) 20ms
+@resqyn/api:test:  ✓ src/auth/auth.schemas.spec.ts (9 tests) 116ms
+@resqyn/api:test:  ✓ src/common/zod-validation.pipe.spec.ts (2 tests) 13ms
+@resqyn/api:test:  ✓ src/auth/token-verifier.spec.ts (6 tests) 223ms
+@resqyn/api:test:  ✓ src/auth/roles.guard.spec.ts (4 tests) 10ms
+@resqyn/api:test:  ✓ src/auth/auth.service.spec.ts (11 tests) 138ms
+@resqyn/api:test:  ✓ src/health/health.controller.spec.ts (1 test) 678ms
+@resqyn/api:test:    ✓ HealthController (1)
+@resqyn/api:test:      ✓ reports ok with the service name and configured version 674ms
+@resqyn/api:test:  ✓ src/auth/auth.guard.spec.ts (6 tests) 12ms
+@resqyn/api:test: 
+@resqyn/api:test:  Test Files  8 passed (8)
+@resqyn/api:test:       Tests  42 passed (42)
+@resqyn/api:test:    Start at  15:33:53
+@resqyn/api:test:    Duration  6.08s (import 87%, tests 6%, transform 6%, worker 1%)
+@resqyn/api:test: 
+@resqyn/workers:test: $ vitest run
+@resqyn/workers:test: 
+@resqyn/workers:test:  RUN  v5.1.0 C:/Baka-r/FYP-1/resqyn-fyp/workers
+@resqyn/workers:test: 
+@resqyn/workers:test:  ✓ src/lib/http.test.ts (10 tests) 302ms
+@resqyn/workers:test:  ✓ src/connectors/clinicaltrials.test.ts (23 tests) 383ms
+@resqyn/workers:test:    ✓ ClinicalTrials.gov paging (4)
+@resqyn/workers:test:      ✓ follows nextPageToken until the last page and projects the fields 352ms
+@resqyn/workers:test:  ✓ src/linking/disease-match.test.ts (7 tests) 18ms
+@resqyn/workers:test:  ✓ src/validation/validate.test.ts (25 tests) 178ms
+@resqyn/workers:test:  ✓ src/processors/ingestion.test.ts (3 tests) 29ms
+@resqyn/workers:test:  ✓ src/connectors/europe-pmc.test.ts (16 tests) 620ms
+@resqyn/workers:test:    ✓ EuropePmc paging (5)
+@resqyn/workers:test:      ✓ follows nextCursorMark until it is absent 370ms
+@resqyn/workers:test:  ✓ src/import/run-import.test.ts (16 tests) 998ms
+@resqyn/workers:test:    ✓ runImport: Europe PMC (9)
+@resqyn/workers:test:      ✓ imports the fixture pages, keeps fetched = valid + invalid and links by title 310ms
+@resqyn/workers:test:  ✓ src/import/plan.test.ts (5 tests) 70ms
+@resqyn/workers:test:  ✓ src/config.test.ts (4 tests) 19ms
+@resqyn/workers:test:  ✓ src/persistence/pg-store.test.ts (10 tests) 30ms
+@resqyn/workers:test:  ✓ src/lib/text.test.ts (14 tests) 170ms
+@resqyn/workers:test:  ✓ src/cli/args.test.ts (10 tests) 18ms
+@resqyn/workers:test: 
+@resqyn/workers:test:  Test Files  12 passed (12)
+@resqyn/workers:test:       Tests  143 passed (143)
+@resqyn/workers:test:    Start at  15:33:53
+@resqyn/workers:test:    Duration  5.34s (import 58%, tests 21%, transform 20%, worker 1%)
+@resqyn/workers:test: 
+@resqyn/workers:test:     Isolate  12 workers spawned · ~1.11s startup each (spawn + environment, per file)
+@resqyn/workers:test:              at least ~796ms faster with isolate: false — reuses workers across files instead of one per file
+@resqyn/workers:test: 
+@resqyn/web:test: $ vitest run --passWithNoTests
+@resqyn/web:test: 
+@resqyn/web:test:  RUN  v5.1.0 C:/Baka-r/FYP-1/resqyn-fyp/apps/web
+@resqyn/web:test: 
+@resqyn/web:test:  ✓ src/components/admin/run-status.test.ts (6 tests) 8ms
+@resqyn/web:test:  ✓ src/components/workspace/note-state.test.ts (6 tests) 8ms
+@resqyn/web:test:  ✓ src/components/records/year-range.test.ts (1 test) 6ms
+@resqyn/web:test:  ✓ src/components/admin/link-decisions.test.ts (3 tests) 7ms
+@resqyn/web:test:  ✓ src/lib/csv.test.ts (3 tests) 7ms
+@resqyn/web:test:  ✓ src/components/account/validation.test.ts (7 tests) 13ms
+@resqyn/web:test:  ✓ src/app/health/route.test.ts (1 test) 49ms
+@resqyn/web:test: 
+@resqyn/web:test:  Test Files  7 passed (7)
+@resqyn/web:test:       Tests  27 passed (27)
+@resqyn/web:test:    Start at  15:39:36
+@resqyn/web:test:    Duration  584ms (import 64%, transform 13%, tests 12%, worker 11%)
+@resqyn/web:test: 
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    1.96s 
+
+ WARNING  no output files found for task @resqyn/web#test. Please check your `outputs` key in `turbo.json`

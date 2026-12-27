@@ -1,0 +1,39 @@
+Upgrade of a copy of the Sprint 1 database (restored from a dump taken before any Sprint 2 change).
+## before (publications, studies, published records, approved-visible publications, approved-visible studies)
+2984|1418|4402|2077|1271
+## apply the Sprint 2 migrations
+Applying: 20261227000006_import_run_outcomes.sql
+Applied: 20261227000006_import_run_outcomes.sql in 11.58345ms
+Applying: 20261227000007_dataset_publishing.sql
+Applied: 20261227000007_dataset_publishing.sql in 5.954250532s
+took 7s
+## version after upgrade (label|number|current|publications|studies|links)
+v1|1|t|2077|1271|3359
+## pending changes straight after upgrade
+{"links": {"added": 0, "changed": 0, "removed": 0, "eligible": 3359}, "studies": {"added": 0, "changed": 0, "removed": 0, "eligible": 1271}, "publications": {"added": 0, "changed": 0, "removed": 0, "eligible": 2077}}
+## rollback both
+Rolling back: 20261227000007_dataset_publishing.sql
+Rolled back: 20261227000007_dataset_publishing.sql in 149.792048ms
+Rolling back: 20261227000006_import_run_outcomes.sql
+Rolled back: 20261227000006_import_run_outcomes.sql in 11.840305ms
+2984|t
+## re-apply
+Applying: 20261227000006_import_run_outcomes.sql
+Applied: 20261227000006_import_run_outcomes.sql in 11.005564ms
+Applying: 20261227000007_dataset_publishing.sql
+Applied: 20261227000007_dataset_publishing.sql in 7.081851875s
+v1|1|t|2077|1271|3359
+## integrity checks
+tables in schema resqyn >= 50|t|54
+every table has a primary key|t|primary keys
+foreign keys exist (>= 60)|t|82
+updated_at trigger on every table with updated_at|t|triggers
+six approved diseases, all in pilot|t|6
+every disease has reviewed synonyms and MeSH + ICD-10 identifiers|t|synonyms + identifiers
+both pilot data sources registered|t|data_source
+lookup tables seeded|t|lookups
+no published publication without an identifier or source record|t|published publications
+no published study without an NCT ID or source record|t|published studies
+every record marked published is in the current dataset version|t|record status
+dataset version counts match the published rows|t|dataset versions
+import_run counts add up (fetched = valid + invalid)|t|import runs

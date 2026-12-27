@@ -1,0 +1,8 @@
+ai Up About an hour (healthy)
+api Up 3 minutes (healthy)
+auth Up About an hour (healthy)
+mailpit Up About an hour (healthy)
+postgres Up About an hour (healthy)
+redis Up About an hour (healthy)
+web Up 2 minutes (healthy)
+workers Up 47 minutes

@@ -1,0 +1,12 @@
+PASS  tables in schema resqyn >= 50 (50)
+PASS  every table has a primary key (primary keys)
+PASS  foreign keys exist (>= 60) (74)
+PASS  updated_at trigger on every table with updated_at (triggers)
+PASS  six approved diseases, all in pilot (6)
+PASS  every disease has reviewed synonyms and MeSH + ICD-10 identifiers (synonyms + identifiers)
+PASS  both pilot data sources registered (data_source)
+PASS  lookup tables seeded (lookups)
+PASS  no published publication without an identifier or source record (published publications)
+PASS  no published study without an NCT ID or source record (published studies)
+PASS  import_run counts add up (fetched = valid + invalid) (import runs)
+Database verification passed.

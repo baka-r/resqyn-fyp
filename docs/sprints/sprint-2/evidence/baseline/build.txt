@@ -1,0 +1,83 @@
+$ turbo run build
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:build: cache hit, replaying logs fde60316db9d808c
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: [34mCLI[39m Building entry: src/index.ts
+@resqyn/shared:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@resqyn/shared:build: [34mCLI[39m tsup v9.0.0
+@resqyn/shared:build: [34mCLI[39m Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: [34mCLI[39m Target: es2022
+@resqyn/shared:build: [34mCLI[39m Cleaning output folder
+@resqyn/shared:build: [34mESM[39m Build start
+@resqyn/shared:build: [34mCJS[39m Build start
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs     [22m[32m6.82 KB[39m
+@resqyn/shared:build: [32mCJS[39m [1mdist\index.cjs.map [22m[32m9.91 KB[39m
+@resqyn/shared:build: [32mCJS[39m ⚡️ Build success in 50ms
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js     [22m[32m4.21 KB[39m
+@resqyn/shared:build: [32mESM[39m [1mdist\index.js.map [22m[32m9.65 KB[39m
+@resqyn/shared:build: [32mESM[39m ⚡️ Build success in 52ms
+@resqyn/shared:build: [34mDTS[39m Build start
+@resqyn/shared:build: [32mDTS[39m ⚡️ Build success in 822ms
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.ts  [22m[32m11.80 KB[39m
+@resqyn/shared:build: [32mDTS[39m [1mdist\index.d.cts [22m[32m11.80 KB[39m
+@resqyn/api:build: cache miss, executing 39efe6c1479df5d7
+@resqyn/workers:build: cache miss, executing 7226b103733e1a91
+@resqyn/workers:build: $ tsc -p tsconfig.build.json
+@resqyn/api:build: $ nest build
+@resqyn/web:build: cache miss, executing d45797f2fc12b634
+@resqyn/web:build: $ next build
+@resqyn/web:build: ▲ Next.js 16.4.6 (Turbopack)
+@resqyn/web:build: ✓ Running next.config.ts took 160ms
+@resqyn/web:build: 
+@resqyn/web:build:   Creating an optimized production build ...
+@resqyn/web:build: ✓ Compiled successfully in 19.1s
+@resqyn/web:build:   Running TypeScript ...
+@resqyn/web:build:   Finished TypeScript in 11.3s ...
+@resqyn/web:build:   Collecting page data using 7 workers ...
+@resqyn/web:build:   Generating static pages using 7 workers (0/19) ...
+@resqyn/web:build:   Generating static pages using 7 workers (4/19) 
+@resqyn/web:build:   Generating static pages using 7 workers (9/19) 
+@resqyn/web:build:   Generating static pages using 7 workers (14/19) 
+@resqyn/web:build: ✓ Generating static pages using 7 workers (19/19) in 571ms
+@resqyn/web:build:   Finalizing page optimization ...
+@resqyn/web:build: 
+@resqyn/web:build: Route (app)
+@resqyn/web:build: ┌ ○ /
+@resqyn/web:build: ├ ○ /_not-found
+@resqyn/web:build: ├ ƒ /account
+@resqyn/web:build: ├ ƒ /admin/ingestion-runs
+@resqyn/web:build: ├ ƒ /admin/link-review
+@resqyn/web:build: ├ ƒ /api/auth/login
+@resqyn/web:build: ├ ƒ /api/auth/logout
+@resqyn/web:build: ├ ƒ /api/auth/register
+@resqyn/web:build: ├ ƒ /api/backend/[...path]
+@resqyn/web:build: ├ ƒ /api/export/[kind]
+@resqyn/web:build: ├ ƒ /ask
+@resqyn/web:build: ├ ƒ /ask/limits
+@resqyn/web:build: ├ ƒ /dashboard
+@resqyn/web:build: ├ ƒ /discover
+@resqyn/web:build: ├ ƒ /discover/[slug]
+@resqyn/web:build: ├ ○ /forgot-password
+@resqyn/web:build: ├ ƒ /health
+@resqyn/web:build: ├ ƒ /publications
+@resqyn/web:build: ├ ○ /register
+@resqyn/web:build: ├ ƒ /sign-in
+@resqyn/web:build: ├ ƒ /studies
+@resqyn/web:build: └ ƒ /workspace
+@resqyn/web:build: 
+@resqyn/web:build: 
+@resqyn/web:build: ƒ Proxy (Middleware)
+@resqyn/web:build: 
+@resqyn/web:build: ○  (Static)   prerendered as static content
+@resqyn/web:build: ƒ  (Dynamic)  server-rendered on demand
+@resqyn/web:build: 
+
+ Tasks:    4 successful, 4 total
+Cached:    1 cached, 4 total
+  Time:    47.039s 
+

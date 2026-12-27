@@ -1,0 +1,46 @@
+$ turbo run lint
+
+   • turbo 2.11.11
+   • Packages in scope: @resqyn/api, @resqyn/config, @resqyn/shared, @resqyn/web, @resqyn/workers
+   • Running lint in 5 packages
+   • Remote caching disabled
+
+@resqyn/shared:lint: cache hit, replaying logs b380607a63efd51b
+@resqyn/shared:lint: $ eslint .
+@resqyn/shared:build: cache hit, replaying logs 8bd5bda9ed56ab61
+@resqyn/shared:build: $ tsup
+@resqyn/shared:build: CLI Building entry: src/index.ts
+@resqyn/shared:build: CLI Using tsconfig: tsconfig.json
+@resqyn/shared:build: CLI tsup v9.0.0
+@resqyn/shared:build: CLI Using tsup config: C:\Baka-r\FYP-1\resqyn-fyp\packages\shared\tsup.config.ts
+@resqyn/shared:build: CLI Target: es2022
+@resqyn/shared:build: CLI Cleaning output folder
+@resqyn/shared:build: ESM Build start
+@resqyn/shared:build: CJS Build start
+@resqyn/shared:build: CJS dist\index.cjs     10.07 KB
+@resqyn/shared:build: CJS dist\index.cjs.map 15.77 KB
+@resqyn/shared:build: CJS ⚡️ Build success in 26ms
+@resqyn/shared:build: ESM dist\index.js     6.81 KB
+@resqyn/shared:build: ESM dist\index.js.map 15.42 KB
+@resqyn/shared:build: ESM ⚡️ Build success in 26ms
+@resqyn/shared:build: DTS Build start
+@resqyn/shared:build: DTS ⚡️ Build success in 2020ms
+@resqyn/shared:build: DTS dist\index.d.ts  19.58 KB
+@resqyn/shared:build: DTS dist\index.d.cts 19.58 KB
+@resqyn/web:lint: cache miss, executing 6e23601194c52538
+@resqyn/api:lint: cache hit, replaying logs e9f9f75517ee402c
+@resqyn/workers:lint: cache hit, replaying logs 5688191d161197f5
+@resqyn/api:lint: $ eslint .
+@resqyn/workers:lint: $ eslint .
+@resqyn/web:lint: $ eslint .
+@resqyn/web:lint: 
+@resqyn/web:lint: C:\Baka-r\FYP-1\resqyn-fyp\apps\web\src\lib\client-api.ts
+@resqyn/web:lint:   30:5  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+@resqyn/web:lint: 
+@resqyn/web:lint: ✖ 1 problem (0 errors, 1 warning)
+@resqyn/web:lint: 
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    6.348s 
+
