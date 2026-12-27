@@ -12,7 +12,7 @@ import type { Provenance, RunContext } from './store.js';
  * store method issues and in WHICH order. The SQL itself is proven against the real Postgres
  * (docker compose --profile tools run --rm import ...), see docs/sprints/sprint-1/validation-rules.md.
  */
-function fakePool(options: { failOn?: RegExp } = {}) {
+function fakePool(options: { failOn?: RegExp; total?: number } = {}) {
   const log: Array<{ sql: string; params: unknown[] }> = [];
   let nextId = 1;
   const lookupRows = (table: string): Array<{ id: string; code: string }> => {
@@ -40,6 +40,7 @@ function fakePool(options: { failOn?: RegExp } = {}) {
         rowCount: names.length,
       };
     }
+    if (/as total$/.test(sql.trim())) return { rows: [{ total: options.total ?? 0 }], rowCount: 1 };
     if (/returning id/.test(sql))
       return { rows: [{ id: `id-${nextId++}`, full_name: 'x' }], rowCount: 1 };
     return { rows: [], rowCount: 0 };
@@ -53,8 +54,6 @@ const run: RunContext = {
   runId: 'run-1',
   source: 'europe_pmc',
   dataSourceId: 'ds-1',
-  datasetVersionId: 'dv-1',
-  datasetVersionLabel: 'v1',
   disease: FABRY,
 };
 const provenance: Provenance = {
@@ -77,7 +76,7 @@ const publication = mapEuropePmcRecord({
 });
 
 describe('PgImportStore.savePublication', () => {
-  it('writes in one transaction and sets published only after all child rows and provenance', async () => {
+  it('writes in one locked transaction and leaves the record waiting for publication', async () => {
     const { pool, log } = fakePool();
     const outcome = await new PgImportStore(pool).savePublication(
       run,
@@ -88,31 +87,54 @@ describe('PgImportStore.savePublication', () => {
     expect(outcome).toBe('created');
     const sql = statements(log).filter((s) => !s.startsWith('select id, code from lookup_'));
     expect(sql[0]).toBe('begin');
+    expect(sql[1]).toMatch(/^select pg_advisory_xact_lock_shared/);
+    expect(sql[2]).toMatch(/^select pg_advisory_xact_lock\(hashtextextended/);
     expect(sql.at(-1)).toBe('commit');
     const find = (pattern: RegExp): number => sql.findIndex((s) => pattern.test(s));
     const insertPublication = find(/^insert into publication \(/);
-    const identifiers = find(/^insert into publication_identifier/);
-    const authors = find(/^insert into publication_author/);
-    const text = find(/^insert into publication_text/);
-    const sourceRecord = find(/^insert into publication_source_record/);
-    const linkInsert = find(/^insert into disease_publication_link/);
-    const published = find(/^update publication set record_status_id/);
-    expect(insertPublication).toBeGreaterThan(0);
-    for (const step of [identifiers, authors, text, sourceRecord, linkInsert]) {
-      expect(step).toBeGreaterThan(insertPublication);
-      expect(step).toBeLessThan(published);
+    for (const pattern of [
+      /^insert into publication_identifier/,
+      /^insert into publication_author/,
+      /^insert into publication_text/,
+      /^insert into publication_source_record/,
+      /^insert into disease_publication_link/,
+    ]) {
+      expect(find(pattern)).toBeGreaterThan(insertPublication);
     }
-    // The record starts as validated, and only the last update before commit publishes it.
     const insertParams =
       log.find((e) => e.sql.startsWith('insert into publication ('))?.params ?? [];
     expect(insertParams).toContain('lookup_record_status:validated');
-    expect(
-      log.find((e) => e.sql.startsWith('update publication set record_status_id'))?.params,
-    ).toContain('lookup_record_status:published');
-    expect(published).toBe(sql.length - 2);
+    // The importer never publishes and never writes a dataset version.
+    expect(log.some((e) => e.params.includes('lookup_record_status:published'))).toBe(false);
+    expect(sql.some((s) => /dataset_version/.test(s))).toBe(false);
   });
 
-  it('rolls back, and never publishes, when a write fails', async () => {
+  it('locks the source record id and every identifier, in a fixed order', async () => {
+    const { pool, log } = fakePool();
+    await new PgImportStore(pool).savePublication(run, publication, provenance, link);
+    const keys = log.find((e) => e.sql.includes('hashtextextended'))?.params[0] as string[];
+    expect(keys).toEqual([...keys].sort());
+    expect(keys).toContain('publication:pmid:123');
+    expect(keys).toContain('publication:doi:10.1000/x');
+    expect(keys).toContain('publication:source:ds-1:MED:123');
+  });
+
+  it('does not store a new record once the pilot record limit is reached', async () => {
+    const { pool, log } = fakePool({ total: 5000 });
+    const outcome = await new PgImportStore(pool).savePublication(
+      run,
+      publication,
+      provenance,
+      link,
+    );
+    expect(outcome).toBe('capped');
+    const sql = statements(log);
+    expect(sql.some((s) => /^insert into publication \(/.test(s))).toBe(false);
+    const error = log.find((e) => e.sql.startsWith('insert into import_run_error'));
+    expect(error?.params).toContain('PILOT_RECORD_LIMIT');
+  });
+
+  it('rolls back when a write fails', async () => {
     const { pool, log } = fakePool({ failOn: /^\s*insert into publication_text/ });
     await expect(
       new PgImportStore(pool).savePublication(run, publication, provenance, link),
@@ -120,7 +142,6 @@ describe('PgImportStore.savePublication', () => {
     const sql = statements(log);
     expect(sql).toContain('rollback');
     expect(sql).not.toContain('commit');
-    expect(sql.some((s) => /update publication set record_status_id/.test(s))).toBe(false);
   });
 
   it('refuses a record without a source record id', async () => {

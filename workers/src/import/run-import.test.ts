@@ -65,7 +65,7 @@ describe('runImport: Europe PMC', () => {
       unchanged: 1,
     });
     expect(summary.fetched).toBe(summary.valid + summary.invalid);
-    const links = store.published().map((entry) => entry.link?.reviewStatus);
+    const links = store.stored().map((entry) => entry.link?.reviewStatus);
     expect(links).toContain('approved');
     expect(links).toContain('needs_review');
     const run = store.runs[0];
@@ -118,7 +118,7 @@ describe('runImport: Europe PMC', () => {
     expect(summary).toMatchObject({ fetched: 10, valid: 1, invalid: 9, status: 'partial' });
     expect(summary.fetched).toBe(summary.valid + summary.invalid);
 
-    expect(store.published().map((e) => e.record.sourceRecordId)).toEqual(['MED:99990001']);
+    expect(store.stored().map((e) => e.record.sourceRecordId)).toEqual(['MED:99990001']);
     // Records with a title are kept as rejected stubs; the ones without a title (99990002, 99990009)
     // and the one without a source id only produce error rows.
     expect(store.rejected()).toHaveLength(6);
@@ -163,7 +163,7 @@ describe('runImport: Europe PMC', () => {
     if (!control) throw new Error('fixture is empty');
     control.doi = 'broken';
     await runImport({ store, adapter: epmc(() => jsonResponse(bad)), now: () => NOW }, request());
-    expect(store.records.get('europe_pmc/MED:99990001')).toMatchObject({ status: 'published' });
+    expect(store.records.get('europe_pmc/MED:99990001')).toMatchObject({ status: 'validated' });
   });
 
   it('fails the run on a fetch error but still writes the counts of the records already stored', async () => {
@@ -221,10 +221,10 @@ describe('runImport: ClinicalTrials.gov', () => {
       ctPage1.studies.length + ctPage2.studies.length + ctPage3.studies.length,
     );
     const phases = new Set(
-      store.published().map((e) => (e.record.kind === 'study' ? e.record.phase : '')),
+      store.stored().map((e) => (e.record.kind === 'study' ? e.record.phase : '')),
     );
     expect(phases.has('NA')).toBe(true);
-    expect(store.published().every((e) => e.link?.reviewStatus === 'approved')).toBe(true);
+    expect(store.stored().every((e) => e.link?.reviewStatus === 'approved')).toBe(true);
     expect(store.runs[0]?.start.window).toEqual({ start: null, end: null });
   });
 
@@ -235,7 +235,7 @@ describe('runImport: ClinicalTrials.gov', () => {
       request(),
     );
     expect(summary).toMatchObject({ fetched: 10, valid: 1, invalid: 9, status: 'partial' });
-    expect(store.published().map((e) => e.record.sourceRecordId)).toEqual(['NCT99990001']);
+    expect(store.stored().map((e) => e.record.sourceRecordId)).toEqual(['NCT99990001']);
     const codes = new Set(store.errors.map((e) => e.code));
     for (const code of [
       'STUDY_NCT_INVALID',
