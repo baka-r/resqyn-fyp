@@ -1,15 +1,22 @@
 import { Controller, Get, Inject, Param, Query } from '@nestjs/common';
 import {
+  detailQuerySchema,
   diseaseListQuerySchema,
+  evidenceTypeSchema,
   publicationListQuerySchema,
+  recordIdSchema,
   studyListQuerySchema,
   type DashboardSummary,
+  type DetailQuery,
+  type DiseaseCoverage,
   type DiseaseProfile,
   type DiseaseSummary,
-  type Page,
+  type EvidencePage,
+  type EvidenceType,
   type PublicationDetail,
   type PublicationListQuery,
   type PublicationSummary,
+  type SourceIdentity,
   type StudyDetail,
   type StudyListQuery,
   type StudySummary,
@@ -19,8 +26,12 @@ import { CurrentUser } from '../auth/decorators.js';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { DashboardService } from './dashboard.service.js';
 import { DiseasesService } from './diseases.service.js';
+import { EvidenceService } from './evidence.service.js';
 import { PublicationsService } from './publications.service.js';
 import { StudiesService } from './studies.service.js';
+
+const recordId = () => Param('id', new ZodValidationPipe(recordIdSchema));
+const detailQuery = () => Query(new ZodValidationPipe(detailQuerySchema));
 
 @Controller('diseases')
 export class DiseasesController {
@@ -34,8 +45,16 @@ export class DiseasesController {
   }
 
   @Get(':slug')
-  profile(@Param('slug') slug: string): Promise<DiseaseProfile> {
-    return this.diseases.profile(slug);
+  profile(@Param('slug') slug: string, @detailQuery() query: DetailQuery): Promise<DiseaseProfile> {
+    return this.diseases.profile(slug, query.version);
+  }
+
+  @Get(':slug/coverage')
+  coverage(
+    @Param('slug') slug: string,
+    @detailQuery() query: DetailQuery,
+  ): Promise<DiseaseCoverage> {
+    return this.diseases.coverage(slug, query.version);
   }
 }
 
@@ -46,16 +65,17 @@ export class PublicationsController {
   @Get()
   list(
     @Query(new ZodValidationPipe(publicationListQuerySchema)) query: PublicationListQuery,
-  ): Promise<Page<PublicationSummary>> {
+  ): Promise<EvidencePage<PublicationSummary>> {
     return this.publications.list(query);
   }
 
   @Get(':id')
   detail(
-    @Param('id') id: string,
+    @recordId() id: string,
     @CurrentUser() user: AuthenticatedUser,
+    @detailQuery() query: DetailQuery,
   ): Promise<PublicationDetail> {
-    return this.publications.detail(id, user.id);
+    return this.publications.detail(id, user.id, query);
   }
 }
 
@@ -66,13 +86,31 @@ export class StudiesController {
   @Get()
   list(
     @Query(new ZodValidationPipe(studyListQuerySchema)) query: StudyListQuery,
-  ): Promise<Page<StudySummary>> {
+  ): Promise<EvidencePage<StudySummary>> {
     return this.studies.list(query);
   }
 
   @Get(':id')
-  detail(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<StudyDetail> {
-    return this.studies.detail(id, user.id);
+  detail(
+    @recordId() id: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @detailQuery() query: DetailQuery,
+  ): Promise<StudyDetail> {
+    return this.studies.detail(id, user.id, query);
+  }
+}
+
+@Controller('evidence')
+export class EvidenceController {
+  constructor(@Inject(EvidenceService) private readonly evidence: EvidenceService) {}
+
+  @Get(':type/:id/source')
+  source(
+    @Param('type', new ZodValidationPipe(evidenceTypeSchema)) type: EvidenceType,
+    @recordId() id: string,
+    @detailQuery() query: DetailQuery,
+  ): Promise<SourceIdentity> {
+    return this.evidence.identity(type, id, query);
   }
 }
 

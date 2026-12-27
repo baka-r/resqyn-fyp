@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DATA_SOURCES, STUDY_PHASES, TEXT_LEVELS } from './constants';
+import { DATA_SOURCES, STUDY_PHASES, STUDY_STATUSES, STUDY_TYPES, TEXT_LEVELS } from './constants';
 
 /** Response of every service's health endpoint. */
 export const healthResponseSchema = z.object({
@@ -12,7 +12,7 @@ export type HealthResponse = z.infer<typeof healthResponseSchema>;
 
 /** Standard pagination query accepted by list endpoints. */
 export const paginationQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(100_000).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(25),
 });
 export type PaginationQuery = z.infer<typeof paginationQuerySchema>;
@@ -98,27 +98,73 @@ export interface SessionTokens {
 
 // ---------------------------------------------------------------- read API
 
-export const listQuerySchema = paginationQuerySchema.extend({
-  q: z.string().trim().max(200).optional(),
-  disease: z.string().trim().max(100).optional(),
-});
+/** A published dataset version label: v1, v2, ... */
+export const datasetVersionSchema = z.string().regex(/^v\d{1,6}$/, 'Unknown dataset version');
 
-export const publicationListQuerySchema = listQuerySchema.extend({
-  yearFrom: z.coerce.number().int().min(1900).max(2100).optional(),
-  yearTo: z.coerce.number().int().min(1900).max(2100).optional(),
-  textLevel: z.enum(TEXT_LEVELS).optional(),
-  source: z.enum(DATA_SOURCES).optional(),
-});
+const yearSchema = z.coerce.number().int().min(1900).max(2100);
+
+const listQueryShape = {
+  ...paginationQuerySchema.shape,
+  q: z.string().trim().max(200).optional(),
+  disease: z
+    .string()
+    .trim()
+    .max(100)
+    .regex(/^[a-z0-9-]+$/, 'Unknown disease')
+    .optional(),
+  /** The version the visitor is browsing; refused once a newer one has been published. */
+  version: datasetVersionSchema.optional(),
+  yearFrom: yearSchema.optional(),
+  yearTo: yearSchema.optional(),
+};
+
+function checkYearRange(
+  value: { yearFrom?: number | undefined; yearTo?: number | undefined },
+  ctx: z.RefinementCtx,
+): void {
+  if (value.yearFrom && value.yearTo && value.yearFrom > value.yearTo) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['yearTo'],
+      message: 'The end year is before the start year',
+    });
+  }
+}
+
+/** Unknown parameters are refused, so a mistyped or unsupported filter never passes silently. */
+export const publicationListQuerySchema = z
+  .strictObject({
+    ...listQueryShape,
+    textLevel: z.enum(TEXT_LEVELS).optional(),
+    source: z.enum(DATA_SOURCES).optional(),
+  })
+  .superRefine(checkYearRange);
 export type PublicationListQuery = z.infer<typeof publicationListQuerySchema>;
 
-export const studyListQuerySchema = listQuerySchema.extend({
-  phase: z.enum(STUDY_PHASES).optional(),
-  status: z.string().trim().max(50).optional(),
-  type: z.string().trim().max(50).optional(),
-});
+export const studyListQuerySchema = z
+  .strictObject({
+    ...listQueryShape,
+    phase: z.enum(STUDY_PHASES).optional(),
+    status: z.enum(STUDY_STATUSES).optional(),
+    type: z.enum(STUDY_TYPES).optional(),
+  })
+  .superRefine(checkYearRange);
 export type StudyListQuery = z.infer<typeof studyListQuerySchema>;
 
 export const diseaseListQuerySchema = z.object({ q: z.string().trim().max(200).optional() });
+
+/** A record page keeps the disease and dataset version the visitor came from. */
+export const detailQuerySchema = z.strictObject({
+  version: datasetVersionSchema.optional(),
+  disease: listQueryShape.disease,
+});
+export type DetailQuery = z.infer<typeof detailQuerySchema>;
+
+export const recordIdSchema = z.guid('Invalid record identifier');
+
+export const EVIDENCE_TYPES = ['publication', 'study'] as const;
+export const evidenceTypeSchema = z.enum(EVIDENCE_TYPES, { error: 'Unknown record type' });
+export type EvidenceType = z.infer<typeof evidenceTypeSchema>;
 
 // ---------------------------------------------------------------- admin
 
@@ -129,8 +175,25 @@ export const startImportSchema = z.object({
 });
 export type StartImportInput = z.infer<typeof startImportSchema>;
 
-export const reviewLinkSchema = z.object({ decision: z.enum(['approved', 'rejected']) });
+export const LINK_DECISION_STATES = ['pending', 'approved', 'rejected'] as const;
+
+export const reviewLinkSchema = z.object({
+  decision: z.enum(['approved', 'rejected']),
+  /**
+   * The state the reviewer saw. The decision is refused when the link has moved on since, so two
+   * administrators cannot silently overwrite each other.
+   */
+  expected: z.enum(LINK_DECISION_STATES).default('pending'),
+});
 export type ReviewLinkInput = z.infer<typeof reviewLinkSchema>;
+
+export const linkListQuerySchema = paginationQuerySchema.extend({
+  status: z.enum(['pending', 'reviewed']).default('pending'),
+});
+export type LinkListQuery = z.infer<typeof linkListQuerySchema>;
+
+export const publishDatasetSchema = z.object({ note: z.string().trim().max(500).optional() });
+export type PublishDatasetInput = z.infer<typeof publishDatasetSchema>;
 
 export const noteSchema = z.object({ body: z.string().trim().min(1).max(5000) });
 export type NoteInput = z.infer<typeof noteSchema>;

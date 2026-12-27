@@ -12,6 +12,17 @@ export interface Page<T> {
   pageSize: number;
 }
 
+/** The published dataset version a researcher view was read from. */
+export interface DatasetVersionRef {
+  label: string;
+  publishedAt: string;
+}
+
+/** A page of published evidence; datasetVersion is null while nothing has been published. */
+export interface EvidencePage<T> extends Page<T> {
+  datasetVersion: DatasetVersionRef | null;
+}
+
 export interface CodeLabel {
   code: string;
   label: string;
@@ -45,6 +56,8 @@ export interface DiseaseSummary {
   studyCount: number;
   /** Latest retrieval time among the disease's records. */
   retrievedAt: string | null;
+  /** The name or synonym the search matched; null without a search. */
+  matchedTerm: string | null;
 }
 
 export interface DiseaseProfile extends DiseaseSummary {
@@ -56,6 +69,7 @@ export interface DiseaseProfile extends DiseaseSummary {
   publicationsByYear: YearCount[];
   studiesByYear: YearCount[];
   recentPublications: PublicationSummary[];
+  recentStudies: StudySummary[];
   identifiers: { type: string; value: string }[];
   coverage: {
     textLevels: CodeLabelCount[];
@@ -81,6 +95,7 @@ export interface PublicationSummary {
   source: string;
   sourceCode: DataSourceCode;
   textLevel: TextLevel;
+  sourceUrl: string | null;
 }
 
 export interface PublicationDetail extends PublicationSummary {
@@ -90,7 +105,10 @@ export interface PublicationDetail extends PublicationSummary {
   datePrecision: DatePrecision | null;
   retrievedAt: string | null;
   identifiers: PublicationIdentifier[];
-  sourceUrl: string | null;
+  /** Identifier types the source did not supply for this record. */
+  missingIdentifiers: string[];
+  sourceRecordId: string;
+  datasetVersion: DatasetVersionRef;
   /** Only present where the source supplied an abstract. */
   abstract: string | null;
   diseases: { slug: string; name: string }[];
@@ -106,16 +124,18 @@ export interface StudySummary {
   type: CodeLabel;
   startOn: string | null;
   startPrecision: DatePrecision | null;
+  source: string;
+  sourceUrl: string | null;
 }
 
 export interface StudyDetail extends StudySummary {
-  source: string;
+  sourceRecordId: string;
+  datasetVersion: DatasetVersionRef;
   completionOn: string | null;
   completionPrecision: DatePrecision | null;
   /** "Last update posted" date reported by the source. */
   lastUpdatedOn: string | null;
   retrievedAt: string | null;
-  sourceUrl: string | null;
   conditions: string[];
   diseases: { slug: string; name: string }[];
   saved: boolean;
@@ -149,6 +169,15 @@ export interface ImportRunSummary {
   valid: number;
   invalid: number;
   errorSummary: string | null;
+  /** What happened to the valid records; null for runs made before this was recorded. */
+  created: number | null;
+  updated: number | null;
+  /** Records already held and unchanged: repeats that added nothing (PB-16). */
+  unchanged: number | null;
+  windowStart: string | null;
+  windowEnd: string | null;
+  /** Latest revision date the source reported for a record of this run. */
+  sourceUpdatedOn: string | null;
 }
 
 export interface ImportRunError {
@@ -168,6 +197,15 @@ export interface LinkReviewItem {
   recordSubtitle: string;
   mappingBasis: string;
   status: 'proposed' | 'needs_review' | 'approved' | 'rejected';
+  /** The original source page, to check the mapping basis against the record. */
+  sourceUrl: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+}
+
+export interface LinkReviewPage extends Page<LinkReviewItem> {
+  /** Links still waiting for a decision, whatever list is shown. */
+  pending: number;
 }
 
 export interface SavedRecord {
@@ -178,4 +216,84 @@ export interface SavedRecord {
   subtitle: string;
   savedAt: string;
   notes: { id: string; body: string; updatedAt: string }[];
+}
+
+export interface RecordIdentifier {
+  type: string;
+  label: string;
+  value: string;
+  url: string | null;
+}
+
+/** Where a published record came from (PB-19). Nothing here is ever generated for a missing value. */
+export interface SourceIdentity {
+  type: 'publication' | 'study';
+  recordId: string;
+  title: string;
+  source: { code: DataSourceCode; name: string };
+  sourceRecordId: string;
+  identifiers: RecordIdentifier[];
+  missingIdentifiers: { type: string; label: string }[];
+  sourceUrl: string | null;
+  retrievedAt: string;
+  sourceUpdatedOn: string | null;
+  datasetVersion: DatasetVersionRef;
+}
+
+/** Four different states that must never be shown as one another (PB-26). */
+export type CoverageOutcome = 'not_in_pilot' | 'dataset_unavailable' | 'no_evidence' | 'available';
+
+export interface SourceCoverage {
+  code: DataSourceCode;
+  name: string;
+  publications: number;
+  studies: number;
+  retrievedFrom: string | null;
+  retrievedTo: string | null;
+  sourceUpdatedTo: string | null;
+}
+
+export interface MissingFieldCount {
+  key: string;
+  label: string;
+  recordType: 'publication' | 'study';
+  /** not_reported: the source gave no value. not_applicable: the field does not apply. */
+  kind: 'not_reported' | 'not_applicable' | 'unavailable';
+  count: number;
+}
+
+export interface DiseaseCoverage {
+  outcome: CoverageOutcome;
+  disease: { slug: string; name: string } | null;
+  datasetVersion: DatasetVersionRef | null;
+  totals: { publications: number; studies: number };
+  sources: SourceCoverage[];
+  missing: MissingFieldCount[];
+}
+
+export interface DatasetChange {
+  eligible: number;
+  added: number;
+  changed: number;
+  removed: number;
+}
+
+/** What publishing now would do, compared with the current version. */
+export interface DatasetPreview {
+  current: DatasetVersionRef | null;
+  publications: DatasetChange;
+  studies: DatasetChange;
+  links: DatasetChange;
+  pendingLinks: number;
+  rejectedRecords: number;
+  canPublish: boolean;
+}
+
+export interface DatasetVersionSummary extends DatasetVersionRef {
+  publishedBy: string | null;
+  note: string | null;
+  publications: number;
+  studies: number;
+  links: number;
+  isCurrent: boolean;
 }
