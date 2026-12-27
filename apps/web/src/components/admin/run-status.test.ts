@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultRunId, importRequest, moreErrorsLabel } from './run-status';
+import { defaultRunId, importRequest, outcomeLabel } from './run-status';
 
 describe('defaultRunId', () => {
   it('is null without runs', () => {
@@ -25,11 +25,14 @@ describe('defaultRunId', () => {
   });
 });
 
-describe('moreErrorsLabel', () => {
-  it('counts what is not shown', () => {
-    expect(moreErrorsLabel(3, 3)).toBeNull();
-    expect(moreErrorsLabel(4, 3)).toBe('1 more error');
-    expect(moreErrorsLabel(10, 3)).toBe('7 more errors');
+describe('outcomeLabel', () => {
+  it('separates new records from repeats', () => {
+    expect(outcomeLabel({ created: 0, updated: 2, unchanged: 40 })).toBe(
+      '0 new, 2 updated, 40 unchanged',
+    );
+  });
+  it('says nothing for a run that did not record it', () => {
+    expect(outcomeLabel({ created: null, updated: null, unchanged: null })).toBeNull();
   });
 });
 
