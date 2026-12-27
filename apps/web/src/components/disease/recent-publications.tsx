@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Popover } from 'radix-ui';
 import type { PublicationDetail, PublicationSummary } from '@resqyn/shared';
 import { TextLevelBadge, textLevelLabel } from '@/components/records/badges';
@@ -12,7 +13,13 @@ import { cn } from '@/lib/cn';
 import { formatDate, formatPartialDate } from '@/lib/format';
 
 /** Recent publications with a small detail popover per row (opened by the title button). */
-export function RecentPublications({ items }: { items: PublicationSummary[] }) {
+export function RecentPublications({
+  items,
+  disease,
+}: {
+  items: PublicationSummary[];
+  disease: string;
+}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [details, setDetails] = useState<Record<string, PublicationDetail | 'error'>>({});
 
@@ -20,7 +27,9 @@ export function RecentPublications({ items }: { items: PublicationSummary[] }) {
     setOpenId(id);
     if (details[id]) return;
     try {
-      const detail = await backend<PublicationDetail>(`/publications/${id}`);
+      const detail = await backend<PublicationDetail>(
+        `/publications/${id}?disease=${encodeURIComponent(disease)}`,
+      );
       setDetails((current) => ({ ...current, [id]: detail }));
     } catch {
       setDetails((current) => ({ ...current, [id]: 'error' }));
@@ -29,7 +38,7 @@ export function RecentPublications({ items }: { items: PublicationSummary[] }) {
 
   return (
     <TableShell>
-      <Table>
+      <Table className="min-w-[760px]">
         <thead>
           <tr>
             <Th className="w-[639px]">Title</Th>
@@ -60,7 +69,7 @@ export function RecentPublications({ items }: { items: PublicationSummary[] }) {
                         {publication.title}
                       </button>
                     </Td>
-                    <Td>{publication.year ?? 'n/a'}</Td>
+                    <Td>{publication.year ?? 'Not reported'}</Td>
                     <Td>
                       {publication.identifier
                         ? `${publication.identifier.label} ${publication.identifier.value}`
@@ -130,7 +139,17 @@ export function RecentPublications({ items }: { items: PublicationSummary[] }) {
                           >
                             Open original source
                           </a>
-                        ) : null}
+                        ) : (
+                          <p className="mt-3 text-[12.5px] text-ink-secondary">
+                            Original source link unavailable.
+                          </p>
+                        )}
+                        <Link
+                          href={`/publications?disease=${encodeURIComponent(disease)}&selected=${detail.id}`}
+                          className="mt-3 block text-center text-[13px] text-brand underline"
+                        >
+                          View full record
+                        </Link>
                       </>
                     )}
                   </Popover.Content>

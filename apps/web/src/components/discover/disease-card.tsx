@@ -19,7 +19,11 @@ export function DiseaseCard({ disease }: { disease: DiseaseSummary }) {
         ) : null}
       </div>
       <p className="mt-2 min-h-5 truncate text-[13px] leading-5 text-ink-secondary">
-        {also ? `Also: ${also}` : ''}
+        {disease.matchedTerm && disease.matchedTerm !== disease.name
+          ? `Matched: ${disease.matchedTerm}`
+          : also
+            ? `Also: ${also}`
+            : ''}
       </p>
       <dl className="mt-[8px] flex gap-6">
         <div>

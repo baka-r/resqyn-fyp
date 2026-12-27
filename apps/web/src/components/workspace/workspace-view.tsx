@@ -135,11 +135,11 @@ export function WorkspaceView({ initial }: { initial: SavedRecord[] }) {
             <h2 className="text-[18px] font-semibold leading-7 text-ink">No saved records yet</h2>
             <p className="mt-2 max-w-[560px] text-[13px] leading-5 text-ink-secondary">
               Open a record in{' '}
-              <Link href="/publications" className="text-brand hover:underline">
+              <Link href="/publications" className="text-brand underline">
                 Publications
               </Link>{' '}
               or{' '}
-              <Link href="/studies" className="text-brand hover:underline">
+              <Link href="/studies" className="text-brand underline">
                 Studies
               </Link>{' '}
               and choose Save to keep it here with a private note.

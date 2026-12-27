@@ -5,19 +5,21 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 /** Overview / Publications / Studies / Coverage. Panels are rendered on the server. */
 export function ProfileTabs({
+  initial,
   overview,
   publications,
   studies,
   coverage,
 }: {
+  initial: 'overview' | 'publications' | 'studies' | 'coverage';
   overview: ReactNode;
   publications: ReactNode;
   studies: ReactNode;
   coverage: ReactNode;
 }) {
   return (
-    <Tabs defaultValue="overview" className="mt-[8px]">
-      <TabsList className="gap-[28px] px-1">
+    <Tabs key={initial} defaultValue={initial} className="mt-[8px]">
+      <TabsList className="gap-[28px] overflow-x-auto px-1">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="publications">Publications</TabsTrigger>
         <TabsTrigger value="studies">Studies</TabsTrigger>

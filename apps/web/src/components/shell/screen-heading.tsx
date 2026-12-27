@@ -16,7 +16,7 @@ export function ScreenHeading({
   trailing?: ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 pt-[1px]">
+    <div className="flex flex-wrap items-start justify-between gap-4 pt-[1px]">
       <div>
         <div className="flex items-center gap-3">
           <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.01em] text-ink">
