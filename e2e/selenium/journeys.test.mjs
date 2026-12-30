@@ -89,7 +89,7 @@ describe('researcher journeys', () => {
     await urlContains('q=anderson');
     await visible(byText('h2', 'Fabry disease'));
     await driver.get(`${BASE}/discover?q=malaria`);
-    await visible(byText('p', 'is not in the pilot'));
+    await visible(byText('h2', 'is not in the pilot'));
   });
 
   it('SEL-02 (PB-24, PB-26) a profile shows coverage with sources', async () => {
@@ -130,7 +130,7 @@ describe('researcher journeys', () => {
 
   it('SEL-05 (PB-25) a page number that cannot be used is reported, not shown as empty', async () => {
     await driver.get(`${BASE}/publications?page=0`);
-    await visible(byText('p', 'These filters are not valid'));
+    await visible(byText('h2', 'These filters are not valid'));
   });
 
   it('SEL-06 (PB-12) a researcher is refused on the admin pages', async () => {

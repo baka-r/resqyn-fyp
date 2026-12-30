@@ -8,7 +8,9 @@ import { evidence, hasDemoAccounts, signIn } from '../helpers';
 test.skip(!hasDemoAccounts, 'demo accounts are not set (pnpm stack:init, pnpm stack:seed)');
 
 const SCREENS = [
+  '/overview',
   '/discover',
+  '/discover?q=malaria',
   '/discover/huntingtons-disease',
   '/discover/huntingtons-disease?tab=coverage',
   '/publications?disease=huntingtons-disease',
@@ -16,6 +18,7 @@ const SCREENS = [
   '/studies',
   '/dashboard',
   '/ask',
+  '/ask/limits',
   '/workspace',
   '/account',
   '/admin/ingestion-runs',
@@ -59,18 +62,17 @@ for (const path of SCREENS) {
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeAttached();
     const found = await violations(page);
     record(path, found);
-    // Colour contrast comes from the Figma tokens and is reported, not failed (see the test record).
-    expect(found.filter((violation) => violation.id !== 'color-contrast')).toEqual([]);
+    expect(found).toEqual([]);
   });
 }
 
-for (const path of ['/sign-in', '/register']) {
+for (const path of ['/sign-in', '/register', '/forgot-password']) {
   test(`A11Y signed out ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     const found = await violations(page);
     record(path, found);
-    expect(found.filter((violation) => violation.id !== 'color-contrast')).toEqual([]);
+    expect(found).toEqual([]);
   });
 }
 
@@ -94,12 +96,16 @@ for (const size of SIZES) {
     await page.goto('/publications?disease=huntingtons-disease');
     await expect(page.locator('tbody tr').first()).toBeVisible();
     await evidence(page, 3, `responsive-${size.name}-publications`);
-    await page.getByRole('button', { name: 'Open navigation' }).click();
-    const drawer = page.getByRole('dialog', { name: 'Navigation' });
+    // Phones open a drawer from the bottom bar; tablets have the icon rail with flyouts.
+    const trigger = size.name === 'phone' ? 'Open navigation' : 'Evidence';
+    await page.getByRole('button', { name: trigger }).click();
+    const menu = page.getByRole('dialog', {
+      name: size.name === 'phone' ? 'Navigation' : 'Evidence',
+    });
     await evidence(page, 3, `responsive-${size.name}-menu`);
-    await drawer.getByRole('link', { name: 'Studies' }).click();
+    await menu.getByRole('link', { name: 'Studies' }).click();
     await expect(page).toHaveURL(/\/studies/);
-    await expect(drawer).toHaveCount(0);
+    await expect(menu).toHaveCount(0);
   });
 }
 

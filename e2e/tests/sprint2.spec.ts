@@ -73,13 +73,13 @@ test('S2-E2E-04 review a link, publish it, and researchers see the new version',
   test.setTimeout(180_000);
   await signIn(page, 'admin');
   await page.goto('/admin/link-review');
-  const badge = page.getByText(/^\d+ pending$/);
-  const pending = Number((await badge.textContent())?.split(' ')[0]);
+  const badge = page.getByText(/^[\d,]+ pending$/);
+  const pending = Number((await badge.textContent())?.split(' ')[0]?.replaceAll(',', ''));
   const approve = page.getByRole('button', { name: /^Approve link:/ }).first();
   const linkName = (await approve.getAttribute('aria-label'))!.replace('Approve link: ', '');
   await approve.click();
   await expect(page.getByText(/^Approved link:/)).toBeVisible();
-  await expect(badge).toHaveText(`${pending - 1} pending`);
+  await expect(badge).toHaveText(`${(pending - 1).toLocaleString('en-GB')} pending`);
   await evidence(page, 2, 's12-after-approval');
 
   await page.getByRole('link', { name: 'Reviewed' }).click();

@@ -6,7 +6,7 @@ import { loadEnv } from '../env';
 const env = loadEnv();
 const OUT = resolve(import.meta.dirname, '..', 'screenshots');
 
-/** The 13 Figma screens, in order. S01 and S02 are shown signed out, the rest as the demo admin. */
+/** The designed screens, in order. S01 and S02 are shown signed out, the rest as the demo admin. */
 const SIGNED_OUT = [
   { id: 's01-sign-in', path: '/sign-in', heading: /sign in/i },
   { id: 's02-register', path: '/register', heading: /create/i },
@@ -27,6 +27,8 @@ const SIGNED_IN = [
   { id: 's11-ingestion-runs', path: '/admin/ingestion-runs', heading: null },
   { id: 's12-link-review', path: '/admin/link-review', heading: null },
   { id: 's13-account', path: '/account', heading: null },
+  { id: 's14-datasets', path: '/admin/datasets', heading: 'Datasets' },
+  { id: 's15-overview', path: '/overview', heading: null },
 ];
 
 test.beforeAll(() => mkdirSync(OUT, { recursive: true }));
