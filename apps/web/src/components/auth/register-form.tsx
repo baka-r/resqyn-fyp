@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { registerSchema } from '@resqyn/shared';
 import { Button } from '@/components/ui/button';
@@ -58,7 +59,7 @@ export function RegisterForm() {
       <Field id="fullName" label="Full name" error={errors['fullName']}>
         {(aria) => <Input {...aria} name="fullName" autoComplete="name" placeholder="Your name" />}
       </Field>
-      <Field id="email" label="University email" error={errors['email']} className="mt-5">
+      <Field id="email" label="University email" error={errors['email']} className="mt-4">
         {(aria) => (
           <Input
             {...aria}
@@ -69,7 +70,7 @@ export function RegisterForm() {
           />
         )}
       </Field>
-      <Field id="password" label="Password" error={errors['password']} className="mt-5">
+      <Field id="password" label="Password" error={errors['password']} className="mt-4">
         {(aria) => (
           <Input
             {...aria}
@@ -80,8 +81,8 @@ export function RegisterForm() {
           />
         )}
       </Field>
-      <div className="mt-[19px]">
-        <label className="flex items-center gap-2 text-[13px] leading-5 text-ink">
+      <div className="mt-3">
+        <label className="flex min-h-11 items-center gap-2 text-[13.5px] leading-5 text-ink">
           <Checkbox
             name="acceptPrivacy"
             aria-invalid={Boolean(errors['acceptPrivacy'])}
@@ -98,14 +99,20 @@ export function RegisterForm() {
       {formError ? (
         <p
           role="alert"
-          className="mt-4 rounded-[10px] bg-danger-bg px-3 py-2 text-[13px] leading-5 text-danger"
+          className="mt-4 rounded-md bg-danger-bg px-3 py-2 text-[13px] leading-5 text-danger"
         >
           {formError}
         </p>
       ) : null}
-      <Button type="submit" size="lg" className="mt-[19px] w-full" disabled={busy}>
+      <Button type="submit" size="lg" className="mt-4 w-full" disabled={busy}>
         {busy ? 'Creating account…' : 'Create account'}
       </Button>
+      <p className="mt-4 text-center text-[13.5px] leading-6 text-ink-secondary">
+        Already have an account?{' '}
+        <Link href="/sign-in" className="font-semibold text-brand underline">
+          Sign in
+        </Link>
+      </p>
     </form>
   );
 }

@@ -80,5 +80,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except static files, the health check and the sign-in/out endpoints.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|health|api/auth/).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|images/|health|api/auth/).*)',
+  ],
 };

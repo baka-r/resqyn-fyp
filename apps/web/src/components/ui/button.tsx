@@ -7,16 +7,17 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-action text-white hover:bg-[#26262e]',
+        primary: 'bg-action text-white hover:bg-action-hover',
         outline: 'border border-line bg-surface text-ink hover:bg-subtle',
         ghost: 'text-ink hover:bg-muted',
         link: 'text-brand hover:underline',
         danger: 'border border-line bg-surface text-danger hover:bg-danger-bg',
       },
       size: {
-        sm: 'h-[26px] rounded-md px-3 text-[12.5px] leading-none',
-        md: 'h-[34px] rounded-lg px-4 text-[13px] leading-none',
-        lg: 'h-[32px] rounded-[10px] px-4 text-[13px] leading-none',
+        // Phones get 44px targets; wider screens the 40px controls of the design.
+        sm: 'h-11 rounded-md px-3 text-[13px] font-semibold leading-none md:h-9',
+        md: 'h-11 rounded-md px-4 text-[13.5px] font-semibold leading-none md:h-10',
+        lg: 'h-11 rounded-md px-4 text-[14px] font-semibold leading-none',
         auto: 'text-[13px]',
       },
     },

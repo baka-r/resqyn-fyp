@@ -2,13 +2,13 @@ import * as React from 'react';
 import { cn } from '@/lib/cn';
 
 const fieldClasses =
-  'w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-ink-secondary/80 aria-[invalid=true]:border-danger disabled:bg-subtle disabled:text-ink-secondary';
+  'w-full rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-secondary/80 aria-[invalid=true]:border-danger disabled:bg-subtle disabled:text-ink-secondary';
 
 export const Input = React.forwardRef<
   HTMLInputElement,
   React.InputHTMLAttributes<HTMLInputElement>
 >(({ className, type = 'text', ...props }, ref) => (
-  <input ref={ref} type={type} className={cn(fieldClasses, 'h-9', className)} {...props} />
+  <input ref={ref} type={type} className={cn(fieldClasses, 'h-11', className)} {...props} />
 ));
 Input.displayName = 'Input';
 

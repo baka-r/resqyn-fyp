@@ -1,31 +1,42 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Card } from './card';
-import { Sparkline } from './sparkline';
 
+/** One number with its label: icon tile, label and caption on top, the value below. */
 export function StatCard({
   label,
   value,
   caption,
-  trend,
+  icon,
   className,
 }: {
   label: string;
   value: ReactNode;
-  caption: string;
-  trend?: number[] | undefined;
+  caption?: string;
+  icon?: ReactNode;
   className?: string;
 }) {
   return (
-    <Card className={cn('flex flex-col px-4 pb-4 pt-[15px]', className)}>
-      <div className="text-[13px] leading-5 text-ink-secondary">{label}</div>
-      <div className="mt-1 text-[28px] font-semibold leading-[34px] text-ink">{value}</div>
-      <div className="mt-[7px] text-[13px] leading-5 text-ink-secondary">{caption}</div>
-      {trend ? (
-        <div className="mt-[6px]">
-          <Sparkline values={trend} label={`${label} trend`} />
+    <Card className={cn('flex min-w-0 flex-col gap-3 p-4 md:p-5', className)}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        {icon ? (
+          <span
+            aria-hidden="true"
+            className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-brand"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <div className="min-w-0">
+          <p className="text-[13.5px] font-semibold leading-5 text-ink">{label}</p>
+          {caption ? (
+            <p className="text-[12px] leading-4 text-ink-secondary max-md:hidden">{caption}</p>
+          ) : null}
         </div>
-      ) : null}
+      </div>
+      <p className="break-words text-[24px] font-semibold leading-8 text-ink md:text-[30px] md:leading-9">
+        {value}
+      </p>
     </Card>
   );
 }

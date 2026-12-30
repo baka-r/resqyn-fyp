@@ -6,27 +6,37 @@
  * variable such as color/bg/surface is var(--color-bg-surface) here.
  */
 :root {
-  --color-bg-canvas: #e4e4e8;
+  --color-bg-canvas: #f3f0ea;
   --color-bg-surface: #ffffff;
-  --color-bg-subtle: #f7f7f8;
-  --color-bg-muted: #efeff2;
-  --color-border-default: #e6e6ea;
-  --color-border-strong: #d4d4da;
-  --color-text-primary: #0f0f14;
-  --color-text-secondary: #7a7a85;
+  --color-bg-subtle: #f9f7f3;
+  --color-bg-muted: #eae6de;
+  --color-border-default: #e4dfd6;
+  --color-border-strong: #8d8a84;
+  --color-text-primary: #242424;
+  --color-text-secondary: #66635d;
   --color-text-inverse: #ffffff;
-  --color-action-primary-bg: #0f0f14;
+  --color-action-primary-bg: #242424;
   --color-action-primary-text: #ffffff;
-  --color-brand-default: #0b7a70;
-  --color-brand-subtle: #e6f6f4;
-  --color-status-success-bg: #e3f6e8;
-  --color-status-success-fg: #1f9d55;
-  --color-status-info-bg: #e6eeff;
-  --color-status-info-fg: #2f5bea;
-  --color-status-warning-bg: #fff3dc;
-  --color-status-warning-fg: #b7791f;
-  --color-status-danger-bg: #fde8e8;
-  --color-status-danger-fg: #d14343;
+  --color-brand-default: #7a4f3a;
+  --color-brand-subtle: #efe6dd;
+  /* Palette accents: fills and marks only. Too light for text. */
+  --color-accent-clay: #c3a78e;
+  --color-accent-stone: #8d8a84;
+  --color-action-primary-hover: #3a3a3a;
+  /* Dark surfaces: sidebar, phone top bar, highlight card. */
+  --color-nav-bg: #242424;
+  --color-nav-raised: #3a3a37;
+  --color-nav-line: #3a3a37;
+  --color-nav-text: #d6d2ca;
+  --color-nav-muted: #a8a49b;
+  --color-status-success-bg: #e5f0e6;
+  --color-status-success-fg: #1b6b3a;
+  --color-status-info-bg: #e6ecf2;
+  --color-status-info-fg: #2e5583;
+  --color-status-warning-bg: #f8edd5;
+  --color-status-warning-fg: #835400;
+  --color-status-danger-bg: #f8e5e2;
+  --color-status-danger-fg: #a8302c;
 
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -39,8 +49,8 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
   --radius-full: 999px;
 }
 
@@ -57,6 +67,14 @@
   --color-brand-subtle: var(--color-brand-subtle);
   --color-line-strong: var(--color-border-strong);
   --color-action: var(--color-action-primary-bg);
+  --color-action-hover: var(--color-action-primary-hover);
+  --color-clay: var(--color-accent-clay);
+  --color-stone: var(--color-accent-stone);
+  --color-nav: var(--color-nav-bg);
+  --color-nav-raised: var(--color-nav-raised);
+  --color-nav-line: var(--color-nav-line);
+  --color-nav-text: var(--color-nav-text);
+  --color-nav-muted: var(--color-nav-muted);
   --color-success-bg: var(--color-status-success-bg);
   --color-success: var(--color-status-success-fg);
   --color-info-bg: var(--color-status-info-bg);
@@ -75,7 +93,7 @@
 }
 
 body {
-  background: var(--color-bg-surface);
+  background: var(--color-bg-canvas);
   color: var(--color-text-primary);
   font-size: 14px;
   line-height: 22px;
@@ -99,6 +117,11 @@ textarea,
 [role='tab'],
 [role='menuitem'] {
   outline-offset: 2px;
+}
+
+/* A burnt umber ring is too dark to see on the charcoal surfaces. */
+.on-dark :focus-visible {
+  outline-color: var(--color-accent-clay);
 }
 
 /* Honour the visitor's motion preference. */

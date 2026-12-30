@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { loginSchema } from '@resqyn/shared';
 import { Button } from '@/components/ui/button';
+import { CircleAlert } from '@/components/ui/icons';
 import { Field, Input } from '@/components/ui/input';
 import { issuesByField, request, RequestError } from '@/lib/client-api';
 
@@ -66,9 +67,18 @@ export function SignInForm({
       {registered ? (
         <p
           role="status"
-          className="mb-4 rounded-[10px] bg-success-bg px-3 py-2 text-[13px] leading-5 text-success"
+          className="mb-4 rounded-md bg-success-bg px-3 py-2 text-[13.5px] leading-5 text-success"
         >
           Account created. Sign in to continue.
+        </p>
+      ) : null}
+      {formError ? (
+        <p
+          role="alert"
+          className="mb-4 flex items-start gap-2 rounded-md bg-danger-bg px-3 py-2.5 text-[13.5px] leading-5 text-danger"
+        >
+          <CircleAlert aria-hidden="true" className="size-5 shrink-0" />
+          {formError}
         </p>
       ) : null}
       <Field id="email" label="Email" error={errors['email']}>
@@ -82,7 +92,7 @@ export function SignInForm({
           />
         )}
       </Field>
-      <Field id="password" label="Password" error={errors['password']} className="mt-5">
+      <Field id="password" label="Password" error={errors['password']} className="mt-4">
         {(aria) => (
           <Input
             {...aria}
@@ -93,25 +103,21 @@ export function SignInForm({
           />
         )}
       </Field>
-      <div className="mt-[19px] flex items-center justify-between text-[13px] leading-5">
-        <Link href="/forgot-password" className="text-brand hover:underline">
-          Forgot password?
-        </Link>
-        <Link href="/register" className="text-brand hover:underline">
-          Create account
-        </Link>
-      </div>
-      {formError ? (
-        <p
-          role="alert"
-          className="mt-4 rounded-[10px] bg-danger-bg px-3 py-2 text-[13px] leading-5 text-danger"
-        >
-          {formError}
-        </p>
-      ) : null}
-      <Button type="submit" size="lg" className="mt-[19px] w-full" disabled={busy}>
+      <Link
+        href="/forgot-password"
+        className="mt-2 inline-flex min-h-6 items-center self-start text-[13.5px] font-semibold text-brand hover:underline"
+      >
+        Forgot password?
+      </Link>
+      <Button type="submit" size="lg" className="mt-4 w-full" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
       </Button>
+      <p className="mt-4 text-center text-[13.5px] leading-6 text-ink-secondary">
+        New to Resqyn?{' '}
+        <Link href="/register" className="font-semibold text-brand underline">
+          Create account
+        </Link>
+      </p>
     </form>
   );
 }

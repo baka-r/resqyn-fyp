@@ -22,7 +22,7 @@ export function Th({ className, ...props }: React.ThHTMLAttributes<HTMLTableCell
     <th
       scope="col"
       className={cn(
-        'h-10 bg-subtle px-4 text-left text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-ink-secondary',
+        'h-11 bg-subtle px-3 lg:first:pl-5 text-left text-[12px] font-semibold uppercase leading-4 tracking-[0.06em] text-ink-secondary',
         className,
       )}
       {...props}
@@ -36,6 +36,9 @@ export function Tr({ className, ...props }: React.HTMLAttributes<HTMLTableRowEle
 
 export function Td({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className={cn('px-4 py-3.5 align-middle text-[13px] leading-5', className)} {...props} />
+    <td
+      className={cn('px-3 py-2.5 align-middle text-[13px] leading-5 lg:first:pl-5', className)}
+      {...props}
+    />
   );
 }

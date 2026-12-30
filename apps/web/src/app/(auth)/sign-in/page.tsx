@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AuthCard } from '@/components/auth/auth-card';
+import { AuthShell } from '@/components/auth/auth-shell';
 import { SignInForm } from '@/components/auth/sign-in-form';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -11,13 +11,13 @@ export default async function SignInPage({
 }) {
   const { next, registered } = await searchParams;
   return (
-    <AuthCard
+    <AuthShell
+      photo="signin"
       title="Sign in"
-      description="Search connected biomedical evidence and keep your own notes."
-      topOffset={121}
-      footnote="Resqyn supports research only. It does not provide diagnosis or treatment advice."
+      description="Search the evidence and keep your own notes."
+      bandHeadline
     >
       <SignInForm next={next} registered={registered === '1'} />
-    </AuthCard>
+    </AuthShell>
   );
 }
