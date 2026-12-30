@@ -1,108 +1,146 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { DashboardSummary } from '@resqyn/shared';
+import type { DashboardSummary, DiseaseSummary } from '@resqyn/shared';
+import { Bars, STATUS_TONES } from '@/components/dashboard/status-bars';
 import { YearBars } from '@/components/dashboard/year-bars';
-import { StatusBars } from '@/components/dashboard/status-bars';
-import { ExportLink } from '@/components/records/export-link';
-import { Page } from '@/components/shell/page';
-import { ScreenHeading } from '@/components/shell/screen-heading';
+import { ExportLink, MobileExportLink } from '@/components/records/export-link';
+import { Page, PageHeader } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
+import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Database } from '@/components/ui/icons';
+import { ChartColumn, FileText, FlaskConical, Layers } from '@/components/ui/icons';
 import { StatCard } from '@/components/ui/stat-card';
 import { api } from '@/lib/api';
 import { formatDate, formatNumber } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
+const EXPORT = '/api/export/dashboard';
+
 export default async function DashboardPage() {
-  const d = await api<DashboardSummary>('/dashboard/summary');
+  const [d, diseases] = await Promise.all([
+    api<DashboardSummary>('/dashboard/summary'),
+    api<DiseaseSummary[]>('/diseases'),
+  ]);
   const studyTotal = d.studyStatuses.reduce((sum, item) => sum + item.count, 0);
   return (
     <>
-      <TopBar title="Dashboard" actions={<ExportLink href={'/api/export/dashboard'} />} />
-      <Page className="pt-[24px]">
-        <ScreenHeading
+      <TopBar title="Dashboard" mobileAction={<MobileExportLink href={EXPORT} />} />
+      <Page>
+        <PageHeader
           title="Dataset overview"
-          description="Dataset activity from validated, published imports • counts, not outcomes"
+          description={
+            <>
+              <span className="max-md:hidden">Counts from validated, published imports. </span>
+              Counts, not outcomes.
+            </>
+          }
+          actions={
+            <div className="hidden md:block">
+              <ExportLink href={EXPORT} />
+            </div>
+          }
         />
-        <div className="mt-[18px] grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:mt-5 md:gap-4 xl:grid-cols-4">
           <StatCard
+            icon={<FileText className="size-5" />}
             label="Publications"
             value={formatNumber(d.publications)}
-            caption="Published publication records"
-            trend={d.publicationTrend}
+            caption="Published records"
           />
           <StatCard
+            icon={<FlaskConical className="size-5" />}
             label="Clinical studies"
             value={formatNumber(d.studies)}
-            caption="Published registered studies"
-            trend={d.studyTrend}
+            caption="Registered studies"
           />
           <StatCard
-            label="Latest publication year"
+            className="max-md:hidden"
+            icon={<ChartColumn className="size-5" />}
+            label="Latest year"
             value={d.latestPublicationYear ?? 'n/a'}
-            caption="From publication source dates"
-            trend={d.publicationTrend}
+            caption="From source dates"
           />
           <StatCard
-            label="Dataset version"
+            className="max-md:hidden"
+            icon={<Layers className="size-5" />}
+            label="Dataset"
             value={d.datasetVersion ?? 'n/a'}
             caption={
               d.datasetPublishedAt
-                ? `Validated import, ${formatDate(d.datasetPublishedAt)}`
+                ? `Validated ${formatDate(d.datasetPublishedAt)}`
                 : 'No validated import yet'
             }
-            trend={d.publicationTrend}
           />
         </div>
-        <div className="mt-4 grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_444px]">
-          <Card className="px-6 pb-5 pt-6">
-            <div className="flex items-start justify-between">
-              <h2 className="text-[18px] font-semibold leading-6 text-ink">Publications by year</h2>
-              <Link
-                href="/publications"
-                className="mr-3 text-[13px] font-medium leading-5 text-ink hover:underline"
-              >
-                View records
-              </Link>
-            </div>
-            <p className="mt-3 text-[12.5px] leading-5 text-ink-secondary">
-              Record counts, grouped by publication year
-            </p>
-            <div className="mt-[26px]">
-              {d.publicationsByYear.length > 0 ? (
-                <YearBars data={d.publicationsByYear} />
-              ) : (
-                <p role="status" className="py-16 text-center text-[13px] text-ink-secondary">
-                  No published publications yet. Run an import and approve its disease links.
+        <div className="mt-3 grid grid-cols-1 items-start gap-3 md:mt-4 md:gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="flex min-w-0 flex-col gap-3 max-md:contents md:gap-4">
+            <Card className="p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[16px] font-semibold leading-6 text-ink">
+                  Publications by year
+                </h2>
+                <Link
+                  href="/publications"
+                  className={buttonVariants({ variant: 'link', size: 'sm' })}
+                >
+                  View records
+                </Link>
+              </div>
+              <div className="mt-3">
+                {d.publicationsByYear.length > 0 ? (
+                  <YearBars data={d.publicationsByYear} />
+                ) : (
+                  <p role="status" className="py-16 text-center text-[13px] text-ink-secondary">
+                    No published publications yet. Run an import and approve its disease links.
+                  </p>
+                )}
+              </div>
+              <p className="mt-3 text-[12px] leading-5 text-ink-secondary">
+                {formatNumber(d.publications)} publications in total
+              </p>
+            </Card>
+            {diseases.length > 0 ? (
+              <Card className="p-5 max-md:order-last">
+                <h2 className="text-[16px] font-semibold leading-6 text-ink">Records by topic</h2>
+                <p className="mb-4 mt-1 text-[12px] leading-5 text-ink-secondary">
+                  Publications linked to each pilot topic
                 </p>
-              )}
-            </div>
-            <p className="mt-[14px] text-[12.5px] leading-5 text-ink-secondary">
-              {formatNumber(d.publications)} publications in total
-            </p>
-          </Card>
-          <Card className="px-6 pb-6 pt-6">
-            <h2 className="text-[18px] font-semibold leading-6 text-ink">Study status</h2>
-            <p className="mb-[22px] mt-4 text-[12.5px] leading-5 text-ink-secondary">
-              {formatNumber(studyTotal)} studies &bull; counts, not outcomes
+                <Bars
+                  inline
+                  items={diseases.map((disease, index) => ({
+                    key: disease.id,
+                    label: disease.name,
+                    count: disease.publicationCount,
+                    tone: index % 2 === 0 ? 'bg-brand' : 'bg-clay',
+                  }))}
+                />
+              </Card>
+            ) : null}
+          </div>
+          <Card className="p-5">
+            <h2 className="text-[16px] font-semibold leading-6 text-ink">Study status</h2>
+            <p className="mb-4 mt-1 text-[12px] leading-5 text-ink-secondary">
+              {formatNumber(studyTotal)} studies. Counts, not outcomes.
             </p>
             {d.studyStatuses.length > 0 ? (
-              <StatusBars items={d.studyStatuses} />
+              <Bars
+                items={d.studyStatuses.map((item) => ({
+                  key: item.code,
+                  label: item.label,
+                  count: item.count,
+                  tone: STATUS_TONES[item.code] ?? 'bg-ink-secondary',
+                }))}
+              />
             ) : (
               <p role="status" className="text-[13px] text-ink-secondary">
                 No published studies yet.
               </p>
             )}
-            <p className="mt-6 text-[12.5px] leading-5 text-ink-secondary">
+            <p className="mt-4 text-[12px] leading-5 text-ink-secondary">
               Unknown includes records without a reported status.
             </p>
           </Card>
-        </div>
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-line bg-subtle px-5 py-[18px] text-[15px] leading-5 text-ink">
-          <Database aria-hidden="true" className="size-6" strokeWidth={1.6} />
-          <p>Counts describe dataset activity, not treatment effectiveness.</p>
         </div>
       </Page>
     </>

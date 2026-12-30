@@ -1,12 +1,21 @@
 import type { DiseaseCoverage } from '@resqyn/shared';
+import { factTable } from '@/components/records/card-table';
 import { StatusNote } from '@/components/shell/status-note';
+import { Badge } from '@/components/ui/badge';
 import { Table, TableShell, Td, Th, Tr } from '@/components/ui/table';
+import { cn } from '@/lib/cn';
 import { formatDate, formatNumber } from '@/lib/format';
 
 const KIND_LABEL = {
   not_reported: 'Not reported by the source',
   not_applicable: 'Not applicable',
   unavailable: 'Unavailable',
+} as const;
+
+const KIND_TONE = {
+  not_reported: 'warning',
+  not_applicable: 'info',
+  unavailable: 'neutral',
 } as const;
 
 const day = (value: string | null) => formatDate(value);
@@ -43,53 +52,69 @@ export function CoveragePanel({ coverage }: { coverage: DiseaseCoverage }) {
         </StatusNote>
       ) : (
         <>
-          <TableShell>
-            <Table className="min-w-[640px]">
+          <TableShell className={factTable.shell}>
+            <Table role="table" className={cn('min-w-[640px]', factTable.table)}>
               <caption className="sr-only">Coverage by source</caption>
-              <thead>
-                <tr>
-                  <Th>Source</Th>
-                  <Th>Publications</Th>
-                  <Th>Studies</Th>
-                  <Th>Retrieved</Th>
-                  <Th>Source last revised</Th>
+              <thead role="rowgroup" className={factTable.head}>
+                <tr role="row">
+                  <Th role="columnheader">Source</Th>
+                  <Th role="columnheader">Publications</Th>
+                  <Th role="columnheader">Studies</Th>
+                  <Th role="columnheader">Retrieved</Th>
+                  <Th role="columnheader">Source last revised</Th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup" className={factTable.body}>
                 {sources.map((source) => (
-                  <Tr key={source.code}>
-                    <Td>{source.name}</Td>
-                    <Td>{formatNumber(source.publications)}</Td>
-                    <Td>{formatNumber(source.studies)}</Td>
-                    <Td>
+                  <Tr key={source.code} role="row" className={factTable.row}>
+                    <Td role="cell" data-label="Source" className={factTable.cell}>
+                      {source.name}
+                    </Td>
+                    <Td role="cell" data-label="Publications" className={factTable.cell}>
+                      {formatNumber(source.publications)}
+                    </Td>
+                    <Td role="cell" data-label="Studies" className={factTable.cell}>
+                      {formatNumber(source.studies)}
+                    </Td>
+                    <Td role="cell" data-label="Retrieved" className={factTable.cell}>
                       {day(source.retrievedFrom) === day(source.retrievedTo)
                         ? day(source.retrievedTo)
                         : `${day(source.retrievedFrom)} to ${day(source.retrievedTo)}`}
                     </Td>
-                    <Td>{day(source.sourceUpdatedTo)}</Td>
+                    <Td role="cell" data-label="Source last revised" className={factTable.cell}>
+                      {day(source.sourceUpdatedTo)}
+                    </Td>
                   </Tr>
                 ))}
               </tbody>
             </Table>
           </TableShell>
-          <TableShell>
-            <Table className="min-w-[520px]">
+          <TableShell className={factTable.shell}>
+            <Table role="table" className={cn('min-w-[520px]', factTable.table)}>
               <caption className="sr-only">Missing and non-applicable fields</caption>
-              <thead>
-                <tr>
-                  <Th>Field</Th>
-                  <Th>Record type</Th>
-                  <Th>Why</Th>
-                  <Th>Records</Th>
+              <thead role="rowgroup" className={factTable.head}>
+                <tr role="row">
+                  <Th role="columnheader">Field</Th>
+                  <Th role="columnheader">Record type</Th>
+                  <Th role="columnheader">Why</Th>
+                  <Th role="columnheader">Records</Th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup" className={factTable.body}>
                 {missing.map((gap) => (
-                  <Tr key={`${gap.recordType}-${gap.key}`}>
-                    <Td>{gap.label}</Td>
-                    <Td>{gap.recordType === 'publication' ? 'Publication' : 'Study'}</Td>
-                    <Td>{KIND_LABEL[gap.kind]}</Td>
-                    <Td>{formatNumber(gap.count)}</Td>
+                  <Tr key={`${gap.recordType}-${gap.key}`} role="row" className={factTable.row}>
+                    <Td role="cell" data-label="Field" className={factTable.cell}>
+                      {gap.label}
+                    </Td>
+                    <Td role="cell" data-label="Record type" className={factTable.cell}>
+                      {gap.recordType === 'publication' ? 'Publication' : 'Study'}
+                    </Td>
+                    <Td role="cell" data-label="Why" className={factTable.cell}>
+                      <Badge tone={KIND_TONE[gap.kind]}>{KIND_LABEL[gap.kind]}</Badge>
+                    </Td>
+                    <Td role="cell" data-label="Records" className={factTable.cell}>
+                      {formatNumber(gap.count)}
+                    </Td>
                   </Tr>
                 ))}
               </tbody>

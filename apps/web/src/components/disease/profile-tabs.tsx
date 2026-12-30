@@ -18,23 +18,23 @@ export function ProfileTabs({
   coverage: ReactNode;
 }) {
   return (
-    <Tabs key={initial} defaultValue={initial} className="mt-[8px]">
-      <TabsList className="gap-[28px] overflow-x-auto px-1">
+    <Tabs key={initial} defaultValue={initial} className="mt-4">
+      <TabsList className="gap-5 md:gap-7">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="publications">Publications</TabsTrigger>
         <TabsTrigger value="studies">Studies</TabsTrigger>
         <TabsTrigger value="coverage">Coverage</TabsTrigger>
       </TabsList>
-      <TabsContent value="overview" className="pt-[17px]">
+      <TabsContent value="overview" className="pt-4">
         {overview}
       </TabsContent>
-      <TabsContent value="publications" className="pt-[17px]">
+      <TabsContent value="publications" className="pt-4">
         {publications}
       </TabsContent>
-      <TabsContent value="studies" className="pt-[17px]">
+      <TabsContent value="studies" className="pt-4">
         {studies}
       </TabsContent>
-      <TabsContent value="coverage" className="pt-[17px]">
+      <TabsContent value="coverage" className="pt-4">
         {coverage}
       </TabsContent>
     </Tabs>

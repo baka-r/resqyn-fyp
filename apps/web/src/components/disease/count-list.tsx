@@ -12,7 +12,7 @@ export function CountList({
   empty: string;
 }) {
   return (
-    <section aria-label={title} className="rounded-xl border border-line p-4">
+    <section aria-label={title} className="rounded-xl border border-line bg-surface p-4">
       <h3 className="text-[14px] font-semibold leading-5 text-ink">{title}</h3>
       {items.length === 0 ? (
         <p className="mt-3 text-[13px] text-ink-secondary">{empty}</p>

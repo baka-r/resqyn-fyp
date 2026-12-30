@@ -1,4 +1,5 @@
 import type { YearCount } from '@resqyn/shared';
+import { formatNumber } from '@/lib/format';
 
 /** Vertical bars drawn with plain elements; each bar carries its value as visible text. */
 export function YearBars({ data }: { data: YearCount[] }) {
@@ -12,7 +13,7 @@ export function YearBars({ data }: { data: YearCount[] }) {
       className="overflow-x-auto"
     >
       <ul
-        className="flex h-[230px] items-end justify-around gap-2 sm:gap-4"
+        className="flex h-[220px] items-end justify-around gap-2 sm:gap-4"
         aria-label="Publications by year"
       >
         {data.map((point) => (
@@ -20,12 +21,12 @@ export function YearBars({ data }: { data: YearCount[] }) {
             key={point.year}
             className="flex min-w-[34px] flex-1 flex-col items-center justify-end"
           >
-            <span className="mb-1 text-[12.5px] leading-4 text-ink">{point.count}</span>
+            <span className="mb-1 text-[12px] leading-4 text-ink">{formatNumber(point.count)}</span>
             <div
-              className="w-20 max-w-full rounded-t-[6px] rounded-b-[4px] bg-brand"
+              className="w-14 max-w-full rounded-t-[6px] rounded-b-[4px] bg-brand"
               style={{ height: `${Math.max(4, Math.round((point.count / max) * 176))}px` }}
             />
-            <span className="mt-1.5 text-[12.5px] leading-4 text-ink-secondary">{point.year}</span>
+            <span className="mt-1.5 text-[12px] leading-4 text-ink-secondary">{point.year}</span>
           </li>
         ))}
       </ul>

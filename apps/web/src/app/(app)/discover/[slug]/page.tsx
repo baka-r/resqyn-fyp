@@ -7,14 +7,15 @@ import { CoveragePanel } from '@/components/disease/coverage-panel';
 import { RecentStudies } from '@/components/disease/recent-studies';
 import { ProfileTabs } from '@/components/disease/profile-tabs';
 import { RecentPublications } from '@/components/disease/recent-publications';
-import { Page, PageTitle } from '@/components/shell/page';
+import { Page, PageHeader } from '@/components/shell/page';
 import { StatusNote } from '@/components/shell/status-note';
 import { TopBar } from '@/components/shell/top-bar';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+import { ChartColumn, FileText, FlaskConical, Layers, Sparkle } from '@/components/ui/icons';
 import { StatCard } from '@/components/ui/stat-card';
-import { api, ApiError, query } from '@/lib/api';
 import { cn } from '@/lib/cn';
+import { api, ApiError, query } from '@/lib/api';
 import { formatDate, formatNumber } from '@/lib/format';
 import { single, type SearchParams } from '@/lib/research';
 
@@ -84,10 +85,7 @@ export default async function DiseaseProfilePage({
   );
 
   const viewAll = (href: string, label: string) => (
-    <Link
-      href={href}
-      className={cn(buttonVariants({ variant: 'ghost', size: 'md' }), 'h-[30px] px-3')}
-    >
+    <Link href={href} className={buttonVariants({ variant: 'link', size: 'sm' })}>
       {label}
     </Link>
   );
@@ -151,7 +149,7 @@ export default async function DiseaseProfilePage({
           empty="No studies are linked to this topic yet."
         />
       </div>
-      <p className="text-[12.5px] leading-[18px] text-ink-secondary">
+      <p className="text-[12px] leading-[18px] text-ink-secondary">
         Counts describe registrations, not outcomes.
       </p>
     </div>
@@ -167,7 +165,7 @@ export default async function DiseaseProfilePage({
           page to try again.
         </StatusNote>
       )}
-      <section aria-label="Identifiers" className="rounded-xl border border-line p-4">
+      <section aria-label="Identifiers" className="rounded-xl border border-line bg-surface p-4">
         <h3 className="text-[14px] font-semibold leading-5 text-ink">Reference identifiers</h3>
         {d.identifiers.length > 0 ? (
           <ul className="mt-3 flex flex-col gap-2 text-[13px] leading-5">
@@ -185,64 +183,60 @@ export default async function DiseaseProfilePage({
     </div>
   );
 
+  const ask = (
+    <Link
+      href={`/ask?disease=${encodeURIComponent(d.slug)}`}
+      className={cn(buttonVariants(), 'max-md:w-full')}
+    >
+      <Sparkle aria-hidden="true" className="size-4" />
+      Ask about this topic
+    </Link>
+  );
+
   return (
     <>
-      <TopBar
-        title={d.name}
-        parent={{ label: 'Discover', href: '/discover' }}
-        actions={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled
-              title="Saving topics is not part of the first release"
-            >
-              Save topic
-            </Button>
-            <Link
-              href={`/ask?disease=${encodeURIComponent(d.slug)}`}
-              className={buttonVariants({ size: 'sm' })}
-            >
-              Ask Resqyn
-            </Link>
-          </>
-        }
-      />
+      <TopBar title={d.name} parent={{ label: 'Discover', href: '/discover' }} back="/discover" />
       <Page>
-        <PageTitle
+        <PageHeader
           title={d.name}
           badge={d.inPilot ? <Badge tone="success">In pilot</Badge> : undefined}
           description={<span className="text-[13px] leading-5">{meta.join(' \u00b7 ')}</span>}
+          actions={<div className="max-md:w-full max-md:[&>a]:w-full">{ask}</div>}
         />
-        <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            label="Publications"
-            value={formatNumber(d.publicationCount)}
-            caption="Published records linked to this topic"
-            trend={d.publicationsByYear.map((p) => p.count)}
-          />
-          <StatCard
-            label="Clinical studies"
-            value={formatNumber(d.studyCount)}
-            caption="Registered studies linked to this topic"
-            trend={d.studiesByYear.map((p) => p.count)}
-          />
-          <StatCard
-            label="Latest publication year"
-            value={d.latestPublicationYear ?? 'Not reported'}
-            caption="From source dates in the dataset"
-          />
-          <StatCard
-            label="Dataset version"
-            value={d.datasetVersion ?? 'n/a'}
-            caption={
-              d.datasetPublishedAt
-                ? `Validated import, ${formatDate(d.datasetPublishedAt)}`
-                : 'No validated import yet'
-            }
-          />
-        </div>
+        {tab === 'coverage' ? null : (
+          <div className="mt-4 grid grid-cols-2 items-stretch gap-3 md:gap-4 xl:grid-cols-4">
+            <StatCard
+              icon={<FileText className="size-5" />}
+              label="Publications"
+              value={formatNumber(d.publicationCount)}
+              caption="Published records"
+            />
+            <StatCard
+              icon={<FlaskConical className="size-5" />}
+              label="Clinical studies"
+              value={formatNumber(d.studyCount)}
+              caption="Registered studies"
+            />
+            <StatCard
+              className="max-md:hidden"
+              icon={<ChartColumn className="size-5" />}
+              label="Latest year"
+              value={d.latestPublicationYear ?? 'Not reported'}
+              caption="From source dates"
+            />
+            <StatCard
+              className="max-md:hidden"
+              icon={<Layers className="size-5" />}
+              label="Dataset"
+              value={d.datasetVersion ?? 'n/a'}
+              caption={
+                d.datasetPublishedAt
+                  ? `Validated ${formatDate(d.datasetPublishedAt)}`
+                  : 'No validated import yet'
+              }
+            />
+          </div>
+        )}
         <ProfileTabs
           initial={tab}
           overview={publicationsSection('Recent publications')}

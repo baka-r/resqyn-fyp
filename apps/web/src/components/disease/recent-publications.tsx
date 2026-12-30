@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Popover } from 'radix-ui';
 import type { PublicationDetail, PublicationSummary } from '@resqyn/shared';
 import { TextLevelBadge, textLevelLabel } from '@/components/records/badges';
+import { cardTable } from '@/components/records/card-table';
 import { IdentifierChip } from '@/components/records/identifier-chip';
 import { buttonVariants } from '@/components/ui/button';
 import { Table, TableShell, Td, Th, Tr } from '@/components/ui/table';
@@ -37,18 +38,26 @@ export function RecentPublications({
   }
 
   return (
-    <TableShell>
-      <Table className="min-w-[760px]">
-        <thead>
-          <tr>
-            <Th className="w-[639px]">Title</Th>
-            <Th className="w-[70px]">Year</Th>
-            <Th className="w-[150px]">Identifier</Th>
-            <Th className="w-[130px]">Source</Th>
-            <Th>Text level</Th>
+    <TableShell className={cardTable.shell}>
+      <Table role="table" className={cn('min-w-[760px] max-lg:min-w-0', cardTable.table)}>
+        <thead role="rowgroup" className={cardTable.head}>
+          <tr role="row">
+            <Th role="columnheader">Title</Th>
+            <Th role="columnheader" className="w-[70px]">
+              Year
+            </Th>
+            <Th role="columnheader" className="w-[150px]">
+              Identifier
+            </Th>
+            <Th role="columnheader" className="w-[130px]">
+              Source
+            </Th>
+            <Th role="columnheader" className="w-[112px] whitespace-nowrap">
+              Text level
+            </Th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup" className={cardTable.body}>
           {items.map((publication) => {
             const detail = details[publication.id];
             return (
@@ -58,25 +67,44 @@ export function RecentPublications({
                 onOpenChange={(next) => setOpenId(next ? publication.id : null)}
               >
                 <Popover.Anchor asChild>
-                  <Tr>
-                    <Td className="py-[14px]">
+                  <Tr role="row" className={cardTable.row}>
+                    <Td
+                      role="cell"
+                      className={cn(
+                        cardTable.cell,
+                        'max-lg:order-1 max-lg:col-span-2 max-lg:text-[14px] max-lg:font-semibold',
+                      )}
+                    >
                       <button
                         type="button"
                         onClick={() => open(publication.id)}
                         aria-haspopup="dialog"
-                        className="text-left hover:underline"
+                        className={cn('text-left font-medium hover:underline', cardTable.stretched)}
                       >
                         {publication.title}
                       </button>
                     </Td>
-                    <Td>{publication.year ?? 'Not reported'}</Td>
-                    <Td>
+                    <Td role="cell" className={cn(cardTable.cell, 'max-lg:hidden')}>
+                      {publication.year ?? 'Not reported'}
+                    </Td>
+                    <Td
+                      role="cell"
+                      className={cn(cardTable.cell, 'max-lg:order-2 max-lg:text-[12px]')}
+                    >
                       {publication.identifier
                         ? `${publication.identifier.label} ${publication.identifier.value}`
                         : 'Not reported'}
+                      {publication.year ? (
+                        <span className="lg:hidden"> · {publication.year}</span>
+                      ) : null}
                     </Td>
-                    <Td>{publication.source}</Td>
-                    <Td>
+                    <Td role="cell" className={cn(cardTable.cell, 'max-lg:hidden')}>
+                      {publication.source}
+                    </Td>
+                    <Td
+                      role="cell"
+                      className={cn(cardTable.cell, 'max-lg:order-3 max-lg:justify-self-end')}
+                    >
                       <TextLevelBadge level={publication.textLevel} />
                     </Td>
                   </Tr>

@@ -14,7 +14,7 @@ export function IdentifierChip({
   className?: string;
 }) {
   const classes = cn(
-    'inline-flex max-w-full items-center gap-1.5 rounded-md bg-muted px-2.5 py-[5px] text-[12.5px] font-medium leading-4 text-ink',
+    'inline-flex max-w-full items-center gap-1.5 rounded-md bg-muted px-2.5 py-[5px] text-[12.5px] min-h-7 font-medium leading-4 text-ink',
     className,
   );
   const text = <span className="truncate">{label ? `${label} ${value}` : value}</span>;
