@@ -17,7 +17,7 @@ export function StatusNote({
     <div
       role="status"
       className={cn(
-        'rounded-xl border border-line p-4 text-[13px] leading-5',
+        'rounded-xl border border-line p-4 text-[13.5px] leading-5',
         tone === 'neutral' && 'bg-subtle text-ink-secondary',
         tone === 'info' && 'bg-info-bg text-info',
         tone === 'warning' && 'bg-warning-bg text-ink',

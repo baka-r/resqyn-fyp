@@ -4,13 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { DropdownMenu } from 'radix-ui';
-import { ChevronDown } from '@/components/ui/icons';
-import { Logo } from './logo';
+import { ChevronDown, LogOut, User } from '@/components/ui/icons';
 import { initials } from '@/lib/format';
 import { request } from '@/lib/client-api';
+import { cn } from '@/lib/cn';
 
 const menuItem =
-  'flex w-full cursor-default select-none items-center rounded-md px-2.5 py-2 text-left text-[13px] leading-4 text-ink outline-none data-[highlighted]:bg-muted';
+  'flex min-h-10 w-full cursor-default select-none items-center gap-2.5 rounded-md px-3 text-left text-[13.5px] outline-none data-[highlighted]:bg-muted';
 
 function useSignOut() {
   const router = useRouter();
@@ -27,71 +27,68 @@ function useSignOut() {
   return { signOut, busy };
 }
 
-function MenuContent({ onSignOut, busy }: { onSignOut: () => void; busy: boolean }) {
-  return (
-    <DropdownMenu.Portal>
-      <DropdownMenu.Content
-        align="start"
-        sideOffset={6}
-        className="z-50 min-w-[200px] rounded-lg border border-line bg-surface p-1 shadow-[0_8px_24px_rgba(15,15,20,0.12)]"
-      >
-        <DropdownMenu.Item asChild className={menuItem}>
-          <Link href="/account">Account settings</Link>
-        </DropdownMenu.Item>
-        <DropdownMenu.Separator className="my-1 h-px bg-line" />
-        <DropdownMenu.Item className={menuItem} disabled={busy} onSelect={onSignOut}>
-          Sign out
-        </DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Portal>
-  );
-}
-
-/** The "Resqyn" header of the sidebar: opens the account menu. */
-export function BrandMenu() {
-  const { signOut, busy } = useSignOut();
-  return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="flex items-center gap-2 rounded-md px-1 py-1 data-[state=open]:bg-muted">
-        <Logo size="sm" />
-        <span className="sr-only">open account menu</span>
-        <ChevronDown aria-hidden="true" className="size-4 text-ink" strokeWidth={2} />
-      </DropdownMenu.Trigger>
-      <MenuContent onSignOut={() => void signOut()} busy={busy} />
-    </DropdownMenu.Root>
-  );
-}
-
-/** Avatar, name and role at the bottom of the sidebar. */
-export function UserFooter({
-  name,
-  email,
-  role,
-}: {
-  name: string | null;
+export interface NavUser {
+  displayName: string | null;
   email: string;
-  role: string;
-}) {
+  isAdmin: boolean;
+}
+
+/** The person at the bottom of the navigation; opens account settings and sign out. */
+export function UserMenu({ user, compact = false }: { user: NavUser; compact?: boolean }) {
   const { signOut, busy } = useSignOut();
-  const label = name ?? email;
+  const name = user.displayName ?? user.email;
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="flex w-full items-center gap-[9px] rounded-lg px-[7px] py-2 text-left data-[state=open]:bg-muted">
-        <span
-          aria-hidden="true"
-          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-[12px] font-medium text-brand"
-        >
-          {initials(name ?? email)}
+      <DropdownMenu.Trigger
+        className={cn(
+          'flex items-center gap-3 rounded-md text-left hover:bg-white/5 data-[state=open]:bg-nav-raised',
+          compact ? 'size-11 justify-center' : 'w-full px-2 py-2',
+        )}
+      >
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-clay text-[13px] font-semibold text-ink">
+          {initials(name)}
         </span>
-        <span className="min-w-0">
-          <span className="block truncate text-[13px] font-semibold leading-[17px] text-ink">
-            {label}
-          </span>
-          <span className="block text-[13px] leading-[17px] text-ink-secondary">{role}</span>
-        </span>
-        <span className="sr-only">Account menu</span>
+        {compact ? null : (
+          <>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[13.5px] font-semibold leading-5 text-white">
+                {name}
+              </span>
+              <span className="block text-[12px] leading-4 text-nav-muted">
+                {user.isAdmin ? 'Administrator' : 'Researcher'}
+              </span>
+            </span>
+            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-nav-muted" />
+          </>
+        )}
+        {/* After the visible text, so the name starts with what is on screen. */}
+        <span className="sr-only">Open account menu</span>
       </DropdownMenu.Trigger>
-      <MenuContent onSignOut={() => void signOut()} busy={busy} />
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          side={compact ? 'right' : 'top'}
+          align={compact ? 'end' : 'start'}
+          sideOffset={8}
+          collisionPadding={8}
+          className="z-[60] min-w-[220px] rounded-xl border border-line bg-surface p-1.5 text-ink shadow-[0_12px_32px_rgba(15,15,20,0.18)]"
+        >
+          <DropdownMenu.Item asChild className={menuItem}>
+            <Link href="/account">
+              <User aria-hidden="true" className="size-4" />
+              Account settings
+            </Link>
+          </DropdownMenu.Item>
+          <DropdownMenu.Separator className="my-1 h-px bg-line" />
+          <DropdownMenu.Item
+            className={cn(menuItem, 'text-danger')}
+            disabled={busy}
+            onSelect={() => void signOut()}
+          >
+            <LogOut aria-hidden="true" className="size-4" />
+            Sign out
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
     </DropdownMenu.Root>
   );
 }

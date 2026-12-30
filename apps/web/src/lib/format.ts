@@ -10,6 +10,29 @@ export function formatDate(value: string | null | undefined): string {
   return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
+const LONG_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+/** "27 December 2026", for running text (UTC). */
+export function formatLongDate(value: string | null | undefined): string {
+  if (!value) return 'Not reported';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Not reported';
+  return `${date.getUTCDate()} ${LONG_MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
 /** "15 Nov 2026, 09:00" in UTC. */
 export function formatDateTime(value: string | null | undefined): string {
   if (!value) return 'Not reported';
