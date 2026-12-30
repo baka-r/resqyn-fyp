@@ -32,9 +32,9 @@ export function DeleteAccount() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="danger"
         size="md"
-        className="mt-4 text-[12px]"
+        className="mt-4 w-full md:w-auto"
         onClick={() => {
           setError(null);
           setOpen(true);

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { NewConversationButton } from '@/components/ask/composer';
 import { SampleConversation } from '@/components/ask/sample-conversation';
-import { Page } from '@/components/shell/page';
-import { ScreenHeading } from '@/components/shell/screen-heading';
+import { Page, PageHeader } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
 import { Badge } from '@/components/ui/badge';
 
@@ -11,12 +10,22 @@ export const metadata: Metadata = { title: 'Ask Resqyn' };
 export default function AskPage() {
   return (
     <>
-      <TopBar title="Ask Resqyn" actions={<NewConversationButton />} />
+      <TopBar title="Ask Resqyn" mobileAction={<NewConversationButton icon />} />
       <Page>
-        <ScreenHeading
+        <PageHeader
           title="Ask Resqyn"
-          badge={<Badge>Sample conversation</Badge>}
-          description="Explore the records behind each response. Research information only."
+          badge={<Badge tone="warning">Sample conversation</Badge>}
+          mobileHeading={false}
+          description={
+            <span className="max-md:hidden">
+              Explore the records behind each response. Research information only.
+            </span>
+          }
+          actions={
+            <div className="hidden md:block">
+              <NewConversationButton />
+            </div>
+          }
         />
         <SampleConversation />
       </Page>

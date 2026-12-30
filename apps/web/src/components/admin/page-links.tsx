@@ -35,8 +35,8 @@ export function PageLinks({
     </Link>
   );
   return (
-    <nav aria-label={label} className="mt-3 flex items-center justify-end gap-2">
-      <span className="mr-2 text-[12px] text-ink-secondary">
+    <nav aria-label={label} className="mt-3 flex items-center gap-2">
+      <span className="mr-auto text-[13px] text-ink-secondary">
         Page {page} of {pages}
       </span>
       {link('Previous', Math.min(page - 1, pages), page > 1)}

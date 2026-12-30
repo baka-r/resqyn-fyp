@@ -1,16 +1,20 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import type { DatasetPreview, DatasetVersionSummary, Page as Paged } from '@resqyn/shared';
 import { AccessDenied } from '@/components/admin/access-denied';
 import { PageLinks } from '@/components/admin/page-links';
+import { factTable } from '@/components/records/card-table';
 import { PublishDataset } from '@/components/admin/publish-dataset';
-import { Page } from '@/components/shell/page';
-import { ScreenHeading } from '@/components/shell/screen-heading';
+import { Page, PageHeader } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { CircleAlert, Layers, Shield } from '@/components/ui/icons';
+import { StatCard } from '@/components/ui/stat-card';
 import { Table, TableShell, Td, Th, Tr } from '@/components/ui/table';
 import { api, getCurrentUser, query } from '@/lib/api';
-import { formatDateTime, formatNumber } from '@/lib/format';
+import { cn } from '@/lib/cn';
+import { formatDate, formatDateTime, formatNumber } from '@/lib/format';
 import { single, type SearchParams } from '@/lib/research';
 
 export const metadata: Metadata = { title: 'Datasets' };
@@ -28,9 +32,9 @@ export default async function DatasetsPage({
   if (!user.roles.includes('admin')) {
     return (
       <>
-        <TopBar title="Datasets" parent={{ label: 'Admin' }} />
+        <TopBar title="Datasets" parent={{ label: 'Admin' }} back="/overview" />
         <Page>
-          <ScreenHeading title="Datasets" />
+          <PageHeader title="Datasets" />
           <AccessDenied />
         </Page>
       </>
@@ -46,82 +50,119 @@ export default async function DatasetsPage({
     ['Disease links', preview.links],
   ] as const;
 
+  const th = (labels: string[]) => (
+    <thead role="rowgroup" className={factTable.head}>
+      <tr role="row">
+        {labels.map((label) => (
+          <Th key={label} role="columnheader">
+            {label}
+          </Th>
+        ))}
+      </tr>
+    </thead>
+  );
+  const cell = (label: string, value: ReactNode, className?: string) => (
+    <Td role="cell" data-label={label} className={cn(factTable.cell, className)}>
+      {value}
+    </Td>
+  );
+
   return (
     <>
-      <TopBar title="Datasets" parent={{ label: 'Admin' }} />
+      <TopBar title="Datasets" parent={{ label: 'Admin' }} back="/overview" />
       <Page>
-        <ScreenHeading
+        <PageHeader
           title="Datasets"
-          description="Researchers see only the current published version. Imports and link decisions change nothing for them until you publish."
-          trailing={<PublishDataset preview={preview} />}
+          mobileHeading={false}
+          description={
+            <span className="max-md:hidden">
+              Researchers see only the published version. Imports and decisions change nothing until
+              you publish.
+            </span>
+          }
+          actions={<PublishDataset preview={preview} />}
         />
-        <h2 className="mt-6 text-[15px] font-semibold leading-5 text-ink">
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          <StatCard
+            icon={<Layers className="size-5" />}
+            label="Current version"
+            value={preview.current?.label ?? 'None yet'}
+            caption={
+              preview.current
+                ? `Published ${formatDate(preview.current.publishedAt)}`
+                : 'Nothing published'
+            }
+          />
+          <StatCard
+            icon={<Shield className="size-5" />}
+            label="Links waiting"
+            value={formatNumber(preview.pendingLinks)}
+            caption="Left out until reviewed"
+          />
+          <StatCard
+            className="max-md:hidden"
+            icon={<CircleAlert className="size-5" />}
+            label="Rejected records"
+            value={formatNumber(preview.rejectedRecords)}
+            caption="Left out of every version"
+          />
+        </div>
+        <h2 className="mt-6 text-[16px] font-semibold leading-6 text-ink">
           {preview.current
             ? `Changes since ${preview.current.label}`
             : 'Ready for the first version'}
         </h2>
-        <TableShell className="mt-3">
-          <Table className="min-w-[520px]">
-            <thead>
-              <tr>
-                <Th>Content</Th>
-                <Th>Eligible now</Th>
-                <Th>Added</Th>
-                <Th>Changed</Th>
-                <Th>Removed</Th>
-              </tr>
-            </thead>
-            <tbody>
+        <TableShell className={cn('mt-3', factTable.shell)}>
+          <Table role="table" className={cn('min-w-[520px]', factTable.table)}>
+            {th(['Content', 'Eligible now', 'Added', 'Changed', 'Removed'])}
+            <tbody role="rowgroup" className={factTable.body}>
               {changes.map(([label, change]) => (
-                <Tr key={label}>
-                  <Td>{label}</Td>
-                  <Td>{formatNumber(change.eligible)}</Td>
-                  <Td>{formatNumber(change.added)}</Td>
-                  <Td>{formatNumber(change.changed)}</Td>
-                  <Td>{formatNumber(change.removed)}</Td>
+                <Tr key={label} role="row" className={factTable.row}>
+                  {cell('Content', label, 'font-semibold')}
+                  {cell('Eligible now', formatNumber(change.eligible))}
+                  {cell('Added', formatNumber(change.added))}
+                  {cell('Changed', formatNumber(change.changed))}
+                  {cell('Removed', formatNumber(change.removed))}
                 </Tr>
               ))}
             </tbody>
           </Table>
         </TableShell>
-        <p className="mt-3 text-[12.5px] leading-[18px] text-ink-secondary">
-          Left out: {formatNumber(preview.pendingLinks)} links waiting for review and{' '}
-          {formatNumber(preview.rejectedRecords)} rejected records.
-          {preview.canPublish ? '' : ' There is nothing new to publish.'}
-        </p>
+        {preview.canPublish ? null : (
+          <p className="mt-3 text-[13px] leading-5 text-ink-secondary">
+            There is nothing new to publish.
+          </p>
+        )}
 
-        <h2 className="mt-8 text-[15px] font-semibold leading-5 text-ink">Version history</h2>
+        <h2 className="mt-6 text-[16px] font-semibold leading-6 text-ink">Version history</h2>
         {versions.total === 0 ? (
-          <Card className="mt-3 p-6">
-            <p className="text-[13px] leading-5 text-ink-secondary">No version published yet.</p>
+          <Card className="mt-3 p-5">
+            <p className="text-[13.5px] leading-5 text-ink-secondary">No version published yet.</p>
           </Card>
         ) : (
-          <TableShell className="mt-3">
-            <Table className="min-w-[760px]">
-              <thead>
-                <tr>
-                  <Th>Version</Th>
-                  <Th>Published</Th>
-                  <Th>By</Th>
-                  <Th>Publications</Th>
-                  <Th>Studies</Th>
-                  <Th>Links</Th>
-                  <Th>Note</Th>
-                </tr>
-              </thead>
-              <tbody>
+          <TableShell className={cn('mt-3', factTable.shell)}>
+            <Table role="table" className={cn('min-w-[760px]', factTable.table)}>
+              {th(['Version', 'Published', 'By', 'Publications', 'Studies', 'Links', 'Note'])}
+              <tbody role="rowgroup" className={factTable.body}>
                 {versions.items.map((version) => (
-                  <Tr key={version.label}>
-                    <Td className="whitespace-nowrap">
-                      {version.label}{' '}
-                      {version.isCurrent ? <Badge tone="success">Current</Badge> : null}
-                    </Td>
-                    <Td>{formatDateTime(version.publishedAt)}</Td>
-                    <Td>{version.publishedBy ?? 'System upgrade'}</Td>
-                    <Td>{formatNumber(version.publications)}</Td>
-                    <Td>{formatNumber(version.studies)}</Td>
-                    <Td>{formatNumber(version.links)}</Td>
-                    <Td className="max-w-[240px] break-words">{version.note ?? '—'}</Td>
+                  <Tr key={version.label} role="row" className={factTable.row}>
+                    {cell(
+                      'Version',
+                      <span className="whitespace-nowrap font-semibold">
+                        {version.label}{' '}
+                        {version.isCurrent ? <Badge tone="success">Current</Badge> : null}
+                      </span>,
+                    )}
+                    {cell('Published', formatDateTime(version.publishedAt))}
+                    {cell('By', version.publishedBy ?? 'System upgrade')}
+                    {cell('Publications', formatNumber(version.publications))}
+                    {cell('Studies', formatNumber(version.studies))}
+                    {cell('Links', formatNumber(version.links))}
+                    {cell(
+                      'Note',
+                      version.note ?? '—',
+                      'max-w-[240px] break-words max-md:max-w-none',
+                    )}
                   </Tr>
                 ))}
               </tbody>

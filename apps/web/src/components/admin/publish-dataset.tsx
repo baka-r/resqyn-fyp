@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import type { DatasetPreview, DatasetVersionSummary } from '@resqyn/shared';
 import { Modal } from '@/components/shell/modal';
 import { Button } from '@/components/ui/button';
+import { Layers } from '@/components/ui/icons';
 import { Label, Textarea } from '@/components/ui/input';
+import { Toast } from '@/components/ui/toast';
 import { backend, RequestError } from '@/lib/client-api';
 
 /** "Publish": shows what will change, asks for confirmation, then creates the next version. */
@@ -41,9 +43,9 @@ export function PublishDataset({ preview }: { preview: DatasetPreview }) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2 sm:items-end">
+    <>
       <Button
-        size="lg"
+        className="max-md:w-full"
         disabled={!preview.canPublish}
         onClick={() => {
           setError(null);
@@ -51,15 +53,15 @@ export function PublishDataset({ preview }: { preview: DatasetPreview }) {
           setOpen(true);
         }}
       >
+        <Layers aria-hidden="true" className="size-4" />
         Publish new version
       </Button>
-      <div role="status" aria-live="polite">
-        {published ? (
-          <p className="rounded-[10px] bg-success-bg px-3 py-2 text-[13px] leading-5 text-success">
-            Dataset {published} is now published.
-          </p>
-        ) : null}
-      </div>
+      <Toast
+        message={
+          published ? `Dataset ${published} is now published. Researchers see it now.` : null
+        }
+        onDismiss={() => setPublished(null)}
+      />
       <Modal
         open={open}
         onOpenChange={setOpen}
@@ -83,7 +85,7 @@ export function PublishDataset({ preview }: { preview: DatasetPreview }) {
           {error ? (
             <p
               role="alert"
-              className="rounded-[10px] bg-danger-bg px-3 py-2 text-[13px] leading-5 text-danger"
+              className="rounded-md bg-danger-bg px-3 py-2 text-[13px] leading-5 text-danger"
             >
               {error}
             </p>
@@ -98,6 +100,6 @@ export function PublishDataset({ preview }: { preview: DatasetPreview }) {
           </div>
         </form>
       </Modal>
-    </div>
+    </>
   );
 }

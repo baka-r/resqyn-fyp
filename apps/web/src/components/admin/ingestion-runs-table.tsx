@@ -2,10 +2,12 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import type { ImportRunError, ImportRunSummary } from '@resqyn/shared';
+import { cardTable } from '@/components/records/card-table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { CircleAlert } from '@/components/ui/icons';
+import { CircleAlert, Database } from '@/components/ui/icons';
+import { StateCard } from '@/components/ui/state';
 import { Table, TableShell, Td, Th, Tr } from '@/components/ui/table';
 import { backend } from '@/lib/client-api';
 import { cn } from '@/lib/cn';
@@ -22,7 +24,8 @@ function StatusBadge({ status }: { status: ImportRunSummary['status'] }) {
   return <Badge tone={meta.tone}>{meta.label}</Badge>;
 }
 
-const detailGrid = 'grid grid-cols-[160px_minmax(0,1fr)] gap-y-[10px] text-[12px] leading-6';
+const detailGrid =
+  'grid grid-cols-[minmax(110px,160px)_minmax(0,1fr)] gap-x-3 gap-y-2 text-[13.5px] leading-5';
 
 /** When the run happened, what it asked the source for and what became of the records. */
 function RunFacts({ run }: { run: ImportRunSummary }) {
@@ -110,16 +113,21 @@ function ErrorList({ run }: { run: ImportRunSummary }) {
         <p className="mt-4 text-[13px] leading-5 text-ink-secondary">No error records.</p>
       ) : (
         <>
-          {current.errors.map((error) => (
-            <dl key={error.id} className={cn('mt-4 border-t border-line pt-4', detailGrid)}>
-              <dt className="text-ink-secondary">Error code</dt>
-              <dd className="text-ink">{error.errorCode}</dd>
-              <dt className="text-ink-secondary">Record reference</dt>
-              <dd className="break-all text-ink">{error.recordRef ?? 'Not reported'}</dd>
-              <dt className="text-ink-secondary">Message</dt>
-              <dd className="text-ink">{error.message}</dd>
-            </dl>
-          ))}
+          <ul className="mt-3 flex flex-col gap-2">
+            {current.errors.map((error) => (
+              <li key={error.id} className="rounded-md border border-line bg-subtle p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge tone="danger" className="break-all">
+                    {error.errorCode}
+                  </Badge>
+                  <span className="break-all text-[12px] text-ink-secondary">
+                    {error.recordRef ?? 'No record reference'}
+                  </span>
+                </div>
+                <p className="mt-2 break-words text-[13px] leading-5 text-ink">{error.message}</p>
+              </li>
+            ))}
+          </ul>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[12px] text-ink-secondary">
               {current.total} {current.total === 1 ? 'error' : 'errors'}
@@ -154,16 +162,31 @@ function ErrorList({ run }: { run: ImportRunSummary }) {
 
 function RunDetails({ run }: { run: ImportRunSummary }) {
   return (
-    <Card className="mt-4 p-6">
+    <Card className="mt-4 p-5">
       <div className="flex flex-wrap items-center gap-3">
-        <CircleAlert aria-hidden="true" className="size-6 text-ink" strokeWidth={1.75} />
-        <h2 className="text-[18px] font-semibold leading-7 text-ink">
+        <span
+          aria-hidden="true"
+          className="flex size-10 items-center justify-center rounded-md bg-brand-subtle text-brand"
+        >
+          <CircleAlert className="size-5" />
+        </span>
+        <h2 className="text-[16px] font-semibold leading-6 text-ink">
           Run details &middot; {run.code}
         </h2>
         <StatusBadge status={run.status} />
       </div>
-      <RunFacts run={run} />
-      <ErrorList run={run} />
+      <div className="grid gap-x-8 xl:grid-cols-2">
+        <RunFacts run={run} />
+        <div className="min-w-0">
+          {run.invalid > 0 ? (
+            <h3 className="mt-4 text-[14px] font-semibold leading-5 text-ink">
+              {formatNumber(run.invalid)} {run.invalid === 1 ? 'record' : 'records'} failed
+              validation
+            </h3>
+          ) : null}
+          <ErrorList run={run} />
+        </div>
+      </div>
     </Card>
   );
 }
@@ -176,74 +199,99 @@ export function IngestionRunsTable({ runs, total }: { runs: ImportRunSummary[]; 
 
   if (runs.length === 0) {
     return (
-      <Card className="mt-6 p-6">
-        <h2 className="text-[18px] font-semibold leading-7 text-ink">No import runs yet</h2>
-        <p className="mt-1 text-[13px] leading-5 text-ink-secondary">
-          Choose Run import to fetch records from Europe PMC or ClinicalTrials.gov.
-        </p>
-      </Card>
+      <StateCard className="mt-4" icon={<Database className="size-6" />} title="No import runs yet">
+        Choose Run import to fetch records from Europe PMC or ClinicalTrials.gov.
+      </StateCard>
     );
   }
 
+  const count = (label: string) =>
+    cn(
+      cardTable.cell,
+      // On cards the three counts share one line: "90 fetched · 90 valid · 0 invalid".
+      "max-lg:order-7 max-lg:font-medium max-lg:after:lowercase max-lg:after:content-['_'_attr(data-label)]",
+      label !== 'Fetched' && "max-lg:before:content-['·_']",
+    );
+
   return (
     <>
-      <TableShell className="mt-4">
-        <Table className="min-w-[900px] table-fixed">
+      <TableShell className={cn('mt-4', cardTable.shell)}>
+        <Table role="table" className={cn('min-w-[760px] max-lg:min-w-0', cardTable.table)}>
           <caption className="sr-only">
             Import runs, newest first. Select a run ID to see its details and validation errors.
           </caption>
-          <colgroup>
-            <col className="w-[164px]" />
-            <col className="w-[226px]" />
-            <col className="w-[238px]" />
-            <col className="w-[122px]" />
-            <col className="w-[122px]" />
-            <col className="w-[122px]" />
-            <col />
-          </colgroup>
-          <thead>
-            <tr>
-              <Th className="h-[47px]">Run ID</Th>
-              <Th className="h-[47px]">Source</Th>
-              <Th className="h-[47px]">Started</Th>
-              <Th className="h-[47px]">Fetched</Th>
-              <Th className="h-[47px]">Valid</Th>
-              <Th className="h-[47px]">Invalid</Th>
-              <Th className="h-[47px]">Status</Th>
+          <thead role="rowgroup" className={cardTable.head}>
+            <tr role="row">
+              {['Run ID', 'Source', 'Started', 'Fetched', 'Valid', 'Invalid', 'Status'].map(
+                (label) => (
+                  <Th key={label} role="columnheader">
+                    {label}
+                  </Th>
+                ),
+              )}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className={cardTable.body}>
             {runs.map((run) => {
               const isSelected = run.id === activeId;
               return (
                 <Tr
                   key={run.id}
-                  aria-selected={isSelected}
+                  role="row"
                   onClick={() => setSelectedId(run.id)}
-                  className={cn('cursor-pointer', isSelected && 'bg-subtle')}
+                  className={cn(
+                    'cursor-pointer',
+                    cardTable.row,
+                    // Two empty full-width items end the first and second line of a card.
+                    "max-lg:flex max-lg:flex-wrap max-lg:gap-x-1 max-lg:gap-y-0.5 max-lg:before:order-3 max-lg:before:basis-full max-lg:before:content-[''] max-lg:after:order-6 max-lg:after:basis-full max-lg:after:content-['']",
+                    isSelected && 'bg-brand-subtle max-lg:border-brand',
+                  )}
                 >
-                  <Td className="py-[17px]">
+                  <Td
+                    role="cell"
+                    className={cn(
+                      cardTable.cell,
+                      cardTable.marker,
+                      isSelected && cardTable.markerOn,
+                      'max-lg:order-1 max-lg:grow',
+                    )}
+                  >
                     <button
                       type="button"
                       aria-pressed={isSelected}
                       aria-label={`Show details of ${run.code}`}
                       onClick={() => setSelectedId(run.id)}
-                      className="rounded text-left text-[12px] text-ink"
+                      className={cn(
+                        'min-h-9 whitespace-nowrap rounded-sm text-left font-semibold text-ink hover:underline',
+                        cardTable.stretched,
+                      )}
                     >
                       {run.code}
                     </button>
                   </Td>
-                  <Td className="py-[17px] text-[12px]">{run.source}</Td>
-                  <Td className="py-[17px] text-[12px] text-ink-secondary">
+                  <Td role="cell" className={cn(cardTable.cell, 'max-lg:order-4')}>
+                    {run.source}
+                  </Td>
+                  <Td
+                    role="cell"
+                    className={cn(
+                      cardTable.cell,
+                      "text-ink-secondary max-lg:order-5 max-lg:before:content-['·_']",
+                    )}
+                  >
                     {formatDateTime(run.startedAt)}
                   </Td>
-                  <Td className="py-[17px] text-[12px]">{formatNumber(run.fetched)}</Td>
-                  <Td className="py-[17px] text-[12px]">{formatNumber(run.valid)}</Td>
-                  <Td className="py-[17px] text-[12px]">{formatNumber(run.invalid)}</Td>
-                  <Td className="py-[17px]">
-                    <div className="flex">
-                      <StatusBadge status={run.status} />
-                    </div>
+                  <Td role="cell" data-label="Fetched" className={count('Fetched')}>
+                    {formatNumber(run.fetched)}
+                  </Td>
+                  <Td role="cell" data-label="Valid" className={count('Valid')}>
+                    {formatNumber(run.valid)}
+                  </Td>
+                  <Td role="cell" data-label="Invalid" className={count('Invalid')}>
+                    {formatNumber(run.invalid)}
+                  </Td>
+                  <Td role="cell" className={cn(cardTable.cell, 'max-lg:order-2')}>
+                    <StatusBadge status={run.status} />
                   </Td>
                 </Tr>
               );
@@ -251,9 +299,9 @@ export function IngestionRunsTable({ runs, total }: { runs: ImportRunSummary[]; 
           </tbody>
         </Table>
       </TableShell>
-      <p className="mt-[15px] text-[12px] leading-[18px] text-ink-secondary">
-        {total} {total === 1 ? 'run' : 'runs'} &bull; Fetched = Valid + Invalid for each completed
-        run
+      <p className="mt-3 text-[12px] leading-[18px] text-ink-secondary">
+        {formatNumber(total)} {total === 1 ? 'run' : 'runs'} · Fetched = Valid + Invalid for each
+        completed run
       </p>
       {selected ? <RunDetails key={selected.id} run={selected} /> : null}
     </>

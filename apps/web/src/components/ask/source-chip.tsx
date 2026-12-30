@@ -17,7 +17,7 @@ export function SourceChip({
       href={kind === 'publication' ? '/publications' : '/studies'}
       aria-label={`${label}, sample ${kind}. Open ${kind === 'publication' ? 'publications' : 'studies'}.`}
       className={cn(
-        'inline-flex h-6 items-center gap-1.5 rounded-md bg-muted px-2 text-[12px] font-medium leading-none text-ink hover:bg-line',
+        'inline-flex min-h-7 items-center gap-1.5 rounded-md bg-muted px-2 text-[12px] font-semibold leading-none text-ink hover:bg-line',
         className,
       )}
     >

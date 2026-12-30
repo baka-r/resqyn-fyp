@@ -4,6 +4,7 @@ import {
   DiseaseSummary,
   Page,
   PublicationSummary,
+  SavedRecord,
   StudySummary,
 } from '@resqyn/shared';
 import { api, ApiError, query } from '@/lib/api';
@@ -77,6 +78,23 @@ export async function GET(request: Request, context: { params: Promise<{ kind: s
       ...d.studyStatuses.map((s) => ['Study status', s.label, s.count]),
     ];
     return csvResponse('dashboard', toCsv(['Measure', 'Group', 'Count'], rows));
+  }
+  if (kind === 'saved') {
+    // The signed-in user's own saved records, with their own notes.
+    const records = await api<SavedRecord[]>('/workspace');
+    return csvResponse(
+      'saved-records',
+      toCsv(
+        ['Type', 'Title', 'Identifier', 'Saved', 'Private note'],
+        records.map((r) => [
+          r.kind === 'publication' ? 'Publication' : 'Study',
+          r.title,
+          r.subtitle,
+          r.savedAt,
+          r.notes[0]?.body,
+        ]),
+      ),
+    );
   }
   return Response.json({ message: 'Unknown export' }, { status: 404 });
 }

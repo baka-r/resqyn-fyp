@@ -3,8 +3,7 @@ import type { LinkReviewPage } from '@resqyn/shared';
 import { AccessDenied } from '@/components/admin/access-denied';
 import { LinkReview } from '@/components/admin/link-review';
 import { PageLinks } from '@/components/admin/page-links';
-import { Page } from '@/components/shell/page';
-import { ScreenHeading } from '@/components/shell/screen-heading';
+import { Page, PageHeader } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
 import { api, getCurrentUser, query } from '@/lib/api';
 import { single, type SearchParams } from '@/lib/research';
@@ -29,7 +28,7 @@ export default async function LinkReviewPageRoute({
 
   return (
     <>
-      <TopBar title="Link review" parent={{ label: 'Admin' }} />
+      <TopBar title="Link review" parent={{ label: 'Admin' }} back="/overview" />
       <Page>
         {links ? (
           <>
@@ -42,19 +41,10 @@ export default async function LinkReviewPageRoute({
               pageSize={PAGE_SIZE}
               total={links.total}
             />
-            <aside className="mt-4 rounded-xl border border-line bg-subtle px-6 pb-[22px] pt-[23px]">
-              <h2 className="text-[14px] font-semibold leading-[22px] text-ink">
-                Review before publishing
-              </h2>
-              <p className="mt-2 text-[12px] leading-[18px] text-ink-secondary">
-                Check the disease, record type and mapping basis for each link. A matching term
-                alone is not a clinical claim.
-              </p>
-            </aside>
           </>
         ) : (
           <>
-            <ScreenHeading title="Link review" />
+            <PageHeader title="Link review" />
             <AccessDenied />
           </>
         )}
