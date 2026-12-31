@@ -297,3 +297,61 @@ export interface DatasetVersionSummary extends DatasetVersionRef {
   links: number;
   isCurrent: boolean;
 }
+
+/** What Ask Resqyn did with a question (PB-37, PB-41, PB-69). */
+export type AskOutcome =
+  | 'answered'
+  | 'insufficient_evidence'
+  | 'refused_medical_advice'
+  | 'out_of_scope'
+  | 'choose_disease'
+  | 'records_only'
+  | 'error';
+
+/** One published record shown with a reply. `ref` is the number the claims cite. */
+export interface AskRecord {
+  ref: number;
+  type: 'publication' | 'study';
+  id: string;
+  title: string;
+  /** Short facts under the title: journal and year, or phase, status and start. */
+  details: string[];
+  identifier: string | null;
+  source: string;
+  sourceUrl: string | null;
+}
+
+export interface AskClaim {
+  text: string;
+  citations: number[];
+}
+
+export interface AskStats {
+  publications: number;
+  studies: number;
+  recruiting: number;
+  latestPublicationYear: number | null;
+}
+
+export interface AskChart {
+  title: string;
+  kind: 'bars' | 'years';
+  items: CodeLabelCount[];
+}
+
+export interface AskReply {
+  conversationId: string | null;
+  outcome: AskOutcome;
+  disease: { slug: string; name: string } | null;
+  datasetVersion: DatasetVersionRef | null;
+  message: string;
+  /** Sentences written from the records; empty for database replies. */
+  claims: AskClaim[];
+  records: AskRecord[];
+  stats: AskStats | null;
+  charts: AskChart[];
+  links: Array<{ label: string; href: string }>;
+  suggestions: string[];
+  /** True when the sentences were written by the language model. */
+  generated: boolean;
+}

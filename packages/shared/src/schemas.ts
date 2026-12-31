@@ -197,3 +197,19 @@ export type PublishDatasetInput = z.infer<typeof publishDatasetSchema>;
 
 export const noteSchema = z.object({ body: z.string().trim().min(1).max(5000) });
 export type NoteInput = z.infer<typeof noteSchema>;
+
+export const ASK_QUESTION_MAX_LENGTH = 500;
+
+export const askSchema = z.strictObject({
+  question: z
+    .string()
+    .trim()
+    .min(1, 'Type a question')
+    .max(ASK_QUESTION_MAX_LENGTH, 'Keep the question under 500 characters'),
+  disease: z
+    .string()
+    .regex(/^[a-z0-9-]{1,80}$/, 'Unknown disease')
+    .optional(),
+  conversationId: z.guid('Invalid conversation').optional(),
+});
+export type AskInput = z.infer<typeof askSchema>;
