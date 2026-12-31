@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AdminModule } from './admin/admin.module.js';
+import { AskModule } from './ask/ask.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { validateEnv } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
@@ -16,6 +17,7 @@ import { WorkspaceModule } from './workspace/workspace.module.js';
     ResearchModule,
     AdminModule,
     WorkspaceModule,
+    AskModule,
   ],
   controllers: [HealthController],
 })

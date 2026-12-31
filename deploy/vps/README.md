@@ -6,15 +6,15 @@ it cannot disturb them.
 
 ## How it stays out of the way
 
-| Concern             | What this deployment does                                                                                                                 |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Ports               | Publishes **no host ports**. Ports 80 and 443 stay with Skyfall's Caddy.                                                                  |
-| Entry point         | One `edge` container joins the existing `skyfall-edge` network as `resqyn-fyp-edge:8080`. Skyfall's Caddy proxies the host name to it.    |
-| Names               | Compose project `resqyn-fyp`: own containers, volumes and private network. Not `resqn`, which is a different project.                     |
-| Memory and CPU      | Every container has a ceiling (about 2.5 GB at most, 0.7 GB in normal use). `deploy.sh up` refuses to start with less than 1.5 GB free.   |
-| Building            | Images are built on the developer machine and loaded with `docker load`. The server compiles nothing.                                     |
-| The one shared edit | A marked block in Skyfall's Caddyfile. It is backed up, validated, applied with a graceful reload, and restored automatically on failure. |
-| Undo                | `deploy.sh unroute` then `deploy.sh down`. Volumes are kept until removed by hand.                                                        |
+| Concern             | What this deployment does                                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ports               | Publishes **no host ports**. Ports 80 and 443 stay with Skyfall's Caddy.                                                                                         |
+| Entry point         | One `edge` container joins the existing `skyfall-edge` network as `resqyn-fyp-edge:8080`. Skyfall's Caddy proxies the host name to it.                           |
+| Names               | Compose project `resqyn-fyp`: own containers, volumes and private network. Not `resqn`, which is a different project.                                            |
+| Memory and CPU      | Every container has a ceiling (about 3 GB at most; the AI service holds the search model in memory). `deploy.sh up` refuses to start with less than 1.5 GB free. |
+| Building            | Images are built on the developer machine and loaded with `docker load`. The server compiles nothing.                                                            |
+| The one shared edit | A marked block in Skyfall's Caddyfile. It is backed up, validated, applied with a graceful reload, and restored automatically on failure.                        |
+| Undo                | `deploy.sh unroute` then `deploy.sh down`. Volumes are kept until removed by hand.                                                                               |
 
 ## Order of operations
 
@@ -49,4 +49,8 @@ with them (`dbmate rollback` twice), or restore the backup.
 - GoTrue confirms sign-ups immediately because no mail server is wired in yet. Add `GOTRUE_SMTP_*` and set
   `GOTRUE_MAILER_AUTOCONFIRM` to `false` to require e-mail verification.
 - The seeded administrator's display name is "Demo Admin"; change it on the Account page.
-- The Ask Resqyn screens are still sample UI only (no AI answers), as in Sprint 1.
+- Ask Resqyn answers from the published dataset. After each publish run `deploy.sh embed`. Written
+  answers need `GROQ_API_KEY` in the server's `.env` (type it there yourself); without it the
+  matching records are still listed. The question and up to eight retrieved records are sent to
+  Groq; no account details are. Get supervisor approval and enable Zero Data Retention in the Groq
+  console first.

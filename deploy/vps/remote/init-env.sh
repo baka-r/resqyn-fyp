@@ -2,8 +2,15 @@
 # Runs on the server. Creates .env with secrets generated here; never overwrites an existing one.
 set -e
 cd "$REMOTE_DIR"
-if [ -f .env ]; then echo ".env already exists, leaving it unchanged"; exit 0; fi
 rnd() { openssl rand -base64 "$1" | tr -d '=+/\n' | cut -c1-"$2"; }
+if [ -f .env ]; then
+  # Settings added by later releases are appended; nothing already there is changed or printed.
+  grep -q '^AI_DB_PASSWORD=' .env || { printf '\nAI_DB_PASSWORD=%s\n' "$(rnd 36 40)" >> .env; echo "added AI_DB_PASSWORD"; }
+  grep -q '^GROQ_API_KEY=' .env || { printf 'GROQ_API_KEY=\n' >> .env; echo "added GROQ_API_KEY (empty: set it on the server)"; }
+  echo ".env already exists, existing values unchanged"
+  exit 0
+fi
+: "${HOST:?no .env on the server yet: run deploy.sh init-env first}"
 umask 177
 {
   echo "PUBLIC_HOST=$HOST"
@@ -12,6 +19,8 @@ umask 177
   echo "POSTGRES_PASSWORD=$(rnd 36 40)"
   echo "POSTGRES_DB=resqyn"
   echo "AUTH_DB_PASSWORD=$(rnd 36 40)"
+  echo "AI_DB_PASSWORD=$(rnd 36 40)"
+  echo "GROQ_API_KEY="
   echo "GOTRUE_JWT_SECRET=$(rnd 66 64)"
   echo "GOTRUE_JWT_EXP=900"
   echo "ADMIN_EMAIL=$ADMIN_EMAIL"

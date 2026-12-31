@@ -171,11 +171,47 @@ services:
     environment:
       DATABASE_URL: *database-url
 
+  # Gives the AI service's read-only role its login, then exits.
+  ai-role:
+    image: pgvector/pgvector:pg17
+    restart: 'no'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      AI_DB_PASSWORD: ${AI_DB_PASSWORD:?set AI_DB_PASSWORD in .env}
+    entrypoint: ['sh', '-c']
+    command:
+      - >-
+        echo "alter role resqyn_ai_reader login password :'pw';" |
+        psql -v ON_ERROR_STOP=1 -v pw="$$AI_DB_PASSWORD"
+
+  # After publishing a dataset: docker compose --profile tools run --rm embed
+  embed:
+    image: resqyn/ai:local
+    profiles: ['tools']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    command: ['python', '-m', 'app.embed']
+    environment:
+      DATABASE_URL: *database-url
+
   ai:
     build: { context: services/ai }
+    image: resqyn/ai:local
     restart: unless-stopped
+    depends_on:
+      ai-role: { condition: service_completed_successfully }
     environment:
       ENVIRONMENT: production
+      # A login that can only read the published evidence; it cannot see accounts or notes.
+      DATABASE_URL: postgres://resqyn_ai_reader:${AI_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      # Empty key: records are still found and listed, nothing is written by a model.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
     healthcheck:
       test:
         [

@@ -33,6 +33,7 @@
     "stack:seed": "docker compose --profile tools run --rm seed",
     "stack:import": "docker compose --profile tools run --rm import",
     "stack:publish": "docker compose --profile tools run --rm publish",
+    "stack:embed": "docker compose --profile tools run --rm embed",
     "stack:logs": "docker compose logs -f --tail 100"
   },
   "lint-staged": {

@@ -9,6 +9,7 @@
 #   deploy/vps/deploy.sh seed             create the first administrator
 #   deploy/vps/deploy.sh import           load publications and studies (one time)
 #   deploy/vps/deploy.sh publish          publish imported records as the next dataset version
+#   deploy/vps/deploy.sh embed            index published abstracts for Ask Resqyn (after publish)
 #   deploy/vps/deploy.sh route            add the site block to Skyfall's Caddy (needs DNS first)
 #   deploy/vps/deploy.sh unroute          remove that block again
 #   deploy/vps/deploy.sh verify           data-quality checks on the server database (read-only)
@@ -68,6 +69,8 @@ case "${1:-}" in
 
   up)
     preflight
+    # Adds settings a newer release needs to the server's .env; existing values are kept.
+    run_remote init-env "REMOTE_DIR=$REMOTE_DIR"
     echo "running containers before: $(remote 'docker ps -q | wc -l')"
     compose up -d --wait --remove-orphans
     echo "running containers after: $(remote 'docker ps -q | wc -l')"
@@ -76,6 +79,7 @@ case "${1:-}" in
   seed)   compose --profile tools run --rm seed ;;
   import) compose --profile tools run --rm import ;;
   publish) compose --profile tools run --rm publish ;;
+  embed) compose --profile tools run --rm embed ;;
   status) compose ps ;;
   verify) run_remote verify "REMOTE_DIR=$REMOTE_DIR" ;;
   down)   compose down ;;
@@ -90,5 +94,5 @@ case "${1:-}" in
     run_remote backup-cron "REMOTE_DIR=$REMOTE_DIR"
     ;;
 
-  *) sed -n '2,18p' "$0"; exit 1 ;;
+  *) sed -n '2,19p' "$0"; exit 1 ;;
 esac
