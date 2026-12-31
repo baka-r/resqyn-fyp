@@ -1,20 +1,25 @@
 import type { Metadata } from 'next';
+import type { DiseaseSummary } from '@resqyn/shared';
+import { AskChat } from '@/components/ask/ask-chat';
 import { NewConversationButton } from '@/components/ask/composer';
-import { SampleConversation } from '@/components/ask/sample-conversation';
 import { Page, PageHeader } from '@/components/shell/page';
 import { TopBar } from '@/components/shell/top-bar';
-import { Badge } from '@/components/ui/badge';
+import { api } from '@/lib/api';
+import { single, type SearchParams } from '@/lib/research';
 
 export const metadata: Metadata = { title: 'Ask Resqyn' };
 
-export default function AskPage() {
+export default async function AskPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const requested = single(await searchParams, 'disease');
+  const diseases = (await api<DiseaseSummary[]>('/diseases'))
+    .filter((disease) => disease.inPilot)
+    .map((disease) => ({ slug: disease.slug, name: disease.name }));
   return (
     <>
       <TopBar title="Ask Resqyn" mobileAction={<NewConversationButton icon />} />
       <Page>
         <PageHeader
           title="Ask Resqyn"
-          badge={<Badge tone="warning">Sample conversation</Badge>}
           mobileHeading={false}
           description={
             <span className="max-md:hidden">
@@ -27,7 +32,10 @@ export default function AskPage() {
             </div>
           }
         />
-        <SampleConversation />
+        <AskChat
+          diseases={diseases}
+          initialDisease={diseases.some((d) => d.slug === requested) ? requested! : ''}
+        />
       </Page>
     </>
   );

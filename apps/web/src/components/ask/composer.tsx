@@ -1,15 +1,13 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import { ASK_QUESTION_MAX_LENGTH } from '@resqyn/shared';
 import { Plus, Send } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/cn';
 
 export const NEW_CONVERSATION_EVENT = 'resqyn:new-conversation';
-export const UNAVAILABLE_MESSAGE =
-  'Ask Resqyn is not available in this release. This screen shows a sample conversation.';
 
-/** Clears the question box of the composer on the page. */
+/** Starts the conversation on the page again. */
 export function NewConversationButton({ icon = false }: { icon?: boolean }) {
   const reset = () => window.dispatchEvent(new Event(NEW_CONVERSATION_EVENT));
   if (icon) {
@@ -32,53 +30,41 @@ export function NewConversationButton({ icon = false }: { icon?: boolean }) {
   );
 }
 
-/**
- * The question box. There is no AI backend in this release, so sending never produces an answer:
- * it only explains that the screen is a sample.
- */
-export function Composer({ placeholder, className }: { placeholder: string; className?: string }) {
-  const [text, setText] = useState('');
-  const [notice, setNotice] = useState(false);
-
-  useEffect(() => {
-    function reset() {
-      setText('');
-      setNotice(false);
-    }
-    window.addEventListener(NEW_CONVERSATION_EVENT, reset);
-    return () => window.removeEventListener(NEW_CONVERSATION_EVENT, reset);
-  }, []);
-
+/** The question box. */
+export function Composer({
+  value,
+  pending,
+  onChange,
+  onSend,
+}: {
+  value: string;
+  pending: boolean;
+  onChange: (value: string) => void;
+  onSend: () => void;
+}) {
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setNotice(true);
+    onSend();
   }
 
   return (
-    <form onSubmit={onSubmit} className={className}>
-      <div className="flex items-center gap-2">
-        <label htmlFor="ask-question" className="sr-only">
-          Question
-        </label>
-        <input
-          id="ask-question"
-          value={text}
-          onChange={(event) => {
-            setText(event.target.value);
-            setNotice(false);
-          }}
-          placeholder={placeholder}
-          autoComplete="off"
-          className="h-11 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-secondary"
-        />
-        <Button type="submit" size="lg">
-          <Send aria-hidden="true" className="size-4" />
-          <span className="max-md:sr-only">Send</span>
-        </Button>
-      </div>
-      <p role="status" className={cn('text-[13px] leading-5 text-ink', notice && 'mt-2')}>
-        {notice ? UNAVAILABLE_MESSAGE : ''}
-      </p>
+    <form onSubmit={onSubmit} className="flex items-center gap-2">
+      <label htmlFor="ask-question" className="sr-only">
+        Question
+      </label>
+      <input
+        id="ask-question"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Ask about trials or publications…"
+        maxLength={ASK_QUESTION_MAX_LENGTH}
+        autoComplete="off"
+        className="h-11 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-secondary"
+      />
+      <Button type="submit" size="lg" disabled={pending || !value.trim()}>
+        <Send aria-hidden="true" className="size-4" />
+        <span className="max-md:sr-only">Send</span>
+      </Button>
     </form>
   );
 }
