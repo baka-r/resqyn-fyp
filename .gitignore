@@ -39,3 +39,6 @@ next-env.d.ts
 # e2e output
 e2e/results/
 e2e/screenshots/
+
+# Database dumps hold account data
+backups/

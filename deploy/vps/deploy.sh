@@ -15,6 +15,7 @@
 #   deploy/vps/deploy.sh verify           data-quality checks on the server database (read-only)
 #   deploy/vps/deploy.sh status           health of the stack
 #   deploy/vps/deploy.sh backup-cron      install the nightly database backup
+#   deploy/vps/deploy.sh fetch-backup     keep an encrypted copy of the newest backup on this machine
 #   deploy/vps/deploy.sh down             stop only the Resqyn stack
 #
 # Settings (environment): VPS_HOST, VPS_KEY, VPS_IP, REMOTE_DIR, PUBLIC_HOST, ADMIN_EMAIL.
@@ -94,5 +95,21 @@ case "${1:-}" in
     run_remote backup-cron "REMOTE_DIR=$REMOTE_DIR"
     ;;
 
-  *) sed -n '2,19p' "$0"; exit 1 ;;
+  fetch-backup)
+    # The copy is encrypted before it touches this disk. openssl asks for the passphrase, or reads
+    # the first line of BACKUP_PASS_FILE.
+    out="${BACKUP_DIR:-$HOME/resqyn-backups}"
+    mkdir -p "$out"
+    latest="$(remote "cd $REMOTE_DIR/backups && ls -1t resqyn-*.dump | head -n 1")"
+    [[ "$latest" =~ ^resqyn-[0-9-]+\.dump$ ]] || { echo "no backup found on the server" >&2; exit 1; }
+    base="${latest%.dump}"
+    trap 'rm -f "$out/$base.tar.enc.partial"' EXIT
+    remote "cd $REMOTE_DIR/backups && tar -cf - $base.dump $base.counts" \
+      | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt \
+          ${BACKUP_PASS_FILE:+-pass "file:$BACKUP_PASS_FILE"} -out "$out/$base.tar.enc.partial"
+    mv "$out/$base.tar.enc.partial" "$out/$base.tar.enc"
+    echo "saved $out/$base.tar.enc"
+    ;;
+
+  *) sed -n '2,20p' "$0"; exit 1 ;;
 esac

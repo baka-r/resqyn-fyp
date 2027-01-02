@@ -44,6 +44,45 @@ sign in, then change it on the Account page.
 To go back: `set-tag <previous tag>` and `up`. The Sprint 2 and 3 schema changes must be rolled back
 with them (`dbmate rollback` twice), or restore the backup.
 
+## Backups and restore
+
+`deploy/vps/backup.sh` runs nightly (`deploy.sh backup-cron`) and keeps 7 days in
+`/opt/resqyn-fyp/backups`: a dump and the row count of every table, read from the same snapshot.
+
+- Recovery point: up to 24 hours of changes can be lost.
+- Recovery time: the rehearsal restores the pilot dataset in under a minute; a new server also
+  needs the images shipped first.
+
+Rehearse a restore (the running database is not touched):
+
+```sh
+deploy/vps/restore-drill.sh                     # newest dump in backups/
+deploy/vps/restore-drill.sh backups/<file>.dump
+```
+
+Keep a copy off the server. It is encrypted on this machine with a passphrase you type, saved in
+`~/resqyn-backups`; without the passphrase it cannot be opened.
+
+```sh
+deploy/vps/deploy.sh fetch-backup
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in <file>.tar.enc | tar -xf - -C backups
+```
+
+### Restore on a new server
+
+1. `deploy.sh ship <tag>` and `init-env <tag>`, then copy the dump to `/opt/resqyn-fyp/backups`.
+2. In `/opt/resqyn-fyp`, set `c='docker compose -f deploy/vps/docker-compose.yml --env-file .env'`.
+3. `$c up -d --wait postgres` creates the sign-in roles.
+4. Roles are not part of a dump. Create the remaining one and start from an empty database:
+
+```sh
+$c exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres \
+  -c "create role resqyn_ai_reader nologin" -c "drop database $POSTGRES_DB" -c "create database $POSTGRES_DB"'
+$c exec -T postgres sh -c 'pg_restore --exit-on-error -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backups/<file>.dump
+```
+
+5. `deploy.sh up`, then `deploy.sh verify` and sign in.
+
 ## Known limits
 
 - GoTrue confirms sign-ups immediately because no mail server is wired in yet. Add `GOTRUE_SMTP_*` and set
